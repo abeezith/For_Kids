@@ -129,38 +129,6 @@
       font-size: .95rem;
     }
 
-    .promo-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin: 0 0 22px;
-      padding: 16px 20px;
-      border: 1px solid rgba(255,159,28,.35);
-      border-radius: 16px;
-      background: linear-gradient(120deg, #fff3d6, #ffe8c2);
-      color: var(--ink);
-      text-decoration: none;
-      box-shadow: 0 8px 22px rgba(255,159,28,.12);
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-
-    .promo-link:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(255,159,28,.18); }
-    .promo-link strong { display: block; font-size: 1rem; }
-    .promo-link .sub { display: block; margin-top: 2px; color: var(--muted); font-size: .86rem; font-weight: 500; }
-
-    .promo-link .arrow {
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--orange);
-      color: white;
-      font-weight: 900;
-    }
-
     .framework {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -188,6 +156,35 @@
       background: var(--paper);
       box-shadow: var(--shadow);
     }
+
+    .gym-callout {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 28px;
+      padding: 22px;
+      border-radius: var(--radius);
+      color: white;
+      background: linear-gradient(125deg, #173c70, #6644d8);
+      box-shadow: var(--shadow);
+    }
+
+    .gym-mark {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      place-items: center;
+      border-radius: 18px;
+      color: #173c70;
+      background: #ffd166;
+      font-size: 2rem;
+    }
+
+    .gym-callout h2 { margin: 2px 0 5px; font-size: clamp(1.35rem, 3vw, 1.9rem); }
+    .gym-callout p { margin: 0; color: #dceaff; }
+    .gym-callout .course-kicker { color: #ffd166; }
+    .gym-link { color: #173c70; background: #ffd166; text-decoration: none; white-space: nowrap; box-shadow: none; }
 
     .quiz-head {
       padding: 22px 24px 18px;
@@ -664,6 +661,8 @@
       .tip-grid { grid-template-columns: 1fr; }
       .course-intro { grid-template-columns: 1fr; }
       .course-time { width: auto; height: auto; padding: 10px 16px; border-radius: 14px; }
+      .gym-callout { grid-template-columns: auto 1fr; }
+      .gym-link { grid-column: 1 / -1; }
     }
 
     @media (max-width: 520px) {
@@ -678,6 +677,8 @@
       .lesson summary { grid-template-columns: 38px 1fr; }
       .lesson-minutes { grid-column: 2; justify-self: start; }
       .lesson-body { padding: 2px 14px 16px; }
+      .gym-callout { grid-template-columns: 1fr; }
+      .gym-mark { width: 48px; height: 48px; border-radius: 14px; font-size: 1.5rem; }
     }
 
     @media print {

@@ -10,6 +10,11 @@ An interactive Class 6 practice resource for school-level Atal Tinkering Lab sel
 - A different question set for consecutive attempts
 - Practice and exam modes
 - Answer explanations and category-wise results
+- A hands-on Innovation Gym with daily creativity reps
+- Problem Hunter and Iteration journals saved in the browser
+- 12 low-cost Maker Missions and a fair-test planner
+- User-testing, computational-thinking and ethical-design scenarios
+- A timed pitch studio and printable Innovation Passport
 - Mobile-friendly, offline-compatible design
 
 The quiz is an independent practice resource based on publicly available Atal Innovation Mission curriculum themes. It is not an official AIM/NITI Aayog examination.

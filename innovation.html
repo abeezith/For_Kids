@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A hands-on innovation gym for young ATL makers: daily creativity reps, maker missions, journals, experiments, ethics and pitching.">
+  <meta property="og:title" content="ATL Innovation Gym for Young Makers">
+  <meta property="og:description" content="Notice problems, build prototypes, test ideas and grow your innovation muscle.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://abeezith.github.io/For_Kids/og.jpg">
+  <title>ATL Innovation Gym | For Kids</title>
+  <link rel="stylesheet" href="innovation.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span>💡</span> ATL Explorer</a>
+    <a class="back-link" href="index.html">Crash course & quiz →</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Hands-on practice · Class 6+</p>
+        <h1>Build your <span>innovation muscle.</span></h1>
+        <p>Real innovators do more than answer questions. They notice problems, make ideas, test them, learn from failure and explain what changed.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#daily-rep">Start today's 5-minute rep</a>
+          <a class="button ghost" href="#missions">Choose a maker mission</a>
+        </div>
+        <p class="privacy-note">🔒 Your writing and progress stay only in this browser.</p>
+      </div>
+      <div class="hero-loop" aria-label="The maker loop">
+        <div class="loop-core">MAKE</div>
+        <span class="loop-item one">Notice</span>
+        <span class="loop-item two">Imagine</span>
+        <span class="loop-item three">Test</span>
+        <span class="loop-item four">Improve</span>
+      </div>
+    </section>
+
+    <section class="dashboard" aria-labelledby="dashboard-title">
+      <div>
+        <p class="section-kicker">Your innovation passport</p>
+        <h2 id="dashboard-title">Small experiments become big skills.</h2>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><strong id="statReps">0</strong><span>Daily reps</span></div>
+        <div class="stat"><strong id="statProblems">0</strong><span>Problems found</span></div>
+        <div class="stat"><strong id="statMissions">0</strong><span>Maker missions</span></div>
+        <div class="stat"><strong id="statIterations">0</strong><span>Improvements</span></div>
+      </div>
+      <div class="passport-progress"><div id="passportBar"></div></div>
+      <p id="passportMessage" class="passport-message">Complete your first activity to begin the passport.</p>
+    </section>
+
+    <nav class="jump-nav" aria-label="Innovation Gym activities">
+      <a href="#daily-rep">⚡ Daily rep</a>
+      <a href="#problem-hunter">🔎 Problem hunter</a>
+      <a href="#missions">🛠 Maker missions</a>
+      <a href="#fair-test">🔬 Fair test</a>
+      <a href="#iteration-log">🔁 Iteration log</a>
+      <a href="#thinking-playground">🧠 Thinking lab</a>
+      <a href="#pitch-studio">🎤 Pitch studio</a>
+      <a href="#passport">🏅 Passport</a>
+    </nav>
+
+    <section class="activity feature" id="daily-rep">
+      <div class="activity-heading">
+        <div><p class="section-kicker">5 minutes · no equipment</p><h2>Daily innovation rep</h2></div>
+        <span class="skill-tag">Idea fluency</span>
+      </div>
+      <div class="rep-card">
+        <div class="rep-number" id="repNumber">REP 01</div>
+        <h3 id="repPrompt">Loading today's challenge…</h3>
+        <p id="repHint" class="muted"></p>
+        <label for="repResponse">Your thinking</label>
+        <textarea id="repResponse" rows="4" placeholder="Write or sketch on paper, then note your best idea here…"></textarea>
+        <div class="button-row">
+          <button class="button primary" id="completeRep">Complete this rep</button>
+          <button class="button soft" id="newRep">Give me another</button>
+        </div>
+        <p class="feedback hidden" id="repFeedback"></p>
+      </div>
+    </section>
+
+    <section class="activity" id="problem-hunter">
+      <div class="activity-heading">
+        <div><p class="section-kicker">Observe before inventing</p><h2>Problem Hunter Journal</h2></div>
+        <span class="skill-tag">Empathy</span>
+      </div>
+      <p class="intro">A useful innovation begins with a specific person and real evidence—not a favourite gadget.</p>
+      <form id="problemForm" class="form-grid">
+        <label class="wide">What did you notice?<textarea name="problem" rows="2" required placeholder="Water keeps spilling near the school tap…"></textarea></label>
+        <label>Who faces this problem?<input name="user" required placeholder="Younger students"></label>
+        <label>Where or when?<input name="context" required placeholder="During lunch break"></label>
+        <label class="wide">What evidence did you see?<textarea name="evidence" rows="2" required placeholder="I observed it three times and spoke to two students…"></textarea></label>
+        <label>How important is it?<select name="importance"><option>Small annoyance</option><option selected>Worth improving</option><option>Safety or serious need</option></select></label>
+        <label>First question to investigate<input name="question" placeholder="Why does the water splash outside?"></label>
+        <button class="button primary wide" type="submit">Save this observation</button>
+      </form>
+      <div class="saved-list" id="problemList"></div>
+    </section>
+
+    <section class="activity" id="missions">
+      <div class="activity-heading">
+        <div><p class="section-kicker">15–30 minutes · household materials</p><h2>Maker Missions</h2></div>
+        <span class="skill-tag">Prototyping</span>
+      </div>
+      <div class="mission-layout">
+        <div class="mission-list" id="missionList" aria-label="Maker missions"></div>
+        <article class="mission-detail" id="missionDetail">
+          <p class="mission-label">Choose a mission</p>
+          <h3>Build, test and improve something today.</h3>
+          <p>Select any mission from the list. You do not need expensive electronics.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="activity split" id="fair-test">
+      <div>
+        <div class="activity-heading"><div><p class="section-kicker">Plan before testing</p><h2>Fair-Test Laboratory</h2></div><span class="skill-tag">Science</span></div>
+        <form id="testForm" class="stack-form">
+          <label>My question<input name="question" required placeholder="Does folding paper change bridge strength?"></label>
+          <label>I will change<input name="change" required placeholder="The paper-folding pattern"></label>
+          <label>I will keep the same<input name="same" required placeholder="Paper size, bridge gap and coin type"></label>
+          <label>I will measure<input name="measure" required placeholder="Number of coins held"></label>
+          <label>My prediction<textarea name="prediction" rows="2" required></textarea></label>
+          <button class="button primary" type="submit">Save test plan</button>
+        </form>
+      </div>
+      <div class="science-card">
+        <span class="big-icon">⚖️</span>
+        <h3>The one-change rule</h3>
+        <p>Change only one factor. Keep the rest the same. Measure more than once when possible.</p>
+        <div id="latestTest" class="latest-note">No test plan saved yet.</div>
+      </div>
+    </section>
+
+    <section class="activity" id="iteration-log">
+      <div class="activity-heading">
+        <div><p class="section-kicker">Failure becomes evidence</p><h2>Iteration Log</h2></div>
+        <span class="skill-tag">Adaptive learning</span>
+      </div>
+      <form id="iterationForm" class="form-grid">
+        <label>What were you testing?<input name="project" required placeholder="My cardboard book stand"></label>
+        <label>What did you expect?<input name="expected" required placeholder="It would hold a heavy book"></label>
+        <label class="wide">What actually happened?<textarea name="actual" rows="2" required placeholder="The back support bent after 20 seconds…"></textarea></label>
+        <label>What evidence did you collect?<input name="evidence" required placeholder="Time, weight, measurements or user feedback"></label>
+        <label>What one thing will you change?<input name="change" required placeholder="Add a triangular support"></label>
+        <button class="button primary wide" type="submit">Record this improvement</button>
+      </form>
+      <div class="saved-list" id="iterationList"></div>
+    </section>
+
+    <section class="activity" id="thinking-playground">
+      <div class="activity-heading">
+        <div><p class="section-kicker">Scenario practice</p><h2>Thinking Playground</h2></div>
+        <span class="skill-tag">Judgement</span>
+      </div>
+      <div class="play-tabs" role="tablist">
+        <button class="play-tab active" data-play="user" role="tab">User testing</button>
+        <button class="play-tab" data-play="compute" role="tab">Computational thinking</button>
+        <button class="play-tab" data-play="ethics" role="tab">Ethics & sustainability</button>
+      </div>
+      <div class="scenario-card">
+        <p class="scenario-type" id="scenarioType"></p>
+        <h3 id="scenarioQuestion"></h3>
+        <div id="scenarioOptions" class="scenario-options"></div>
+        <p id="scenarioFeedback" class="feedback hidden"></p>
+        <button class="button soft hidden" id="nextScenario">Next scenario →</button>
+      </div>
+    </section>
+
+    <section class="activity split" id="pitch-studio">
+      <div>
+        <div class="activity-heading"><div><p class="section-kicker">60–90 seconds</p><h2>Innovation Pitch Studio</h2></div><span class="skill-tag">Communication</span></div>
+        <form id="pitchForm" class="stack-form">
+          <label>I noticed that…<input name="problem" placeholder="students waste water near the tap"></label>
+          <label>This affects…<input name="user" placeholder="younger students and cleaning staff"></label>
+          <label>My evidence is…<input name="evidence" placeholder="three observations and two interviews"></label>
+          <label>My idea is…<input name="idea" placeholder="a splash guard and timed flow reminder"></label>
+          <label>I would test it by…<input name="test" placeholder="measuring water spilled before and after"></label>
+          <button class="button primary" type="submit">Build my pitch</button>
+        </form>
+      </div>
+      <div class="pitch-card">
+        <div class="timer" id="pitchTimer">01:30</div>
+        <div class="button-row centered"><button class="button soft" id="timerToggle">Start timer</button><button class="text-button" id="timerReset">Reset</button></div>
+        <p id="pitchOutput">Complete the prompts to create a clear five-sentence pitch.</p>
+        <button class="button soft hidden" id="savePitch">Save pitch practice</button>
+      </div>
+    </section>
+
+    <section class="activity passport" id="passport">
+      <div class="activity-heading">
+        <div><p class="section-kicker">Reflect and show evidence</p><h2>Innovation Passport & Skill Radar</h2></div>
+        <span class="skill-tag">Portfolio</span>
+      </div>
+      <p class="intro">Move each slider honestly. The goal is to spot the next muscle to exercise—not to give yourself perfect marks.</p>
+      <div class="rubric" id="rubric"></div>
+      <div class="passport-summary" id="passportSummary"></div>
+      <div class="button-row">
+        <button class="button primary" id="printPassport">Print my passport</button>
+        <button class="button soft" id="downloadPassport">Download my progress</button>
+        <button class="text-button danger" id="resetProgress">Reset saved progress</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>ATL Explorer Innovation Gym</strong>
+    <span>Independent learning resource · Progress stays on this device</span>
+    <a href="index.html">Return to crash course and quiz</a>
+  </footer>
+  <script src="innovation.js"></script>
+</body>
+</html>
