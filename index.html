@@ -1,311 +1,852 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Class 6 practice quiz for school-level Atal Tinkering Lab selection.">
-  <meta property="og:title" content="ATL Explorer — Learn, Build and Practise">
-  <meta property="og:description" content="A crash course, 100-question practice bank and hands-on Innovation Gym for young makers.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://abeezith.github.io/For_Kids/og.jpg">
-  <title>ATL Explorer — Class 6 Practice Quiz</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kids Learning Lab</title>
+<meta name="description" content="Free, kid-friendly practice for Atal Tinkering Lab selection, innovation thinking, and spelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:           #F3EFFF;
+  --card:         #FFFFFF;
+  --ink:          #1A0D3D;
+  --ink-mid:      #5C4E82;
+  --ink-soft:     #9E92BE;
+  --border:       #E0D7F7;
+  --shadow:       0 2px 12px rgba(40,20,100,.08);
+  --shadow-hover: 0 8px 28px rgba(40,20,100,.16);
+
+  --hero:         #1B0F4E;
+  --hero2:        #2D1A72;
+
+  /* Subject palette */
+  --amber:        #F59E0B;
+  --amber-lt:     #FEF3C7;
+  --teal:         #00B09B;
+  --teal-lt:      #CCFBF4;
+  --violet:       #7C3AED;
+  --violet-lt:    #EDE9FE;
+  --sky:          #2563EB;
+  --sky-lt:       #DBEAFE;
+  --coral:        #E5413A;
+  --coral-lt:     #FEE2E2;
+  --lime:         #65A30D;
+  --lime-lt:      #ECFCCB;
+  --orange:       #EA580C;
+  --orange-lt:    #FFEDD5;
+  --pink:         #DB2777;
+  --pink-lt:      #FCE7F3;
+  --cyan:         #0891B2;
+  --cyan-lt:      #CFFAFE;
+  --rose:         #BE185D;
+  --rose-lt:      #FCE7F3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:       #0D0825;
+    --card:     #19113D;
+    --ink:      #EDE8FF;
+    --ink-mid:  #A99DD0;
+    --ink-soft: #6B5F92;
+    --border:   #2A1F55;
+    --shadow:       0 2px 12px rgba(0,0,0,.3);
+    --shadow-hover: 0 8px 28px rgba(0,0,0,.5);
+    --hero:     #0D0825;
+    --hero2:    #1B1145;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:       #0D0825;
+  --card:     #19113D;
+  --ink:      #EDE8FF;
+  --ink-mid:  #A99DD0;
+  --ink-soft: #6B5F92;
+  --border:   #2A1F55;
+  --shadow:       0 2px 12px rgba(0,0,0,.3);
+  --shadow-hover: 0 8px 28px rgba(0,0,0,.5);
+  --hero:     #0D0825;
+  --hero2:    #1B1145;
+}
+
+/* ── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ────────────────────────────────────────────────── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--hero);
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 0 rgba(255,255,255,.06);
+}
+.nav-brand {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+.nav-brand span { color: #FFD600; }
+.nav-play {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+.nav-pill {
+  font-size: .75rem;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  text-decoration: none;
+  padding: .3rem .8rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,.25);
+  color: rgba(255,255,255,.85);
+  transition: background .18s, color .18s;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.nav-pill:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+/* ── HERO ───────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(160deg, var(--hero) 0%, var(--hero2) 100%);
+  padding: clamp(3.5rem, 10vw, 7rem) clamp(1.25rem, 5vw, 3rem) 7rem;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.hero-floats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.float-em {
+  position: absolute;
+  font-size: 3rem;
+  opacity: .13;
+  animation: floatUp 14s ease-in-out infinite;
+  user-select: none;
+}
+.float-em:nth-child(1)  { left:  5%; bottom: -10%; animation-delay:  0s;   animation-duration: 16s; font-size: 3.5rem; }
+.float-em:nth-child(2)  { left: 15%; bottom: -10%; animation-delay:  2s;   animation-duration: 12s; font-size: 2.2rem; }
+.float-em:nth-child(3)  { left: 28%; bottom: -10%; animation-delay:  4s;   animation-duration: 18s; }
+.float-em:nth-child(4)  { left: 42%; bottom: -10%; animation-delay:  1s;   animation-duration: 13s; font-size: 4rem; }
+.float-em:nth-child(5)  { left: 57%; bottom: -10%; animation-delay:  3s;   animation-duration: 15s; font-size: 2.5rem; }
+.float-em:nth-child(6)  { left: 70%; bottom: -10%; animation-delay:  5s;   animation-duration: 11s; }
+.float-em:nth-child(7)  { left: 82%; bottom: -10%; animation-delay:  1.5s; animation-duration: 17s; font-size: 2.8rem; }
+.float-em:nth-child(8)  { left: 91%; bottom: -10%; animation-delay:  6s;   animation-duration: 14s; font-size: 3.2rem; }
+
+@keyframes floatUp {
+  0%   { transform: translateY(0)   rotate(-6deg); opacity: .13; }
+  50%  { transform: translateY(-72vh) rotate( 8deg); opacity: .2; }
+  100% { transform: translateY(-120vh) rotate(-4deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-em { animation: none; opacity: .09; }
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #FFD600;
+  margin-bottom: 1.1rem;
+}
+.hero h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.08;
+  text-wrap: balance;
+  max-width: 800px;
+  margin: 0 auto .9rem;
+}
+.hero h1 em {
+  font-style: normal;
+  color: #FFD600;
+}
+.hero-sub {
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  color: rgba(255,255,255,.72);
+  max-width: 520px;
+  margin: 0 auto 2.2rem;
+  line-height: 1.5;
+}
+.hero-chips {
+  display: flex;
+  gap: .75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .65rem 1.4rem;
+  border-radius: 999px;
+  font-size: .95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .18s, box-shadow .18s;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+}
+.hero-chip:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.hero-chip.c-spell { background: #FFD600; color: #1A0D3D; }
+.hero-chip.c-city  { background: #00D9BD; color: #082D28; }
+.chip-badge {
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .15rem .4rem;
+  border-radius: 4px;
+  background: rgba(0,0,0,.15);
+}
+
+/* ── LIVE ACTIVITIES ────────────────────────────────────── */
+.section-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+}
+.live-section {
+  margin-top: -4rem;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.section-label {
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--ink-soft);
+  margin-bottom: 1.1rem;
+  display: block;
+}
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.live-card {
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow-hover);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: transform .22s, box-shadow .22s;
+  position: relative;
+}
+.live-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(40,20,100,.18); }
+.live-card-top {
+  padding: 2rem 2rem 1.5rem;
+  position: relative;
+}
+.live-card.spell .live-card-top { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); }
+.live-card.city  .live-card-top { background: linear-gradient(135deg, #F0FDF4, #CCFBF1); }
+.live-card.innovation .live-card-top { background: linear-gradient(135deg, #F5F3FF, #EDE9FE); }
+.live-card-icon {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: .75rem;
+  line-height: 1;
+}
+.live-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #22C55E;
+  color: #fff;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: .25rem .6rem;
+  border-radius: 6px;
+}
+.live-card-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.live-card-desc {
+  font-size: .88rem;
+  color: var(--ink-mid);
+  line-height: 1.5;
+  margin-top: .35rem;
+}
+.live-card-bottom {
+  padding: 1rem 2rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  flex: 1;
+}
+.live-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+.meta-tag {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: .18rem .55rem;
+  border-radius: 6px;
+  width: fit-content;
+}
+.spell .meta-tag { background: var(--amber-lt); color: #92400E; }
+.city  .meta-tag { background: var(--teal-lt);  color: #065F46; }
+.innovation .meta-tag { background: var(--violet-lt); color: #5B21B6; }
+.meta-ages { font-size: .78rem; color: var(--ink-soft); font-weight: 600; }
+.play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  transition: transform .18s;
+  flex-shrink: 0;
+}
+.live-card:hover .play-btn { transform: scale(1.12); }
+.spell .play-btn { background: var(--amber); }
+.city  .play-btn { background: var(--teal); }
+.innovation .play-btn { background: var(--violet); color: #fff; }
+
+/* ── EXPLORE GRID ───────────────────────────────────────── */
+.explore-section {
+  padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 6rem);
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.section-header {
+  margin-bottom: 2rem;
+}
+.section-header h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.section-header p {
+  font-size: 1rem;
+  color: var(--ink-mid);
+  margin-top: .4rem;
+}
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+.explore-card {
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  padding: 1.4rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+  cursor: default;
+}
+.explore-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  border-radius: 16px 16px 0 0;
+}
+.explore-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: transparent; }
+.ec-math::before    { background: var(--violet); }
+.ec-science::before { background: var(--sky); }
+.ec-story::before   { background: var(--pink); }
+.ec-code::before    { background: var(--lime); }
+.ec-world::before   { background: var(--orange); }
+.ec-art::before     { background: var(--coral); }
+.ec-music::before   { background: var(--cyan); }
+.ec-puzzle::before  { background: var(--rose); }
+.ec-history::before { background: var(--teal); }
+
+.ec-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: .15rem;
+}
+.ec-name {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.ec-sub {
+  font-size: .78rem;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+.ec-soon {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--ink-soft);
+  padding: .25rem .6rem;
+  border-radius: 6px;
+  background: var(--border);
+  width: fit-content;
+}
+.ec-soon::before { content: '⏳'; font-size: .7rem; }
+
+/* ── DAILY CHALLENGE ────────────────────────────────────── */
+.challenge-section {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+.challenge-inner {
+  background: linear-gradient(135deg, var(--hero), var(--hero2));
+  border-radius: 24px;
+  padding: clamp(2rem, 5vw, 3rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.challenge-inner::after {
+  content: '🏆';
+  position: absolute;
+  right: clamp(6rem, 12vw, 10rem);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(4rem, 10vw, 7rem);
+  opacity: .12;
+  pointer-events: none;
+}
+.challenge-eyebrow {
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #FFD600;
+  margin-bottom: .7rem;
+}
+.challenge-inner h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.challenge-word {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: #FFD600;
+  display: block;
+  margin-top: .25rem;
+  letter-spacing: .04em;
+}
+.challenge-hint {
+  font-size: .9rem;
+  color: rgba(255,255,255,.6);
+  margin-top: .4rem;
+}
+.challenge-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1.25rem;
+  padding: .7rem 1.5rem;
+  background: #FFD600;
+  color: #1A0D3D;
+  font-size: .9rem;
+  font-weight: 800;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform .18s, box-shadow .18s;
+  box-shadow: 0 4px 14px rgba(255,214,0,.4);
+}
+.challenge-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,214,0,.5); }
+.challenge-aside {
+  text-align: center;
+  color: rgba(255,255,255,.5);
+  font-size: .82rem;
+  font-weight: 600;
+  min-width: 80px;
+}
+.challenge-streak {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.5rem;
+  color: #FFD600;
+  display: block;
+  line-height: 1;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .challenge-inner { grid-template-columns: 1fr; }
+  .challenge-inner::after { right: 1rem; opacity: .06; }
+  .challenge-aside { display: none; }
+}
+
+/* ── HOW IT WORKS ───────────────────────────────────────── */
+.how-section {
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 7vw, 6rem);
+  border-top: 1px solid var(--border);
+}
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.how-card {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.how-num {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+}
+.how-card h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.how-card p {
+  font-size: .88rem;
+  color: var(--ink-mid);
+  line-height: 1.55;
+}
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer {
+  background: var(--hero);
+  padding: 2.5rem clamp(1.25rem, 5vw, 3rem);
+  text-align: center;
+}
+.footer-brand {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.9);
+}
+.footer-brand span { color: #FFD600; }
+.footer-sub {
+  font-size: .82rem;
+  color: rgba(255,255,255,.4);
+  margin-top: .4rem;
+}
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 1.2rem;
+  flex-wrap: wrap;
+}
+.footer-links a {
+  font-size: .82rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.5);
+  text-decoration: none;
+  transition: color .18s;
+}
+.footer-links a:hover { color: rgba(255,255,255,.9); }
+</style>
 </head>
 <body>
-  <header class="shell hero">
-    <div>
-      <p class="eyebrow">🔧 Class 6 · CBSE · Practice Lab</p>
-      <h1>Think. Tinker. <span class="highlight">Solve.</span></h1>
-      <p class="lede">An ATL-style practice challenge for young makers. Use science, logic, empathy and creativity to solve everyday problems—exactly the habits a tinkerer needs.</p>
+
+<!-- NAV -->
+<nav>
+  <a href="./index.html" class="nav-brand">For <span>Kids</span></a>
+  <div class="nav-play">
+    <a href="./spelling-bee.html" class="nav-pill">Spelling Bee</a>
+    <a href="./atl-quiz.html" class="nav-pill">ATL Prep</a>
+    <a href="./innovation.html" class="nav-pill">Innovation Gym</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-floats" aria-hidden="true">
+    <span class="float-em">🔤</span>
+    <span class="float-em">📐</span>
+    <span class="float-em">🔬</span>
+    <span class="float-em">📚</span>
+    <span class="float-em">🎨</span>
+    <span class="float-em">💻</span>
+    <span class="float-em">🌍</span>
+    <span class="float-em">🎵</span>
+  </div>
+
+  <span class="hero-eyebrow">Learning Hub · Free · Always Growing</span>
+  <h1>What are you <em>curious</em> about today?</h1>
+  <p class="hero-sub">Prepare for Atal Tinkering Lab selection, strengthen innovation thinking, and build spelling confidence — one activity at a time.</p>
+
+  <div class="hero-chips">
+    <a href="./spelling-bee.html" class="hero-chip c-spell">
+      🐝 Spelling Bee
+      <span class="chip-badge">Play Now</span>
+    </a>
+    <a href="./atl-quiz.html" class="hero-chip c-city">
+      🛠️ ATL Prep
+      <span class="chip-badge">Play Now</span>
+    </a>
+    <a href="./innovation.html" class="hero-chip c-city">
+      💡 Innovation Gym
+      <span class="chip-badge">Play Now</span>
+    </a>
+  </div>
+</section>
+
+<!-- LIVE ACTIVITIES -->
+<div class="live-section">
+  <div class="section-wrap">
+    <span class="section-label">Ready to play right now</span>
+    <div class="live-grid">
+
+      <a href="./spelling-bee.html" class="live-card spell">
+        <div class="live-card-top">
+          <span class="live-badge">Live</span>
+          <span class="live-card-icon">🐝</span>
+          <div class="live-card-title">Spelling Bee Champion</div>
+          <div class="live-card-desc">Master tricky words with phonics clues, word roots, and fun mnemonics.</div>
+        </div>
+        <div class="live-card-bottom">
+          <div class="live-card-meta">
+            <span class="meta-tag">Words &amp; Language</span>
+            <span class="meta-ages">Ages 8 – 14</span>
+          </div>
+          <span class="play-btn">▶</span>
+        </div>
+      </a>
+
+      <a href="./atl-quiz.html" class="live-card city">
+        <div class="live-card-top">
+          <span class="live-badge">Live</span>
+          <span class="live-card-icon">🛠️</span>
+          <div class="live-card-title">Atal Tinkering Lab Prep</div>
+          <div class="live-card-desc">Complete a 30–45 minute crash course, then practise with randomized questions for Class 6 selection.</div>
+        </div>
+        <div class="live-card-bottom">
+          <div class="live-card-meta">
+            <span class="meta-tag">STEM &amp; Problem Solving</span>
+            <span class="meta-ages">Class 6 · CBSE</span>
+          </div>
+          <span class="play-btn">▶</span>
+        </div>
+      </a>
+
+      <a href="./innovation.html" class="live-card innovation">
+        <div class="live-card-top">
+          <span class="live-badge">Live</span>
+          <span class="live-card-icon">💡</span>
+          <div class="live-card-title">Innovation Gym</div>
+          <div class="live-card-desc">Build observation, empathy, idea generation, prototyping, teamwork, and reflection through short missions.</div>
+        </div>
+        <div class="live-card-bottom">
+          <div class="live-card-meta">
+            <span class="meta-tag">Innovation Skills</span>
+            <span class="meta-ages">Ages 10 – 14</span>
+          </div>
+          <span class="play-btn">▶</span>
+        </div>
+      </a>
+
     </div>
-    <div class="hero-card" aria-hidden="true">
-      <div class="orbit"></div>
-      <div class="bulb">💡</div>
+  </div>
+</div>
+
+<!-- EXPLORE MORE -->
+<section class="explore-section">
+  <div class="section-wrap">
+    <div class="section-header">
+      <h2>More worlds to explore</h2>
+      <p>New activities are added all the time — check back soon!</p>
     </div>
-  </header>
+    <div class="explore-grid">
 
-  <main class="shell">
-    <aside class="notice">
-      <strong>Important:</strong> There is no single national ATL student entrance syllabus. Schools may create their own selection process. This practice set is based on the skills emphasised in official AIM/ATL learning resources and is not an official paper.
-    </aside>
+      <div class="explore-card ec-math">
+        <div class="ec-icon">➗</div>
+        <div class="ec-name">Math Missions</div>
+        <div class="ec-sub">Puzzles, fractions, geometry and mental math tricks.</div>
+        <span class="ec-soon">Coming Soon</span>
+      </div>
 
-    <section class="framework" aria-label="Preparation framework">
-      <article class="skill"><span class="skill-icon">🔬</span><strong>Science sense</strong><small>Observe, predict and explain</small></article>
-      <article class="skill"><span class="skill-icon">🧩</span><strong>Logical thinking</strong><small>Patterns, sequences and reasoning</small></article>
-      <article class="skill"><span class="skill-icon">🫶</span><strong>Design thinking</strong><small>Understand people before building</small></article>
-      <article class="skill"><span class="skill-icon">💻</span><strong>Computing</strong><small>Algorithms, sensors and debugging</small></article>
-      <article class="skill"><span class="skill-icon">🛠️</span><strong>Maker mindset</strong><small>Try, test, learn and improve</small></article>
-    </section>
+      <div class="explore-card ec-science">
+        <div class="ec-icon">🔬</div>
+        <div class="ec-name">Science Lab</div>
+        <div class="ec-sub">Physics, biology, chemistry — explained with experiments.</div>
+        <span class="ec-soon">Coming Soon</span>
+      </div>
 
-    <section class="gym-callout" aria-labelledby="gymCalloutTitle">
-      <div class="gym-mark" aria-hidden="true">⚡</div>
+      <div class="explore-card ec-story">
+        <div class="ec-icon">📖</div>
+        <div class="ec-name">Story Studio</div>
+        <div class="ec-sub">Read, write and build your own story worlds.</div>
+        <span class="ec-soon">Coming Soon</span>
+      </div>
+
+      <div class="explore-card ec-code">
+        <div class="ec-icon">💻</div>
+        <div class="ec-name">Code Quest</div>
+        <div class="ec-sub">Learn to think like a programmer — step by step.</div>
+        <span class="ec-soon">Coming Soon</span>
+      </div>
+
+      <div class="explore-card ec-world">
+        <div class="ec-icon">🌍</div>
+        <div class="ec-name">World Explorer</div>
+        <div class="ec-sub">Countries, capitals, flags and famous places.</div>
+        <span class="ec-soon">Coming Soon</span>
+      </div>
+
+      <div class="explore-card ec-art">
+        <div class="ec-icon">🎨</div>
+        <div class="ec-name">Art &amp; Drawing</div>
+        <div class="ec-sub">Color theory, famous artists, and drawing exercises.</div>
+        <span class="ec-soon">Coming Soon</span>
+      </div>
+
+      <div class="explore-card ec-music">
+        <div class="ec-icon">🎵</div>
+        <div class="ec-name">Music Notes</div>
+        <div class="ec-sub">Rhythms, instruments and music theory for beginners.</div>
+        <span class="ec-soon">Coming Soon</span>
+      </div>
+
+      <div class="explore-card ec-puzzle">
+        <div class="ec-icon">🧩</div>
+        <div class="ec-name">Brain Puzzles</div>
+        <div class="ec-sub">Logic games, riddles and lateral thinking challenges.</div>
+        <span class="ec-soon">Coming Soon</span>
+      </div>
+
+      <div class="explore-card ec-history">
+        <div class="ec-icon">🏛️</div>
+        <div class="ec-name">History Heroes</div>
+        <div class="ec-sub">Ancient civilizations, world events, and inspiring people.</div>
+        <span class="ec-soon">Coming Soon</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DAILY CHALLENGE -->
+<section class="challenge-section">
+  <div class="section-wrap">
+    <div class="challenge-inner">
       <div>
-        <p class="course-kicker">New · Hands-on Innovation Gym</p>
-        <h2 id="gymCalloutTitle">Quizzes test knowledge. Building grows the muscle.</h2>
-        <p>Try daily creativity reps, maker missions, problem and iteration journals, fair-test planning, ethical design challenges, pitch practice and a printable innovation passport.</p>
+        <div class="challenge-eyebrow">⚡ Today's Word Challenge</div>
+        <h2>Can you spell today's featured word?
+          <span class="challenge-word" id="word-of-day">Perseverance</span>
+        </h2>
+        <p class="challenge-hint" id="word-hint">Noun · Continuing to do something even when it's difficult</p>
+        <a href="./spelling-bee.html" class="challenge-cta">Try it in Spelling Bee →</a>
       </div>
-      <a class="primary gym-link" href="innovation.html">Enter the Innovation Gym →</a>
-    </section>
-
-    <section class="course" aria-labelledby="courseHeading">
-      <div class="course-intro">
-        <div>
-          <p class="course-kicker">Fast-track learning</p>
-          <h2 id="courseHeading">38-minute ATL crash course</h2>
-          <p>Complete these six bite-sized lessons in order. Keep a pencil, one sheet of paper, three coins and a few pieces of waste cardboard nearby.</p>
-        </div>
-        <div class="course-time" aria-label="Estimated time 38 minutes"><div><b>38</b><small>minutes</small></div></div>
+      <div class="challenge-aside">
+        <span class="challenge-streak" id="streak-num">🔥</span>
+        practice<br>makes<br>perfect
       </div>
-      <div class="course-progress">
-        <div class="course-progress-row">
-          <span>Your course progress</span>
-          <span id="courseProgressText">0 of 6 lessons</span>
-        </div>
-        <div class="course-progress-track" aria-hidden="true"><div class="course-progress-bar" id="courseProgressBar"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-wrap">
+    <span class="section-label">How it works</span>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">01</div>
+        <h3>Pick an activity</h3>
+        <p>Choose ATL preparation, an innovation mission, or spelling practice — each one is a different kind of adventure.</p>
       </div>
-
-      <div class="lessons">
-        <details class="lesson" open>
-          <summary>
-            <span class="lesson-number"><span>1</span></span>
-            <span class="lesson-title">Think like a tinkerer <small>Curiosity, evidence and safe failure</small></span>
-            <span class="lesson-minutes">5 min</span>
-          </summary>
-          <div class="lesson-body">
-            <p>A tinkerer notices how things work, asks questions, tries a small idea and learns from what happens. The goal is not to know every answer—it is to find a sensible way to discover the answer.</p>
-            <div class="remember"><strong>Maker loop:</strong> Notice → Ask → Imagine → Make → Test → Improve. A prototype that fails safely is still useful because it gives evidence.</div>
-            <div class="mini-task"><strong>60-second task:</strong> Look at a water bottle. Write down three questions about it beginning with “Why…?”, “What if…?” or “How might we…?”</div>
-            <div class="quick-check">
-              <strong>Quick check:</strong> Your model tips over. Is hiding the result or changing one feature and testing again the stronger response?
-              <button class="reveal" type="button">Reveal answer</button>
-              <div class="quick-answer hidden">Change one feature and test again. It turns failure into evidence.</div>
-            </div>
-            <button class="secondary complete-lesson" type="button">Mark lesson complete</button>
-          </div>
-        </details>
-
-        <details class="lesson">
-          <summary>
-            <span class="lesson-number"><span>2</span></span>
-            <span class="lesson-title">Find the real problem <small>Empathy and design thinking</small></span>
-            <span class="lesson-minutes">6 min</span>
-          </summary>
-          <div class="lesson-body">
-            <p>Good innovators do not begin with a favourite gadget. They begin with a person and a genuine need. Watch what users do, ask open questions and avoid deciding the answer too early.</p>
-            <h4>A useful problem statement</h4>
-            <p><strong>How might we help [user] to [need] because [reason]?</strong></p>
-            <div class="mini-task"><strong>2-minute task:</strong> Choose one school problem—heavy bags, wasted water, lost stationery or a noisy corridor. Write one “How might we…” statement. Then imagine two different solutions.</div>
-            <div class="quick-check">
-              <strong>Quick check:</strong> Before designing a better pencil grip, what should you do first?
-              <button class="reveal" type="button">Reveal answer</button>
-              <div class="quick-answer hidden">Observe and speak to the person who finds writing difficult. Understand the user before building.</div>
-            </div>
-            <button class="secondary complete-lesson" type="button">Mark lesson complete</button>
-          </div>
-        </details>
-
-        <details class="lesson">
-          <summary>
-            <span class="lesson-number"><span>3</span></span>
-            <span class="lesson-title">Science for makers <small>Fair tests, forces, structures and circuits</small></span>
-            <span class="lesson-minutes">7 min</span>
-          </summary>
-          <div class="lesson-body">
-            <ul>
-              <li><strong>Fair test:</strong> change only one factor and keep the others the same.</li>
-              <li><strong>Friction:</strong> opposes motion; rough surfaces usually create more friction.</li>
-              <li><strong>Structures:</strong> triangles, folds and wide bases can add strength or stability.</li>
-              <li><strong>Simple circuit:</strong> a cell, wires and output need a complete closed path.</li>
-              <li><strong>Conductors:</strong> metals usually carry electricity and heat well; plastic and dry wood usually do not.</li>
-            </ul>
-            <div class="mini-task"><strong>3-minute test:</strong> Make a small bridge from flat paper and place coins on it. Now fold the paper like an accordion and try again. Record which shape holds more coins and why you think it does.</div>
-            <div class="quick-check">
-              <strong>Quick check:</strong> To test whether wheel size changes a toy car’s travel distance, what must remain the same?
-              <button class="reveal" type="button">Reveal answer</button>
-              <div class="quick-answer hidden">Keep the car, surface, starting point and push the same; change only wheel size.</div>
-            </div>
-            <button class="secondary complete-lesson" type="button">Mark lesson complete</button>
-          </div>
-        </details>
-
-        <details class="lesson">
-          <summary>
-            <span class="lesson-number"><span>4</span></span>
-            <span class="lesson-title">Computing and robotics basics <small>Algorithms, conditions, sensors and outputs</small></span>
-            <span class="lesson-minutes">7 min</span>
-          </summary>
-          <div class="lesson-body">
-            <ul>
-              <li>An <strong>algorithm</strong> is a clear, ordered set of steps.</li>
-              <li>A <strong>loop</strong> repeats steps. “Repeat 4 times: move 2 steps” means 8 steps.</li>
-              <li>A <strong>condition</strong> makes a decision: IF it is dark, THEN switch on the lamp.</li>
-              <li>A <strong>sensor</strong> receives information—light, distance, moisture or temperature.</li>
-              <li>An <strong>output</strong> acts—an LED glows, a buzzer sounds or a motor moves.</li>
-              <li><strong>Debugging</strong> means tracing instructions to find and fix an error.</li>
-            </ul>
-            <div class="mini-task"><strong>2-minute task:</strong> Write an algorithm for brushing teeth using no more than eight numbered steps. Ask someone to point out any missing or unclear instruction.</div>
-            <div class="quick-check">
-              <strong>Quick check:</strong> Complete the rule for a plant alarm: IF the soil is dry, THEN ______.
-              <button class="reveal" type="button">Reveal answer</button>
-              <div class="quick-answer hidden">Turn on a light or buzzer (output) to tell the user the plant needs water.</div>
-            </div>
-            <button class="secondary complete-lesson" type="button">Mark lesson complete</button>
-          </div>
-        </details>
-
-        <details class="lesson">
-          <summary>
-            <span class="lesson-number"><span>5</span></span>
-            <span class="lesson-title">Build a paper prototype <small>Make, test and improve with simple material</small></span>
-            <span class="lesson-minutes">8 min</span>
-          </summary>
-          <div class="lesson-body">
-            <p><strong>Challenge:</strong> Design a phone stand or book stand using only waste cardboard and tape.</p>
-            <ol>
-              <li>Sketch two possible shapes—do not build the first idea immediately.</li>
-              <li>Choose one using three criteria: stable, simple and low material use.</li>
-              <li>Build a rough version. It does not need decoration.</li>
-              <li>Test it with a book or similarly sized safe object.</li>
-              <li>Change one weak feature and test again.</li>
-            </ol>
-            <div class="remember"><strong>Say this aloud:</strong> “My first version did ____. During testing I noticed ____. So I changed ____. The next test showed ____.” That is excellent ATL evidence.</div>
-            <div class="quick-check">
-              <strong>Quick check:</strong> Why should an early prototype be quick and inexpensive?
-              <button class="reveal" type="button">Reveal answer</button>
-              <div class="quick-answer hidden">Because its purpose is to learn and change the idea before spending lots of time or material.</div>
-            </div>
-            <button class="secondary complete-lesson" type="button">Mark lesson complete</button>
-          </div>
-        </details>
-
-        <details class="lesson">
-          <summary>
-            <span class="lesson-number"><span>6</span></span>
-            <span class="lesson-title">Ace the interview or pitch <small>Explain clearly and collaborate</small></span>
-            <span class="lesson-minutes">5 min</span>
-          </summary>
-          <div class="lesson-body">
-            <h4>The five-sentence pitch</h4>
-            <ol>
-              <li><strong>Problem:</strong> “I noticed that…”</li>
-              <li><strong>User:</strong> “This affects…”</li>
-              <li><strong>Idea:</strong> “My solution would…”</li>
-              <li><strong>Test:</strong> “I would check whether it works by…”</li>
-              <li><strong>Improvement:</strong> “Based on feedback, I would…”</li>
-            </ol>
-            <div class="mini-task"><strong>2-minute rehearsal:</strong> Present your cardboard prototype or one school problem using the five sentences. Speak slowly. If you do not know something, say: “I don’t know yet, but I would find out by…”</div>
-            <div class="remember"><strong>Team rule:</strong> Listen, build on others’ ideas, share tools safely and use evidence—not loudness—to choose a solution.</div>
-            <button class="secondary complete-lesson" type="button">Mark lesson complete</button>
-          </div>
-        </details>
-
-        <div class="course-finish" id="courseFinish">
-          🎉 Crash course complete! Take a two-minute water break, then start the ATL Explorer Challenge below.
-        </div>
+      <div class="how-card">
+        <div class="how-num">02</div>
+        <h3>Learn by doing</h3>
+        <p>Every question comes with hints, explanations and fun facts so you actually understand — not just memorize.</p>
       </div>
-    </section>
-
-    <section class="panel" aria-labelledby="quizHeading">
-      <div class="quiz-head">
-        <div class="quiz-title-row">
-          <div>
-            <h2 id="quizHeading">ATL Explorer Challenge</h2>
-            <p id="quizSubtitle">20 of 100 questions · a different mix every attempt</p>
-          </div>
-          <div class="score-chip" id="scoreChip">Ready?</div>
-        </div>
-        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="how-card">
+        <div class="how-num">03</div>
+        <h3>Get better every day</h3>
+        <p>The more you practice, the sharper your skills get. Check back daily for new challenges.</p>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="quiz-body">
-        <section class="start-screen" id="startScreen">
-          <div>
-            <h3>Ready to think like an innovator?</h3>
-            <p>This quiz rewards careful thinking—not speed or memorised technical words. Read every option before choosing.</p>
-            <ul class="how-list">
-              <li><span class="tick">✓</span><span>20 questions selected from a 100-question bank</span></li>
-              <li><span class="tick">✓</span><span>Five skill areas, balanced in every attempt</span></li>
-              <li><span class="tick">✓</span><span>Instant explanations in Practice Mode</span></li>
-              <li><span class="tick">✓</span><span>A category-wise report at the end</span></li>
-            </ul>
-          </div>
-          <div class="setup-card">
-            <label for="studentName">Explorer's name <small>(optional)</small></label>
-            <input id="studentName" maxlength="30" autocomplete="name" placeholder="Type your name">
-            <div class="mode-grid" role="radiogroup" aria-label="Quiz mode">
-              <label class="mode-option">
-                <input type="radio" name="mode" value="practice" checked>
-                <span>📘 Practice</span>
-              </label>
-              <label class="mode-option">
-                <input type="radio" name="mode" value="exam">
-                <span>⏱️ Exam</span>
-              </label>
-            </div>
-            <button class="primary full" id="startBtn">Start the challenge →</button>
-          </div>
-        </section>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">For <span>Kids</span></div>
+  <div class="footer-sub">Made for curious minds everywhere 🌟</div>
+  <div class="footer-links">
+    <a href="./spelling-bee.html">Spelling Bee</a>
+    <a href="./atl-quiz.html">ATL Prep</a>
+    <a href="./innovation.html">Innovation Gym</a>
+  </div>
+</footer>
 
-        <section class="question-screen hidden" id="questionScreen" aria-live="polite">
-          <div class="question-meta">
-            <span class="category" id="categoryTag"></span>
-            <span class="question-count" id="questionCount"></span>
-          </div>
-          <h3 id="questionText"></h3>
-          <div class="options" id="options"></div>
-          <div class="feedback hidden" id="feedback"></div>
-          <div class="question-actions">
-            <button class="secondary" id="skipBtn">Skip for now</button>
-            <button class="primary" id="nextBtn" disabled>Check answer</button>
-          </div>
-        </section>
-
-        <section class="result-screen hidden" id="resultScreen">
-          <div class="result-top">
-            <div class="score-ring" id="scoreRing">
-              <div><b id="finalScore">0/20</b><small id="percentage">0%</small></div>
-            </div>
-            <div>
-              <h3 id="resultTitle">Challenge complete!</h3>
-              <p id="resultMessage"></p>
-            </div>
-          </div>
-          <div class="breakdown" id="breakdown"></div>
-          <div class="feedback" id="focusTip"></div>
-          <div class="result-actions">
-            <button class="primary" id="retryBtn">Try a fresh set</button>
-            <button class="secondary" id="reviewBtn">Review answers</button>
-            <button class="secondary" id="printBtn">Print result</button>
-          </div>
-        </section>
-
-        <section class="review-screen hidden" id="reviewScreen">
-          <h3>Answer review</h3>
-          <div id="reviewList"></div>
-          <button class="primary" id="backToResultBtn">Back to result</button>
-        </section>
-      </div>
-    </section>
-
-    <section class="tips">
-      <h2>A simple 7-day preparation plan</h2>
-      <div class="tip-grid">
-        <div class="tip"><strong>Days 1–2 · Notice problems</strong><span>List five small problems at home or school. Ask: who faces each problem, and why?</span></div>
-        <div class="tip"><strong>Days 3–4 · Build small</strong><span>Make one solution using cardboard, tape or reused material. Test it with someone.</span></div>
-        <div class="tip"><strong>Days 5–6 · Logic + science</strong><span>Practise patterns, circuits, forces, measurements and step-by-step instructions.</span></div>
-        <div class="tip"><strong>Day 7 · Explain clearly</strong><span>Give a two-minute pitch: problem, user, idea, test result and next improvement.</span></div>
-        <div class="tip"><strong>In the interview</strong><span>Say “I don't know yet, but I would test…” when unsure. Curiosity beats bluffing.</span></div>
-        <div class="tip"><strong>Maker rule</strong><span>A failed prototype is useful evidence. Explain what you learned and what you would change.</span></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="shell">
-    Independent practice resource · Based on publicly available ATL curriculum themes · Not affiliated with or endorsed by AIM/NITI Aayog
-  </footer>
-
-  <script src="questions-core.js"></script>
-  <script src="questions-extra.js"></script>
-  <script src="app.js"></script>
+<script>
+// Rotate featured word each day
+const words = [
+  { word: 'Perseverance', hint: 'Noun · Continuing to do something even when it\'s difficult' },
+  { word: 'Magnificent',  hint: 'Adjective · Impressively beautiful or elaborate' },
+  { word: 'Benevolent',   hint: 'Adjective · Well-meaning and kindly' },
+  { word: 'Eloquent',     hint: 'Adjective · Fluent or persuasive in speaking or writing' },
+  { word: 'Ambiguous',    hint: 'Adjective · Open to more than one interpretation' },
+  { word: 'Diligent',     hint: 'Adjective · Having or showing care and effort in work' },
+  { word: 'Ephemeral',    hint: 'Adjective · Lasting for a very short time' },
+];
+const today = new Date();
+const idx = (today.getFullYear() * 365 + today.getMonth() * 31 + today.getDate()) % words.length;
+const entry = words[idx];
+document.getElementById('word-of-day').textContent = entry.word;
+document.getElementById('word-hint').textContent    = entry.hint;
+</script>
 </body>
 </html>

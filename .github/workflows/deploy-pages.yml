@@ -1,4 +1,4 @@
-name: Deploy ATL Explorer to GitHub Pages
+name: Deploy For Kids Learning Lab to GitHub Pages
 
 on:
   push:

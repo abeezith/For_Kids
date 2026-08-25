@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spelling Bee Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ───────────────────────────────────────────── */
+:root {
+  --bg:          #F8F6F0;
+  --bg-card:     #FFFFFF;
+  --bg-card-2:   #F2EEE6;
+  --surface:     #E8E3D8;
+  --ink:         #1A1512;
+  --ink-mid:     #4A443C;
+  --ink-soft:    #8A837A;
+  --amber:       #D97706;
+  --amber-glow:  #F59E0B;
+  --amber-pale:  #FEF3C7;
+  --amber-ring:  rgba(217,119,6,0.25);
+  --correct:     #059669;
+  --correct-pale:#D1FAE5;
+  --wrong:       #DC2626;
+  --wrong-pale:  #FEE2E2;
+  --border:      #D4CEC4;
+  --shadow-sm:   0 1px 4px rgba(0,0,0,0.07);
+  --shadow:      0 4px 16px rgba(0,0,0,0.09), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-lg:   0 12px 40px rgba(0,0,0,0.12), 0 3px 10px rgba(0,0,0,0.06);
+  --r:           12px;
+  --r-sm:        8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:          #0E1117;
+  --bg-card:     #181F2E;
+  --bg-card-2:   #131924;
+  --surface:     #212E42;
+  --ink:         #EDE9E3;
+  --ink-mid:     #B0A99F;
+  --ink-soft:    #655F58;
+  --amber:       #F59E0B;
+  --amber-glow:  #FCD34D;
+  --amber-pale:  #1C1200;
+  --amber-ring:  rgba(245,158,11,0.3);
+  --correct:     #10B981;
+  --correct-pale:#022C22;
+  --wrong:       #EF4444;
+  --wrong-pale:  #2C0A0A;
+  --border:      #273346;
+  --shadow-sm:   0 1px 4px rgba(0,0,0,0.3);
+  --shadow:      0 4px 16px rgba(0,0,0,0.35), 0 1px 3px rgba(0,0,0,0.2);
+  --shadow-lg:   0 12px 40px rgba(0,0,0,0.5), 0 3px 10px rgba(0,0,0,0.3);
+}}
+:root[data-theme="dark"]{
+  --bg:#0E1117;--bg-card:#181F2E;--bg-card-2:#131924;--surface:#212E42;
+  --ink:#EDE9E3;--ink-mid:#B0A99F;--ink-soft:#655F58;
+  --amber:#F59E0B;--amber-glow:#FCD34D;--amber-pale:#1C1200;--amber-ring:rgba(245,158,11,0.3);
+  --correct:#10B981;--correct-pale:#022C22;--wrong:#EF4444;--wrong-pale:#2C0A0A;
+  --border:#273346;
+  --shadow-sm:0 1px 4px rgba(0,0,0,0.3);
+  --shadow:0 4px 16px rgba(0,0,0,0.35),0 1px 3px rgba(0,0,0,0.2);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.5),0 3px 10px rgba(0,0,0,0.3);
+}
+
+/* ── RESET ───────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);
+  min-height:100vh;font-size:16px;line-height:1.6;
+  transition:background .25s,color .25s;
+}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input{font-family:inherit;border:none;outline:none}
+
+/* ── SCREEN SYSTEM ───────────────────────────────────── */
+.screen{display:none;min-height:100vh;flex-direction:column;animation:fadeUp .3s ease}
+.screen.active{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SHARED HEADER ───────────────────────────────────── */
+.app-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 28px;border-bottom:1px solid var(--border);
+  background:var(--bg-card);position:sticky;top:0;z-index:50;
+}
+.logo{
+  font-family:'Playfair Display',serif;font-weight:900;font-size:1.2rem;
+  color:var(--amber);letter-spacing:-0.01em;display:flex;align-items:center;gap:8px;
+}
+.logo-bee{font-size:1.4rem}
+.header-right{display:flex;align-items:center;gap:12px}
+.score-chip{
+  background:var(--amber-pale);color:var(--amber);
+  font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:20px;
+  display:flex;align-items:center;gap:6px;
+}
+.streak-chip{
+  background:var(--bg-card-2);color:var(--ink-mid);
+  font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:20px;
+}
+.theme-btn{
+  width:36px;height:36px;border-radius:50%;background:var(--surface);
+  color:var(--ink-mid);font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.theme-btn:hover{background:var(--border)}
+.back-btn{
+  background:transparent;color:var(--ink-mid);font-size:.85rem;font-weight:500;
+  padding:6px 12px;border-radius:var(--r-sm);border:1px solid var(--border);
+  transition:background .2s;display:flex;align-items:center;gap:6px;
+}
+.back-btn:hover{background:var(--surface)}
+
+/* ── WELCOME SCREEN ──────────────────────────────────── */
+#screen-welcome{
+  background:var(--bg);
+}
+.welcome-body{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 20px;gap:48px;max-width:900px;margin:0 auto;width:100%;
+}
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.hero-icon{
+  font-size:5rem;line-height:1;
+  filter:drop-shadow(0 8px 24px rgba(217,119,6,0.4));
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-title{
+  font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;
+  letter-spacing:-0.03em;line-height:1.1;text-wrap:balance;color:var(--ink);
+}
+.hero-title span{color:var(--amber)}
+.hero-sub{
+  font-size:1.05rem;color:var(--ink-mid);max-width:500px;
+  font-weight:400;letter-spacing:0.01em;
+}
+.mode-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:100%;max-width:700px;
+}
+@media(max-width:520px){.mode-grid{grid-template-columns:1fr}}
+.mode-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);
+  padding:24px;cursor:pointer;transition:all .2s;text-align:left;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.mode-card:hover{
+  border-color:var(--amber);transform:translateY(-2px);box-shadow:var(--shadow);
+}
+.mode-card:hover .mode-number{color:var(--amber)}
+.mode-number{
+  font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;
+  color:var(--border);line-height:1;margin-bottom:10px;transition:color .2s;
+  font-variant-numeric:tabular-nums;
+}
+.mode-title{font-size:1rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.mode-desc{font-size:.85rem;color:var(--ink-soft);line-height:1.5}
+.mode-tag{
+  display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;background:var(--amber-pale);color:var(--amber);
+  padding:3px 8px;border-radius:4px;margin-top:10px;
+}
+
+/* ── DIFFICULTY PICKER ───────────────────────────────── */
+#screen-difficulty{background:var(--bg);align-items:center;justify-content:center}
+.diff-body{
+  display:flex;flex-direction:column;align-items:center;gap:32px;
+  padding:40px 20px;max-width:560px;width:100%;
+}
+.diff-body h2{
+  font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;
+  text-align:center;color:var(--ink);
+}
+.diff-cards{display:flex;flex-direction:column;gap:14px;width:100%}
+.diff-card{
+  background:var(--bg-card);border:2px solid var(--border);border-radius:var(--r);
+  padding:20px 24px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:16px;
+}
+.diff-card:hover{border-color:var(--amber);box-shadow:var(--shadow)}
+.diff-icon{font-size:1.8rem;flex-shrink:0}
+.diff-info h3{font-size:1rem;font-weight:700;margin-bottom:3px}
+.diff-info p{font-size:.83rem;color:var(--ink-soft)}
+.diff-badge{
+  margin-left:auto;font-size:.75rem;font-weight:600;padding:4px 10px;
+  border-radius:20px;white-space:nowrap;flex-shrink:0;
+}
+.diff-badge.regional{background:var(--correct-pale);color:var(--correct)}
+.diff-badge.state{background:var(--amber-pale);color:var(--amber)}
+.diff-badge.national{background:var(--wrong-pale);color:var(--wrong)}
+
+/* ── QUIZ SCREEN ─────────────────────────────────────── */
+#screen-quiz{background:var(--bg)}
+.quiz-body{
+  flex:1;display:grid;grid-template-columns:1fr 1.2fr;
+  gap:0;min-height:calc(100vh - 61px);
+}
+@media(max-width:700px){.quiz-body{grid-template-columns:1fr;min-height:auto}}
+.quiz-info{
+  background:var(--bg-card);border-right:1px solid var(--border);
+  padding:36px 32px;display:flex;flex-direction:column;gap:20px;overflow-y:auto;
+}
+.word-origin-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--amber-pale);color:var(--amber);
+  font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:5px 12px;border-radius:20px;width:fit-content;
+}
+.quiz-phonetic{
+  font-family:'Courier New',monospace;font-size:1.1rem;
+  color:var(--ink-mid);letter-spacing:.06em;
+}
+.quiz-pos{
+  display:inline-block;font-size:.78rem;font-weight:600;
+  background:var(--surface);color:var(--ink-mid);padding:3px 10px;border-radius:4px;
+  font-style:italic;margin-bottom:2px;
+}
+.quiz-definition{
+  font-size:1rem;color:var(--ink);line-height:1.65;
+}
+.quiz-sentence{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:.95rem;color:var(--ink-mid);border-left:3px solid var(--amber);
+  padding-left:16px;line-height:1.7;
+}
+.info-divider{height:1px;background:var(--border)}
+.info-label{
+  font-size:.73rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:6px;
+}
+.hint-btn{
+  background:transparent;border:1.5px dashed var(--border);color:var(--ink-soft);
+  font-size:.83rem;font-weight:500;padding:9px 16px;border-radius:var(--r-sm);
+  transition:all .2s;width:fit-content;
+}
+.hint-btn:hover{border-color:var(--amber);color:var(--amber);background:var(--amber-pale)}
+.hint-text{
+  font-size:.9rem;color:var(--ink-mid);background:var(--bg-card-2);
+  border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 16px;
+  line-height:1.6;display:none;
+}
+.hint-text.visible{display:block}
+
+.quiz-input-area{
+  padding:36px 32px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:28px;
+}
+.hex-grid-wrap{
+  display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+  max-width:500px;padding:12px;
+}
+.hex-cell{
+  width:46px;height:52px;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;
+  color:var(--ink);transition:background .15s,transform .1s;
+  user-select:none;
+}
+.hex-cell.filled{background:var(--amber);color:#fff}
+.hex-cell.correct-cell{background:var(--correct);color:#fff}
+.hex-cell.wrong-cell{background:var(--wrong);color:#fff}
+@keyframes hexPop{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.hex-cell.pop{animation:hexPop .18s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.hex-grid-wrap.shake{animation:shake .4s ease}
+
+.spell-input-wrap{
+  position:relative;display:flex;align-items:center;
+  background:var(--bg-card);border:2px solid var(--border);
+  border-radius:var(--r);width:100%;max-width:400px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.spell-input-wrap:focus-within{
+  border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-ring);
+}
+.spell-input{
+  flex:1;padding:14px 18px;font-size:1.1rem;letter-spacing:.08em;
+  background:transparent;color:var(--ink);text-transform:lowercase;
+}
+.spell-input::placeholder{color:var(--ink-soft);font-size:.95rem;letter-spacing:0}
+.spell-submit{
+  background:var(--amber);color:#fff;font-weight:700;font-size:.9rem;
+  padding:10px 20px;border-radius:var(--r-sm);margin:4px;
+  transition:background .2s,transform .1s;letter-spacing:.03em;
+}
+.spell-submit:hover{background:var(--amber-glow)}
+.spell-submit:active{transform:scale(.97)}
+.quiz-prompt{
+  font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;
+  text-align:center;color:var(--ink);line-height:1.3;text-wrap:balance;
+}
+.quiz-prompt-sub{font-size:.85rem;color:var(--ink-soft);text-align:center}
+.listen-btn{
+  background:var(--ink);color:var(--bg-card);font-weight:700;font-size:.92rem;
+  padding:11px 18px;border-radius:999px;transition:transform .15s,opacity .2s;
+}
+.listen-btn:hover{transform:translateY(-1px)}
+.listen-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.speech-status{font-size:.78rem;color:var(--ink-soft);text-align:center;max-width:420px;line-height:1.4}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* ── FEEDBACK PANEL ──────────────────────────────────── */
+.feedback-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);
+  z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.feedback-overlay.visible{display:flex}
+.feedback-card{
+  background:var(--bg-card);border-radius:16px;padding:36px;
+  max-width:580px;width:100%;box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;gap:20px;
+  animation:fadeUp .25s ease;
+  max-height:90vh;overflow-y:auto;
+}
+.feedback-result{
+  display:flex;align-items:center;gap:14px;padding:16px 20px;
+  border-radius:var(--r);font-weight:700;font-size:1rem;
+}
+.feedback-result.correct{background:var(--correct-pale);color:var(--correct)}
+.feedback-result.wrong{background:var(--wrong-pale);color:var(--wrong)}
+.feedback-icon{font-size:1.6rem;flex-shrink:0}
+.feedback-word{
+  font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;
+  color:var(--ink);letter-spacing:.02em;
+}
+.pillar{
+  background:var(--bg-card-2);border:1px solid var(--border);
+  border-radius:var(--r-sm);padding:14px 16px;
+}
+.pillar-label{
+  font-size:.73rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:6px;
+}
+.pillar-text{font-size:.9rem;color:var(--ink-mid);line-height:1.6}
+.pillar-text strong{color:var(--ink)}
+.feedback-next{
+  background:var(--amber);color:#fff;font-weight:700;font-size:.95rem;
+  padding:13px 24px;border-radius:var(--r-sm);transition:background .2s;
+  text-align:center;
+}
+.feedback-next:hover{background:var(--amber-glow)}
+
+/* ── DIAGNOSTIC SCREEN ───────────────────────────────── */
+#screen-diagnostic{background:var(--bg)}
+.diag-body{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:40px 20px;gap:24px;max-width:640px;
+  margin:0 auto;width:100%;
+}
+.diag-progress{
+  width:100%;display:flex;gap:8px;align-items:center;
+}
+.progress-seg{
+  flex:1;height:4px;border-radius:2px;background:var(--surface);
+  transition:background .3s;
+}
+.progress-seg.done{background:var(--amber)}
+.progress-seg.active{background:var(--amber-glow)}
+.diag-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px 32px;width:100%;box-shadow:var(--shadow);
+}
+.diag-card .quiz-phonetic{margin-top:12px}
+
+/* ── ROOT EXPLORER ───────────────────────────────────── */
+#screen-roots{background:var(--bg)}
+.roots-body{flex:1;padding:32px 24px;max-width:860px;margin:0 auto;width:100%}
+.roots-title{
+  font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;
+  margin-bottom:24px;color:var(--ink);
+}
+.lang-tabs{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;
+}
+.lang-tab{
+  background:var(--surface);color:var(--ink-mid);border:1px solid var(--border);
+  font-size:.85rem;font-weight:600;padding:8px 18px;border-radius:20px;
+  cursor:pointer;transition:all .2s;
+}
+.lang-tab:hover{border-color:var(--amber);color:var(--amber)}
+.lang-tab.active{background:var(--amber);color:#fff;border-color:var(--amber)}
+.roots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.root-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px;box-shadow:var(--shadow-sm);
+}
+.root-name{
+  font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;
+  color:var(--amber);margin-bottom:4px;
+}
+.root-meaning{font-size:.82rem;color:var(--ink-soft);margin-bottom:12px;font-style:italic}
+.root-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.root-word-chip{
+  font-size:.78rem;font-weight:500;background:var(--surface);color:var(--ink-mid);
+  padding:3px 10px;border-radius:12px;
+}
+
+/* ── WORD STUDY SCREEN ───────────────────────────────── */
+#screen-study{background:var(--bg)}
+.study-body{flex:1;padding:32px 24px;max-width:720px;margin:0 auto;width:100%}
+.study-title{
+  font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;
+  margin-bottom:8px;color:var(--ink);
+}
+.study-sub{font-size:.9rem;color:var(--ink-soft);margin-bottom:24px}
+.study-search{
+  display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;
+}
+.study-input-wrap{
+  flex:1;min-width:200px;display:flex;align-items:center;
+  background:var(--bg-card);border:2px solid var(--border);
+  border-radius:var(--r);transition:border-color .2s,box-shadow .2s;
+}
+.study-input-wrap:focus-within{
+  border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-ring);
+}
+.study-input{
+  flex:1;padding:12px 18px;font-size:1rem;background:transparent;
+  color:var(--ink);
+}
+.study-input::placeholder{color:var(--ink-soft)}
+.study-go{
+  background:var(--amber);color:#fff;font-weight:700;padding:12px 22px;
+  border-radius:var(--r-sm);transition:background .2s;
+}
+.study-go:hover{background:var(--amber-glow)}
+.study-result{display:none}
+.study-result.visible{display:block}
+.study-word-display{
+  font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;
+  color:var(--ink);margin-bottom:8px;letter-spacing:.02em;
+}
+.study-pillars{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.study-not-found{
+  background:var(--bg-card-2);border:1px solid var(--border);border-radius:var(--r);
+  padding:24px;text-align:center;color:var(--ink-soft);font-size:.95rem;
+}
+.browse-list{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;
+}
+.browse-chip{
+  background:var(--bg-card);border:1px solid var(--border);color:var(--ink-mid);
+  font-size:.82rem;padding:6px 14px;border-radius:20px;cursor:pointer;
+  transition:all .2s;
+}
+.browse-chip:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ── RESULTS SCREEN ──────────────────────────────────── */
+#screen-results{background:var(--bg);align-items:center;justify-content:center}
+.results-body{
+  display:flex;flex-direction:column;align-items:center;gap:28px;
+  padding:40px 20px;max-width:520px;width:100%;text-align:center;
+}
+.results-icon{font-size:5rem;line-height:1}
+.results-title{
+  font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--ink);
+}
+.results-score-big{
+  font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;
+  color:var(--amber);line-height:1;
+}
+.results-label{font-size:.85rem;color:var(--ink-soft);margin-top:4px;font-variant-numeric:tabular-nums}
+.results-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;
+}
+.results-stat{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px;
+}
+.results-stat-num{
+  font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--ink);
+}
+.results-stat-label{font-size:.78rem;color:var(--ink-soft);margin-top:2px}
+.results-cta{
+  background:var(--amber);color:#fff;font-weight:700;font-size:.95rem;
+  padding:14px 32px;border-radius:var(--r-sm);transition:background .2s;width:100%;
+}
+.results-cta:hover{background:var(--amber-glow)}
+.results-secondary{
+  background:transparent;color:var(--ink-mid);font-size:.9rem;font-weight:500;
+  padding:10px 24px;border-radius:var(--r-sm);border:1px solid var(--border);
+  transition:background .2s;width:100%;
+}
+.results-secondary:hover{background:var(--surface)}
+
+/* ── DIAG RESULTS ────────────────────────────────────── */
+.diag-result-section{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px;width:100%;
+}
+.diag-result-section h3{
+  font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:12px;
+}
+.diag-weakness-item{
+  padding:10px 14px;background:var(--bg-card-2);border-radius:var(--r-sm);
+  margin-bottom:8px;font-size:.88rem;color:var(--ink-mid);
+}
+.diag-weakness-item strong{color:var(--ink);display:block;margin-bottom:2px}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:700px){
+  .quiz-info,.quiz-input-area{padding:24px 20px}
+  .quiz-input-area{padding-top:28px}
+  .app-header{padding:12px 16px}
+  .hero-title{font-size:2rem}
+  .hex-cell{width:38px;height:43px;font-size:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ WELCOME ═══════════════ -->
+<div id="screen-welcome" class="screen active">
+  <header class="app-header">
+    <a href="./index.html" class="back-btn" style="text-decoration:none">← For Kids Home</a>
+    <div class="logo"><span class="logo-bee">🐝</span> Spelling Bee Engine</div>
+    <div class="header-right">
+      <button class="theme-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle light or dark theme">☀️</button>
+    </div>
+  </header>
+  <div class="welcome-body">
+    <div class="hero">
+      <div class="hero-icon">🐝</div>
+      <h1 class="hero-title">Master Every <span>Word</span> You Encounter</h1>
+      <p class="hero-sub">Etymology-powered training for spelling bee competitors. From regional bees to the Scripps National.</p>
+    </div>
+    <div class="mode-grid">
+      <button class="mode-card" onclick="showDifficulty()">
+        <div class="mode-number">01</div>
+        <div class="mode-title">Start Quizzing</div>
+        <div class="mode-desc">Interactive practice with real competition words and instant etymology breakdowns.</div>
+        <div class="mode-tag">Regional · State · National</div>
+      </button>
+      <button class="mode-card" onclick="startDiagnostic()">
+        <div class="mode-number">02</div>
+        <div class="mode-title">Diagnostic Test</div>
+        <div class="mode-desc">5 calibration words to pinpoint your exact strengths and weaknesses.</div>
+        <div class="mode-tag">5 Words · Personalized</div>
+      </button>
+      <button class="mode-card" onclick="showRoots()">
+        <div class="mode-number">03</div>
+        <div class="mode-title">Explore Roots</div>
+        <div class="mode-desc">Deep-dive into Greek, Latin, French & German patterns. See all words that share a root.</div>
+        <div class="mode-tag">Greek · Latin · French · German</div>
+      </button>
+      <button class="mode-card" onclick="showStudy()">
+        <div class="mode-number">04</div>
+        <div class="mode-title">Study a Word</div>
+        <div class="mode-desc">Deconstruct any word in our database: etymology, pattern, and a mnemonic hook.</div>
+        <div class="mode-tag">Search · Explore</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ DIFFICULTY ═══════════════ -->
+<div id="screen-difficulty" class="screen">
+  <header class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-welcome')">← Back</button>
+    <div class="logo"><span class="logo-bee">🐝</span> Spelling Bee Engine</div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">☀️</button>
+  </header>
+  <div class="diff-body">
+    <h2>Choose Your Level</h2>
+    <div class="diff-cards">
+      <button class="diff-card" onclick="startQuiz('regional')">
+        <div class="diff-icon">🌱</div>
+        <div class="diff-info">
+          <h3>Regional Bee</h3>
+          <p>Common tricky words. Perfect for building confidence with French and Latin patterns.</p>
+        </div>
+        <div class="diff-badge regional">Beginner</div>
+      </button>
+      <button class="diff-card" onclick="startQuiz('state')">
+        <div class="diff-icon">⚡</div>
+        <div class="diff-info">
+          <h3>State Bee</h3>
+          <p>Greek combining forms, silent consonants, and complex Latin suffixes.</p>
+        </div>
+        <div class="diff-badge state">Intermediate</div>
+      </button>
+      <button class="diff-card" onclick="startQuiz('national')">
+        <div class="diff-icon">🏆</div>
+        <div class="diff-info">
+          <h3>National Bee</h3>
+          <p>Loanwords, rare etymologies, and the words that decide champions.</p>
+        </div>
+        <div class="diff-badge national">Advanced</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<div id="screen-quiz" class="screen">
+  <header class="app-header">
+    <button class="back-btn" onclick="exitQuiz()">← Exit</button>
+    <div class="logo"><span class="logo-bee">🐝</span> Spelling Bee Engine</div>
+    <div class="header-right">
+      <div class="streak-chip" id="streakChip">🔥 0 streak</div>
+      <div class="score-chip" id="scoreChip">⭐ 0 pts</div>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">☀️</button>
+    </div>
+  </header>
+  <div class="quiz-body">
+    <div class="quiz-info">
+      <div>
+        <div class="word-origin-badge" id="q-origin">🌍 Latin</div>
+      </div>
+      <div>
+        <div class="quiz-phonetic" id="q-phonetic">lee-AY-zon</div>
+        <div style="margin-top:6px"><span class="quiz-pos" id="q-pos">noun</span></div>
+      </div>
+      <div class="quiz-definition" id="q-definition">Loading definition...</div>
+      <div class="info-divider"></div>
+      <div>
+        <div class="info-label">Example Sentence</div>
+        <div class="quiz-sentence" id="q-sentence">Loading sentence...</div>
+      </div>
+      <div class="info-divider"></div>
+      <div>
+        <div class="info-label">Need a hint?</div>
+        <button class="hint-btn" id="hintBtn" onclick="showHint()">💡 Show pattern hint (-5 pts)</button>
+        <div class="hint-text" id="hintText"></div>
+      </div>
+    </div>
+    <div class="quiz-input-area">
+      <div class="quiz-prompt">Hear the word, then spell it</div>
+      <div class="quiz-prompt-sub" id="q-progress">Word 1 of 10</div>
+      <button class="listen-btn" id="quizListenBtn" type="button" onclick="speakCurrentWord('quiz')">🔊 Hear word</button>
+      <div class="speech-status" id="quizSpeechStatus" aria-live="polite">Select “Hear word” whenever you want the word repeated.</div>
+      <div class="hex-grid-wrap" id="hexGrid"></div>
+      <div class="spell-input-wrap">
+        <label class="sr-only" for="spellInput">Type the spelling you heard</label>
+        <input type="text" class="spell-input" id="spellInput"
+          placeholder="Type your answer…" autocomplete="off" autocorrect="off"
+          spellcheck="false" oninput="onSpellInput()" onkeydown="onSpellKeydown(event)">
+        <button class="spell-submit" onclick="submitSpelling()">Check →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ DIAGNOSTIC ═══════════════ -->
+<div id="screen-diagnostic" class="screen">
+  <header class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-welcome')">← Back</button>
+    <div class="logo"><span class="logo-bee">🐝</span> Diagnostic</div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">☀️</button>
+  </header>
+  <div class="diag-body">
+    <div class="diag-progress" id="diagProgress">
+      <div class="progress-seg active" id="dp0"></div>
+      <div class="progress-seg" id="dp1"></div>
+      <div class="progress-seg" id="dp2"></div>
+      <div class="progress-seg" id="dp3"></div>
+      <div class="progress-seg" id="dp4"></div>
+    </div>
+    <p style="font-size:.85rem;color:var(--ink-soft);text-align:center">
+      5 calibration words across difficulty levels — spell each one to reveal your weak spots
+    </p>
+    <div class="diag-card">
+      <div class="word-origin-badge" id="dq-origin">🌍 Latin</div>
+      <div class="quiz-phonetic" id="dq-phonetic" style="margin-top:16px">lee-AY-zon</div>
+      <span class="quiz-pos" id="dq-pos" style="margin-top:8px;display:inline-block">noun</span>
+      <div class="quiz-definition" id="dq-definition" style="margin-top:12px">Loading...</div>
+      <div class="info-divider" style="margin:16px 0"></div>
+      <div class="info-label">Example Sentence</div>
+      <div class="quiz-sentence" id="dq-sentence" style="margin-top:6px">Loading...</div>
+      <div style="margin-top:18px;text-align:center">
+        <button class="listen-btn" id="diagListenBtn" type="button" onclick="speakCurrentWord('diagnostic')">🔊 Hear word</button>
+        <div class="speech-status" id="diagSpeechStatus" aria-live="polite" style="margin:8px auto 0">Select “Hear word” whenever you want the word repeated.</div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <div class="spell-input-wrap" style="flex:1;min-width:200px">
+          <label class="sr-only" for="diagInput">Type the diagnostic word you heard</label>
+          <input type="text" class="spell-input" id="diagInput"
+            placeholder="Type your spelling…" autocomplete="off" autocorrect="off"
+            spellcheck="false" onkeydown="if(event.key==='Enter')submitDiag()">
+        </div>
+        <button class="spell-submit" onclick="submitDiag()">Check →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ROOTS ═══════════════ -->
+<div id="screen-roots" class="screen">
+  <header class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-welcome')">← Back</button>
+    <div class="logo"><span class="logo-bee">🐝</span> Root Explorer</div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">☀️</button>
+  </header>
+  <div class="roots-body">
+    <h2 class="roots-title">Explore Language Roots</h2>
+    <div class="lang-tabs" id="langTabs">
+      <button class="lang-tab active" onclick="showLang('greek')">🏛️ Greek</button>
+      <button class="lang-tab" onclick="showLang('latin')">🦅 Latin</button>
+      <button class="lang-tab" onclick="showLang('french')">🥐 French</button>
+      <button class="lang-tab" onclick="showLang('german')">🦅 German</button>
+    </div>
+    <div class="roots-grid" id="rootsGrid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ WORD STUDY ═══════════════ -->
+<div id="screen-study" class="screen">
+  <header class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-welcome')">← Back</button>
+    <div class="logo"><span class="logo-bee">🐝</span> Word Study</div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">☀️</button>
+  </header>
+  <div class="study-body">
+    <h2 class="study-title">Deconstruct a Word</h2>
+    <p class="study-sub">Search any word in our database for its full etymological breakdown.</p>
+    <div class="study-search">
+      <div class="study-input-wrap">
+        <label class="sr-only" for="studyInput">Search the word database</label>
+        <input type="text" class="study-input" id="studyInput"
+          placeholder="e.g. liaison, ephemeral, schadenfreude…"
+          autocomplete="off" autocorrect="off" spellcheck="false"
+          onkeydown="if(event.key==='Enter')lookupWord()">
+      </div>
+      <button class="study-go" onclick="lookupWord()">Look Up →</button>
+    </div>
+    <div id="studyResult" class="study-result">
+      <div class="word-origin-badge" id="sw-origin">🌍</div>
+      <div class="study-word-display" id="sw-word"></div>
+      <div class="quiz-phonetic" id="sw-phonetic"></div>
+      <div style="margin-top:8px"><span class="quiz-pos" id="sw-pos"></span></div>
+      <div class="study-pillars" id="sw-pillars"></div>
+    </div>
+    <div class="study-sub" style="margin-top:28px;margin-bottom:10px">Browse all words:</div>
+    <div class="browse-list" id="browseList"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ RESULTS ═══════════════ -->
+<div id="screen-results" class="screen">
+  <header class="app-header">
+    <div class="logo"><span class="logo-bee">🐝</span> Spelling Bee Engine</div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">☀️</button>
+  </header>
+  <div class="results-body">
+    <div class="results-icon" id="resultsIcon">🏆</div>
+    <h2 class="results-title" id="resultsTitle">Round Complete!</h2>
+    <div>
+      <div class="results-score-big" id="resultsPts">0</div>
+      <div class="results-label">points earned</div>
+    </div>
+    <div class="results-grid">
+      <div class="results-stat">
+        <div class="results-stat-num" id="resultsCorrect">0</div>
+        <div class="results-stat-label">Correct</div>
+      </div>
+      <div class="results-stat">
+        <div class="results-stat-num" id="resultsWrong">0</div>
+        <div class="results-stat-label">Missed</div>
+      </div>
+      <div class="results-stat">
+        <div class="results-stat-num" id="resultsBestStreak">0</div>
+        <div class="results-stat-label">Best Streak</div>
+      </div>
+      <div class="results-stat">
+        <div class="results-stat-num" id="resultsAccuracy">0%</div>
+        <div class="results-stat-label">Accuracy</div>
+      </div>
+    </div>
+    <div id="resultsWeakSpots" style="width:100%"></div>
+    <button class="results-cta" onclick="showDifficulty()">Play Again →</button>
+    <button class="results-secondary" onclick="showScreen('screen-welcome')">Back to Menu</button>
+  </div>
+</div>
+
+<!-- ═══════════════ FEEDBACK OVERLAY ═══════════════ -->
+<div class="feedback-overlay" id="feedbackOverlay" role="dialog" aria-modal="true" aria-live="polite" aria-labelledby="feedbackMsg">
+  <div class="feedback-card">
+    <div class="feedback-result" id="feedbackResult">
+      <div class="feedback-icon" id="feedbackIcon">✅</div>
+      <div id="feedbackMsg">Correct!</div>
+    </div>
+    <div class="feedback-word" id="feedbackWord"></div>
+    <div id="feedbackPillars"></div>
+    <button class="feedback-next" id="feedbackNext" onclick="nextWord()">Next Word →</button>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   WORD DATABASE
+════════════════════════════════════════ */
+const WORDS = [
+  // ── REGIONAL ──
+  {word:"liaison",phonetic:"lee-AY-zon",ipa:"liˈeɪzɒn",pos:"noun",
+   definition:"A person or link that assists communication between groups.",
+   sentence:"The UN appointed a liaison to coordinate between the two delegations.",
+   origin:"French",flag:"🇫🇷",root:"lier = to bind",
+   pattern:"French -aison ending. First 'i' silent: L-I-A-I-S-O-N.",
+   mnemonic:"A LIAison LIES between two sides — LIA is the key cluster.",
+   difficulty:"regional"},
+
+  {word:"necessary",phonetic:"NESS-uh-sehr-ee",ipa:"ˈnɛsəsɛri",pos:"adjective",
+   definition:"Required or essential; unavoidable.",
+   sentence:"It is necessary to understand roots to master spelling.",
+   origin:"Latin",flag:"🏛️",root:"necesse = unavoidable (ne + cedere = not go away)",
+   pattern:"One C, two S's: Ne-C-eS-S-ary. Think shirt: 1 Collar, 2 Sleeves.",
+   mnemonic:"A shirt has 1 Collar and 2 Sleeves — NeCeSSary has 1 C and 2 S's.",
+   difficulty:"regional"},
+
+  {word:"accommodate",phonetic:"uh-KOM-uh-dayt",ipa:"əˈkɒmədeɪt",pos:"verb",
+   definition:"To provide space or adjust to meet the needs of someone.",
+   sentence:"The venue could accommodate five hundred guests.",
+   origin:"Latin",flag:"🏛️",root:"ad = to + commodus = fitting (com + modus = with measure)",
+   pattern:"Double C, double M: a-CC-o-MM-odate. Both letters double to make room.",
+   mnemonic:"ACCOMMODATE is big enough for everyone — double C and double M make space.",
+   difficulty:"regional"},
+
+  {word:"occurrence",phonetic:"uh-KUR-ents",ipa:"əˈkʌrəns",pos:"noun",
+   definition:"An incident or event; the fact of occurring.",
+   sentence:"The solar eclipse was a rare astronomical occurrence.",
+   origin:"Latin",flag:"🏛️",root:"ob = against + currere = to run → to run against something",
+   pattern:"Double C, double R: o-CC-u-RR-ence. Both pairs double — remember them together.",
+   mnemonic:"When something oCCuRRs, it RACES at you — double R to keep up the speed.",
+   difficulty:"regional"},
+
+  {word:"questionnaire",phonetic:"kwes-chun-AIR",ipa:"ˌkwɛstʃəˈnɛr",pos:"noun",
+   definition:"A set of written questions with spaces for answers.",
+   sentence:"Participants filled out a questionnaire before the study.",
+   origin:"French",flag:"🇫🇷",root:"question (Latin quaestio) + -naire (French agent suffix)",
+   pattern:"Double N before -aire: questio-NN-aire. French -aire ≠ -ner.",
+   mnemonic:"A questioNNaire ALWAYS asks — double the N to double the questions.",
+   difficulty:"regional"},
+
+  {word:"conscience",phonetic:"KON-shents",ipa:"ˈkɒnʃəns",pos:"noun",
+   definition:"One's inner moral sense of right and wrong.",
+   sentence:"Her conscience would not allow her to stay silent.",
+   origin:"Latin",flag:"🏛️",root:"con = with + scire = to know → knowing with oneself",
+   pattern:"Silent 'sc': con-SC-ience. The word SCIENCE hides inside: con-SCIENCE.",
+   mnemonic:"Your CONSCIENCE contains SCIENCE — your inner scientist knows right from wrong.",
+   difficulty:"regional"},
+
+  {word:"millennium",phonetic:"mil-EN-ee-um",ipa:"mɪˈlɛniəm",pos:"noun",
+   definition:"A period of one thousand years.",
+   sentence:"The new millennium brought sweeping technological change.",
+   origin:"Latin",flag:"🏛️",root:"mille = thousand + annum = year",
+   pattern:"Double L, double N: mi-LL-e-NN-ium. Both roots contribute a doubled letter.",
+   mnemonic:"A miLLeNNium = 1000 years. It takes DOUBLE letters to hold that much time.",
+   difficulty:"regional"},
+
+  {word:"bureaucracy",phonetic:"byoo-ROK-ruh-see",ipa:"bjʊˈrɒkrəsi",pos:"noun",
+   definition:"A system of complex rules and processes in government or organization.",
+   sentence:"The application was buried in bureaucracy for months.",
+   origin:"French + Greek",flag:"🇫🇷",root:"bureau (French desk/office) + -kratia (Greek: rule/power)",
+   pattern:"'eau' = /oh/ sound (French). -cracy = rule (Greek: kratia). b-u-r-EAU-cracy.",
+   mnemonic:"A BUREAU (desk) full of papers RULES you — bureaucracy controls with paperwork.",
+   difficulty:"regional"},
+
+  {word:"desiccate",phonetic:"DES-ih-kayt",ipa:"ˈdɛsɪkeɪt",pos:"verb",
+   definition:"To remove all moisture from; to dry completely.",
+   sentence:"The desert wind desiccated the fruit overnight.",
+   origin:"Latin",flag:"🏛️",root:"de = completely + siccus = dry → to dry out completely",
+   pattern:"One S, double C: de-S-i-CC-ate. The double C squeezes out moisture.",
+   mnemonic:"deSICCate is SICK of all moisture — the double C squeezes it bone dry.",
+   difficulty:"regional"},
+
+  {word:"miscellaneous",phonetic:"mis-uh-LAY-nee-us",ipa:"ˌmɪsəˈleɪniəs",pos:"adjective",
+   definition:"Of various types; a mixed assortment.",
+   sentence:"The attic contained a miscellaneous collection of old furniture.",
+   origin:"Latin",flag:"🏛️",root:"miscere = to mix → a mixture of things",
+   pattern:"Double L before 'aneous': misce-LL-aneous. Latin -aneous = of the nature of.",
+   mnemonic:"MISCeLLAneous: MISC (mixed) across all LANES — double L holds the mix together.",
+   difficulty:"regional"},
+
+  // ── STATE ──
+  {word:"acquiesce",phonetic:"ak-wee-ESS",ipa:"ˌækwiˈɛs",pos:"verb",
+   definition:"To accept something reluctantly but without protest.",
+   sentence:"He acquiesced to the board's decision despite his reservations.",
+   origin:"Latin",flag:"🏛️",root:"ad = to + quiescere = to be quiet → to grow quiet and submit",
+   pattern:"acQUIesce — 'qu' sounds /kw/. Final -esce = Latin 'becoming'. No 'ques' like 'question'.",
+   mnemonic:"acQUIesce — QUIetly giving in. The -esce is the sound of letting go.",
+   difficulty:"state"},
+
+  {word:"ephemeral",phonetic:"ih-FEM-er-ul",ipa:"ɪˈfɛmərəl",pos:"adjective",
+   definition:"Lasting for a very short time.",
+   sentence:"Cherry blossoms are ephemeral — they last barely a week.",
+   origin:"Greek",flag:"🏛️",root:"epi = on + hemera = day → lasting only one day",
+   pattern:"'ph' = /f/ (Greek rule). Root hEMERa = day: e-HEMER-al. -al adjective suffix.",
+   mnemonic:"EPHemeral: like a mayfly (Greek: ephemeros), born and gone in a single day.",
+   difficulty:"state"},
+
+  {word:"mnemonic",phonetic:"nih-MON-ik",ipa:"nɪˈmɒnɪk",pos:"adjective/noun",
+   definition:"A pattern or device that helps you remember something.",
+   sentence:"ROY G BIV is a classic mnemonic for the rainbow's colors.",
+   origin:"Greek",flag:"🏛️",root:"mneme = memory (goddess Mnemosyne, mother of the Muses)",
+   pattern:"Silent M at start: M-NEMONIC. The 'mn' cluster is purely Greek — no English word starts with spoken 'mn'.",
+   mnemonic:"Mnemonic starts with a silent M — you must MEMORIZE to remember the M is there.",
+   difficulty:"state"},
+
+  {word:"surreptitious",phonetic:"sur-ep-TISH-us",ipa:"ˌsʌrəpˈtɪʃəs",pos:"adjective",
+   definition:"Kept secret, especially because it would not be approved of; stealthy.",
+   sentence:"She cast a surreptitious glance at the answer sheet.",
+   origin:"Latin",flag:"🏛️",root:"sub = under + rapere = to seize → seized secretly from below",
+   pattern:"Double R: su-RR-eptitious. Ends -tious = /shus/. Sub → sur (assimilation before r).",
+   mnemonic:"SURReptitious: SURR quietly, like a secret agent creeping. Double R for extra stealth.",
+   difficulty:"state"},
+
+  {word:"ubiquitous",phonetic:"yoo-BIK-wih-tus",ipa:"juːˈbɪkwɪtəs",pos:"adjective",
+   definition:"Present, appearing, or found everywhere.",
+   sentence:"Smartphones have become ubiquitous in modern society.",
+   origin:"Latin",flag:"🏛️",root:"ubique = everywhere (ubi = where + que = and/each)",
+   pattern:"uBIQUitous — 'qu' = /kw/ sound. -ous = full of. Stress: yoo-BIK-wih-tus.",
+   mnemonic:"uBIQuitous: UBI (where) + QUE (every) = EVERY WHERE. It's omnipresent!",
+   difficulty:"state"},
+
+  {word:"onomatopoeia",phonetic:"on-oh-mat-oh-PEE-uh",ipa:"ˌɒnəˌmætəˈpiːə",pos:"noun",
+   definition:"Words formed from the sound associated with what they name (buzz, crash, hiss).",
+   sentence:"The poem used onomatopoeia to evoke the sounds of the storm.",
+   origin:"Greek",flag:"🏛️",root:"onoma = name + poiein = to make → making names from sounds",
+   pattern:"ono-mato-POE-I-A. The -poeia ending. Count the vowels at the end: O-E-I-A.",
+   mnemonic:"ONO-MATO-POEIA sounds like what it IS — say it loud and it makes noise!",
+   difficulty:"state"},
+
+  {word:"perspicacious",phonetic:"pur-spih-KAY-shus",ipa:"ˌpɜːspɪˈkeɪʃəs",pos:"adjective",
+   definition:"Having a ready insight; shrewd and perceptive.",
+   sentence:"The perspicacious journalist uncovered the scandal within days.",
+   origin:"Latin",flag:"🏛️",root:"per = through + specere = to look → seeing through things clearly",
+   pattern:"perSPICacious — SPIC from specere (to look). -acious = full of. Stress: KAY.",
+   mnemonic:"perSPICacious: SPIC and SPAN clear — you can SEE through absolutely everything.",
+   difficulty:"state"},
+
+  {word:"soliloquy",phonetic:"soh-LIL-oh-kwee",ipa:"səˈlɪləkwi",pos:"noun",
+   definition:"Speaking one's thoughts aloud when alone or regardless of listeners.",
+   sentence:"'To be or not to be' is the most famous soliloquy in English literature.",
+   origin:"Latin",flag:"🏛️",root:"solus = alone + loqui = to speak → speaking alone",
+   pattern:"soliLOQUY — LOQU from loqui (speak). Ends -quy not -que. No 'e' at the end.",
+   mnemonic:"SOLIloquy: SOLO + LOQUI (speak) = talking to yourself solo. QUY not QUE!",
+   difficulty:"state"},
+
+  {word:"chrysanthemum",phonetic:"krih-SAN-thuh-mum",ipa:"krɪˈsænθəməm",pos:"noun",
+   definition:"A garden plant with colorful autumn flowers of the daisy family.",
+   sentence:"The florist arranged yellow chrysanthemums in a large vase.",
+   origin:"Greek",flag:"🏛️",root:"khrusos = gold + anthemon = flower → golden flower",
+   pattern:"'ch' = /k/ (Greek rule). Contains ANTH (flower root). Ends -mum. chr-y-SANTH-emum.",
+   mnemonic:"CHRYS (gold) + ANTHEM (flower song) + UM — a golden flower singing its name.",
+   difficulty:"state"},
+
+  {word:"labyrinthine",phonetic:"lab-uh-RIN-thin",ipa:"ˌlæbəˈrɪnθɪn",pos:"adjective",
+   definition:"Resembling or relating to a labyrinth; intricate and confusing.",
+   sentence:"The tax regulations are labyrinthine and require expert guidance.",
+   origin:"Greek",flag:"🏛️",root:"labyrinthos = the maze of the Minotaur in Crete",
+   pattern:"labyRINTHine — 'th' = /θ/ (Greek theta). -ine is the adjective suffix.",
+   mnemonic:"LABYRINTHine: a LABYRINTH — you WILL get lost in all those letters.",
+   difficulty:"state"},
+
+  // ── NATIONAL ──
+  {word:"schadenfreude",phonetic:"SHAH-den-froy-duh",ipa:"ˈʃɑːdənfrɔɪdə",pos:"noun",
+   definition:"Pleasure derived from another person's misfortune.",
+   sentence:"She felt a guilty schadenfreude watching her rival stumble.",
+   origin:"German",flag:"🇩🇪",root:"Schaden = harm/damage + Freude = joy → joy from harm",
+   pattern:"German compound: sch = /ʃ/ (sh sound). 'eu' = /ɔɪ/ (oy sound). Capitalize in German.",
+   mnemonic:"SCHADEN (shame/harm) + FREUDE (joy) = shameful joy. sch = sh, eu = oy.",
+   difficulty:"national"},
+
+  {word:"defenestration",phonetic:"dee-fen-uh-STRAY-shun",ipa:"diːˌfɛnɪˈstreɪʃən",pos:"noun",
+   definition:"The action of throwing someone or something out of a window.",
+   sentence:"The Defenestration of Prague in 1618 triggered the Thirty Years' War.",
+   origin:"Latin",flag:"🏛️",root:"de = out + fenestra = window → thrown out through the window",
+   pattern:"defene-STRAT-ion — fenestra (window) is the core root. -ation is the noun suffix.",
+   mnemonic:"deFENESTRAtion: FENESTRA = window. FENCE through a STRAT(egy) window — thrown out!",
+   difficulty:"national"},
+
+  {word:"petrichor",phonetic:"PET-rih-kor",ipa:"ˈpɛtrɪkɔːr",pos:"noun",
+   definition:"The pleasant smell of earth after rain, especially after a long dry spell.",
+   sentence:"After months without rain, the petrichor was intoxicating.",
+   origin:"Greek",flag:"🏛️",root:"petra = stone/rock + ichor = fluid in the veins of the gods",
+   pattern:"'ch' = /k/ (Greek). petra (rock) + ichor (divine fluid). Coined in 1964.",
+   mnemonic:"PETRichor: PETRA (stone) + ICHOR (divine blood) — the earth bleeds perfume when it rains.",
+   difficulty:"national"},
+
+  {word:"logorrhea",phonetic:"log-uh-REE-uh",ipa:"ˌlɒɡəˈriːə",pos:"noun",
+   definition:"A tendency to extreme loquacity; a flood of words.",
+   sentence:"His logorrhea made every two-line memo into a ten-paragraph essay.",
+   origin:"Greek",flag:"🏛️",root:"logos = word + rhein = to flow → words flowing without stop",
+   pattern:"'rh' = /r/ (Greek rho). -rhea = flow suffix (as in diarrhea). lego-RRHEA.",
+   mnemonic:"LOGO (words) + RRHEA (uncontrolled flow) — words GUSHING out. rh = r.",
+   difficulty:"national"},
+
+  {word:"apricity",phonetic:"ay-PRIS-ih-tee",ipa:"eɪˈprɪsɪti",pos:"noun",
+   definition:"The warmth of the sun in winter.",
+   sentence:"She closed her eyes and savored the apricity on the cold January bench.",
+   origin:"Latin",flag:"🏛️",root:"apricus = exposed to the sun, sunny (from aperire = to open)",
+   pattern:"aPRICity — the root apric- from Latin apricus. -ity is the standard noun suffix.",
+   mnemonic:"APRICity: APRIL sunshine — apricity is winter's brief gift of spring-like warmth.",
+   difficulty:"national"},
+
+  {word:"limerence",phonetic:"LIM-er-ents",ipa:"ˈlɪmərəns",pos:"noun",
+   definition:"An involuntary state of intense romantic infatuation with another person.",
+   sentence:"He couldn't focus at work, consumed by limerence.",
+   origin:"English (coined 1977)",flag:"🇬🇧",root:"Coined by psychologist Dorothy Tennov — likely rhyming with 'adherence'",
+   pattern:"-ence not -ance. Three syllables: LIM-er-ence. Stress first syllable.",
+   mnemonic:"LIMErence: squeezed tight as a LIME — intense, involuntary, overwhelming obsession.",
+   difficulty:"national"},
+
+  {word:"eudaimonia",phonetic:"yoo-dy-MOH-nee-uh",ipa:"juːdaɪˈmoʊniə",pos:"noun",
+   definition:"Human flourishing; the highest form of happiness and well-being (Aristotelian).",
+   sentence:"Aristotle believed eudaimonia was the ultimate purpose of human life.",
+   origin:"Greek",flag:"🏛️",root:"eu = good + daimon = spirit → a good guiding spirit; flourishing",
+   pattern:"eu = /juː/ (like 'you'). 'ai' = /aɪ/ (like 'eye'). -ia = Greek noun ending. eu-dai-MO-ni-a.",
+   mnemonic:"EUdaimonia: EU (good, like 'you') + DAIMON (your guiding spirit) = your soul thriving.",
+   difficulty:"national"},
+
+  {word:"tsundoku",phonetic:"TSOON-doh-koo",ipa:"tsʊnˈdoʊkuː",pos:"noun",
+   definition:"The habit of buying books and letting them pile up, unread.",
+   sentence:"Her tsundoku had turned the study into an unnavigable labyrinth of novels.",
+   origin:"Japanese",flag:"🇯🇵",root:"tsunde = to stack + oku = to leave for a while + doku = reading",
+   pattern:"TSUN-DO-KU — Japanese romaji. 'ts' is one consonant cluster sound, not two.",
+   mnemonic:"TSUNDOKU: a TSUNAMI of books you KNOW you'll read someday — the most beautiful kind of problem.",
+   difficulty:"national"},
+
+  {word:"dysphemism",phonetic:"DIS-fuh-miz-um",ipa:"ˈdɪsfəmɪzəm",pos:"noun",
+   definition:"The substitution of a harsh or offensive expression for a neutral one.",
+   sentence:"Calling someone a 'geezer' is a dysphemism for 'elderly person.'",
+   origin:"Greek",flag:"🏛️",root:"dys = bad/difficult + pheme = speech + -ism → intentionally bad speech",
+   pattern:"'ph' = /f/ (Greek rule). dys- (bad) vs eu- (good). dysPHEmism ↔ euPHEmism.",
+   mnemonic:"DYSphemism = opposite of EUphemism. DYS = broken, EU = good. PH = f. Two sides of a coin.",
+   difficulty:"national"},
+
+  {word:"psittacosis",phonetic:"sit-uh-KOH-sis",ipa:"ˌsɪtəˈkoʊsɪs",pos:"noun",
+   definition:"A disease of birds transmissible to humans, causing flu-like symptoms.",
+   sentence:"The vet warned the owner about the risk of psittacosis from the parrot.",
+   origin:"Greek + Latin",flag:"🏛️",root:"psittakos = parrot (Greek) + -osis = disease/condition (Greek/Latin)",
+   pattern:"Silent P at start: P-SITTACOSIS (Greek ps- cluster). Double T. -osis = disease suffix.",
+   mnemonic:"PSITtacosis: the P is SILENT, like a sick parrot that won't squawk. Double T for PARROT.",
+   difficulty:"national"}
+];
+
+/* ════════════════════════════════════════
+   ROOTS DATABASE
+════════════════════════════════════════ */
+const ROOTS = {
+  greek:[
+    {root:"graph / gram",meaning:"to write",words:["autograph","biography","telegram","paragraph","diagram","photograph"]},
+    {root:"phon",meaning:"sound / voice",words:["microphone","symphony","phonetics","cacophony","euphony","saxophone"]},
+    {root:"bio",meaning:"life",words:["biology","biography","antibiotic","biodegradable","biopsy","microbiology"]},
+    {root:"chron",meaning:"time",words:["chronology","anachronism","synchronize","chronicle","chronic","chronometer"]},
+    {root:"log / logy",meaning:"word / study of",words:["biology","psychology","monologue","dialogue","epilogue","etymology"]},
+    {root:"path",meaning:"feeling / disease",words:["sympathy","empathy","pathology","telepathy","apathy","psychopath"]},
+    {root:"hydr",meaning:"water",words:["hydrant","hydrogen","hydrophobia","dehydrate","hydraulic","hydroelectric"]},
+    {root:"auto",meaning:"self",words:["automobile","automatic","autonomy","autobiography","autocracy","autopilot"]},
+  ],
+  latin:[
+    {root:"aud",meaning:"to hear",words:["audible","audience","auditorium","inaudible","auditory","audacious"]},
+    {root:"scrib / script",meaning:"to write",words:["describe","prescription","manuscript","inscribe","scripture","transcribe"]},
+    {root:"duc / duct",meaning:"to lead",words:["conduct","educate","deduce","introduce","aqueduct","abduct"]},
+    {root:"spec / spect",meaning:"to look / see",words:["spectacle","inspect","perspective","suspect","specimen","spectator"]},
+    {root:"rupt",meaning:"to break",words:["interrupt","erupt","disrupt","bankrupt","corrupt","abrupt"]},
+    {root:"struct",meaning:"to build",words:["construct","destroy","instruct","structure","infrastructure","obstruct"]},
+    {root:"port",meaning:"to carry",words:["transport","import","export","portable","portfolio","deportment"]},
+    {root:"vid / vis",meaning:"to see",words:["video","visible","vision","evidence","supervise","invisible"]},
+  ],
+  french:[
+    {root:"-eur / -euse",meaning:"person who does (masc/fem)",words:["entrepreneur","connoisseur","chauffeur","saboteur","masseur","raconteur"]},
+    {root:"-ique",meaning:"relating to",words:["unique","technique","physique","mystique","critique","boutique"]},
+    {root:"-ance / -ence",meaning:"state or quality of",words:["nuance","ambiance","renaissance","surveillance","resonance","séance"]},
+    {root:"eau",meaning:"water (also diminutive suffix)",words:["tableau","bureau","gateau","chateau","bordeaux","trousseau"]},
+  ],
+  german:[
+    {root:"Sch-",meaning:"sh- sound (sch = /ʃ/)",words:["schadenfreude","schnapps","schmaltz","schnitzel","kindergarten"]},
+    {root:"Compound nouns",meaning:"two nouns merged into one",words:["schadenfreude","wanderlust","poltergeist","doppelgänger","zeitgeist"]},
+    {root:"Welt- (world)",meaning:"world / universe",words:["weltanschauung","weltschmerz","realpolitik"]},
+    {root:"-heit / -keit / -ung",meaning:"abstract noun suffixes (like -ness, -tion)",words:["gemütlichkeit","angst","gestalt","kitsch","schadenfreude"]},
+  ]
+};
+
+/* ════════════════════════════════════════
+   APP STATE
+════════════════════════════════════════ */
+let state = {
+  mode: null,
+  difficulty: null,
+  quizWords: [],
+  currentIndex: 0,
+  score: 0,
+  streak: 0,
+  bestStreak: 0,
+  correctCount: 0,
+  wrongCount: 0,
+  hintUsed: false,
+  diagWords: [],
+  diagIndex: 0,
+  diagResults: [],
+  currentLang: 'greek'
+};
+
+/* ════════════════════════════════════════
+   THEME
+════════════════════════════════════════ */
+function toggleTheme(){
+  const root = document.documentElement;
+  const isDark = root.getAttribute('data-theme') === 'dark' ||
+    (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.querySelectorAll('.theme-btn').forEach(b => b.textContent = isDark ? '🌙' : '☀️');
+}
+
+document.getElementById('themeToggle').onclick = toggleTheme;
+// sync on load
+(()=>{
+  const dm = window.matchMedia('(prefers-color-scheme:dark)').matches;
+  document.querySelectorAll('.theme-btn').forEach(b => b.textContent = dm ? '🌙' : '☀️');
+})();
+
+/* ════════════════════════════════════════
+   PRONUNCIATION
+════════════════════════════════════════ */
+function speechIsAvailable(){
+  return 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+}
+
+function setSpeechReady(context){
+  const status = document.getElementById(context === 'diagnostic' ? 'diagSpeechStatus' : 'quizSpeechStatus');
+  if(!status) return;
+  status.textContent = speechIsAvailable()
+    ? 'Select “Hear word” whenever you want the word repeated.'
+    : 'Audio is unavailable in this browser. Use the phonetic guide shown above.';
+}
+
+function updateSpeechSupport(){
+  const available = speechIsAvailable();
+  ['quizListenBtn','diagListenBtn'].forEach(id => {
+    const button = document.getElementById(id);
+    if(button) button.disabled = !available;
+  });
+  setSpeechReady('quiz');
+  setSpeechReady('diagnostic');
+}
+
+function speakCurrentWord(context){
+  const isDiagnostic = context === 'diagnostic';
+  const word = isDiagnostic ? state.diagWords[state.diagIndex] : state.quizWords[state.currentIndex];
+  const status = document.getElementById(isDiagnostic ? 'diagSpeechStatus' : 'quizSpeechStatus');
+  if(!word || !speechIsAvailable()){
+    if(status) status.textContent = 'Audio is unavailable. Use the phonetic guide shown above.';
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(word.word);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.78;
+  utterance.pitch = 1;
+  const englishVoice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase().startsWith('en'));
+  if(englishVoice) utterance.voice = englishVoice;
+  utterance.onstart = () => { if(status) status.textContent = 'Playing the word…'; };
+  utterance.onend = () => { if(status) status.textContent = 'Ready — select “Hear word” to repeat it.'; };
+  utterance.onerror = () => { if(status) status.textContent = 'Could not play audio. Use the phonetic guide shown above.'; };
+  window.speechSynthesis.speak(utterance);
+}
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showDifficulty(){ showScreen('screen-difficulty'); }
+function showRoots(){ showScreen('screen-roots'); renderRoots('greek'); }
+function showStudy(){
+  showScreen('screen-study');
+  renderBrowseList();
+}
+
+/* ════════════════════════════════════════
+   QUIZ LOGIC
+════════════════════════════════════════ */
+function startQuiz(difficulty){
+  state.difficulty = difficulty;
+  state.mode = 'quiz';
+  const pool = WORDS.filter(w => w.difficulty === difficulty);
+  state.quizWords = shuffle([...pool]).slice(0, Math.min(10, pool.length));
+  state.currentIndex = 0;
+  state.score = 0;
+  state.streak = 0;
+  state.bestStreak = 0;
+  state.correctCount = 0;
+  state.wrongCount = 0;
+  showScreen('screen-quiz');
+  loadQuizWord();
+}
+
+function exitQuiz(){
+  if(state.mode === 'quiz' && (state.correctCount + state.wrongCount) > 0){
+    showResults();
+  } else {
+    showScreen('screen-welcome');
+  }
+}
+
+function loadQuizWord(){
+  const w = state.quizWords[state.currentIndex];
+  if(!w){ showResults(); return; }
+
+  state.hintUsed = false;
+  document.getElementById('q-origin').textContent = w.flag + ' ' + w.origin;
+  document.getElementById('q-phonetic').textContent = `/${w.ipa}/ · ${w.phonetic}`;
+  document.getElementById('q-pos').textContent = w.pos;
+  document.getElementById('q-definition').textContent = w.definition;
+  document.getElementById('q-sentence').textContent = '"' + w.sentence + '"';
+  document.getElementById('q-progress').textContent =
+    `Word ${state.currentIndex + 1} of ${state.quizWords.length}`;
+  document.getElementById('hintText').classList.remove('visible');
+  document.getElementById('hintText').textContent = '';
+  document.getElementById('hintBtn').style.display = '';
+  document.getElementById('spellInput').value = '';
+  document.getElementById('spellInput').focus();
+  document.getElementById('scoreChip').textContent = `⭐ ${state.score} pts`;
+  document.getElementById('streakChip').textContent = `🔥 ${state.streak} streak`;
+  renderHexGrid('', w.word.length);
+  setSpeechReady('quiz');
+}
+
+function renderHexGrid(typed, length){
+  const grid = document.getElementById('hexGrid');
+  grid.innerHTML = '';
+  for(let i = 0; i < length; i++){
+    const cell = document.createElement('div');
+    cell.className = 'hex-cell';
+    cell.id = `hx${i}`;
+    if(i < typed.length){
+      cell.textContent = typed[i].toUpperCase();
+      cell.classList.add('filled');
+    }
+    grid.appendChild(cell);
+  }
+}
+
+function onSpellInput(){
+  const val = document.getElementById('spellInput').value.toLowerCase().replace(/[^a-z]/g,'');
+  document.getElementById('spellInput').value = val;
+  const w = state.quizWords[state.currentIndex];
+  renderHexGrid(val, w.word.length);
+  // pop animation on latest cell
+  if(val.length > 0 && val.length <= w.word.length){
+    const cell = document.getElementById(`hx${val.length - 1}`);
+    if(cell){ cell.classList.remove('pop'); void cell.offsetWidth; cell.classList.add('pop'); }
+  }
+}
+
+function onSpellKeydown(e){
+  if(e.key === 'Enter') submitSpelling();
+}
+
+function submitSpelling(){
+  const input = document.getElementById('spellInput').value.trim().toLowerCase();
+  if(!input) return;
+  const w = state.quizWords[state.currentIndex];
+  const correct = input === w.word.toLowerCase();
+
+  if(correct){
+    const pts = state.hintUsed ? 5 : 10 + state.streak * 2;
+    state.score += pts;
+    state.streak++;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+    state.correctCount++;
+    colorHexGrid(true);
+    showFeedback(true, w, pts);
+  } else {
+    state.streak = 0;
+    state.wrongCount++;
+    document.getElementById('hexGrid').classList.remove('shake');
+    void document.getElementById('hexGrid').offsetWidth;
+    document.getElementById('hexGrid').classList.add('shake');
+    colorHexGridWrong(input, w.word);
+    setTimeout(() => showFeedback(false, w, 0), 500);
+  }
+}
+
+function colorHexGrid(correct){
+  const cells = document.querySelectorAll('.hex-cell');
+  cells.forEach(c => {
+    c.classList.remove('filled');
+    c.classList.add(correct ? 'correct-cell' : 'wrong-cell');
+  });
+}
+
+function colorHexGridWrong(typed, target){
+  const cells = document.querySelectorAll('.hex-cell');
+  cells.forEach((c, i) => {
+    c.classList.remove('filled');
+    if(i < typed.length){
+      c.textContent = typed[i].toUpperCase();
+      c.classList.add(typed[i] === target[i] ? 'correct-cell' : 'wrong-cell');
+    } else {
+      c.textContent = '';
+      c.classList.add('wrong-cell');
+    }
+  });
+}
+
+function showHint(){
+  const w = state.quizWords[state.currentIndex];
+  state.hintUsed = true;
+  const hint = document.getElementById('hintText');
+  hint.textContent = `🔑 ${w.pattern}`;
+  hint.classList.add('visible');
+  document.getElementById('hintBtn').style.display = 'none';
+}
+
+function showFeedback(correct, word, pts){
+  const overlay = document.getElementById('feedbackOverlay');
+  const result = document.getElementById('feedbackResult');
+  const icon = document.getElementById('feedbackIcon');
+  const msg = document.getElementById('feedbackMsg');
+  const fw = document.getElementById('feedbackWord');
+  const pillars = document.getElementById('feedbackPillars');
+  const nextBtn = document.getElementById('feedbackNext');
+
+  result.className = 'feedback-result ' + (correct ? 'correct' : 'wrong');
+  icon.textContent = correct ? '✅' : '❌';
+  msg.textContent = correct
+    ? `Correct! +${pts} points${state.streak > 1 ? ` · 🔥 ${state.streak} streak!` : ''}`
+    : `Missed! The correct spelling is:`;
+  fw.textContent = word.word;
+
+  pillars.innerHTML = `
+    <div class="pillar">
+      <div class="pillar-label">📖 Etymology</div>
+      <div class="pillar-text"><strong>${word.flag} ${word.origin}</strong> — ${word.root}</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-label">🔠 Spelling Pattern</div>
+      <div class="pillar-text">${word.pattern}</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-label">🧠 Memory Hook</div>
+      <div class="pillar-text">${word.mnemonic}</div>
+    </div>
+  `;
+
+  const isLast = state.currentIndex >= state.quizWords.length - 1;
+  nextBtn.textContent = isLast ? 'See Results →' : 'Next Word →';
+  overlay.classList.add('visible');
+}
+
+function nextWord(){
+  document.getElementById('feedbackOverlay').classList.remove('visible');
+  state.currentIndex++;
+  document.getElementById('scoreChip').textContent = `⭐ ${state.score} pts`;
+  document.getElementById('streakChip').textContent = `🔥 ${state.streak} streak`;
+  if(state.currentIndex >= state.quizWords.length){
+    showResults();
+  } else {
+    loadQuizWord();
+  }
+}
+
+function showResults(){
+  const acc = state.correctCount + state.wrongCount > 0
+    ? Math.round(state.correctCount / (state.correctCount + state.wrongCount) * 100)
+    : 0;
+  const total = state.correctCount + state.wrongCount;
+
+  let icon = '🌱', title = 'Good Effort!';
+  if(acc >= 90){ icon = '🏆'; title = 'Champion Performance!'; }
+  else if(acc >= 70){ icon = '⭐'; title = 'Excellent Work!'; }
+  else if(acc >= 50){ icon = '📚'; title = 'Keep Practicing!'; }
+
+  document.getElementById('resultsIcon').textContent = icon;
+  document.getElementById('resultsTitle').textContent = title;
+  document.getElementById('resultsPts').textContent = state.score;
+  document.getElementById('resultsCorrect').textContent = state.correctCount;
+  document.getElementById('resultsWrong').textContent = state.wrongCount;
+  document.getElementById('resultsBestStreak').textContent = state.bestStreak;
+  document.getElementById('resultsAccuracy').textContent = acc + '%';
+
+  // Missed words as weak spots
+  const weakSpots = document.getElementById('resultsWeakSpots');
+  if(state.wrongCount > 0){
+    weakSpots.innerHTML = `<div style="font-size:.8rem;color:var(--ink-soft);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px">Review These</div>`;
+    // We'd need to track which ones were wrong, but for simplicity show origins
+  } else {
+    weakSpots.innerHTML = '';
+  }
+
+  showScreen('screen-results');
+}
+
+/* ════════════════════════════════════════
+   DIAGNOSTIC
+════════════════════════════════════════ */
+const DIAG_LEVELS = ['regional','regional','state','state','national'];
+
+function startDiagnostic(){
+  state.mode = 'diagnostic';
+  state.diagIndex = 0;
+  state.diagResults = [];
+  // Pick unique words while keeping the intended difficulty progression.
+  const pools = Object.fromEntries(
+    [...new Set(DIAG_LEVELS)].map(level => [level, shuffle(WORDS.filter(w => w.difficulty === level))])
+  );
+  state.diagWords = DIAG_LEVELS.map(level => pools[level].pop());
+  showScreen('screen-diagnostic');
+  loadDiagWord();
+}
+
+function loadDiagWord(){
+  const w = state.diagWords[state.diagIndex];
+  document.getElementById('dq-origin').textContent = w.flag + ' ' + w.origin;
+  document.getElementById('dq-phonetic').textContent = `/${w.ipa}/ · ${w.phonetic}`;
+  document.getElementById('dq-pos').textContent = w.pos;
+  document.getElementById('dq-definition').textContent = w.definition;
+  document.getElementById('dq-sentence').textContent = '"' + w.sentence + '"';
+  document.getElementById('diagInput').value = '';
+  document.getElementById('diagInput').focus();
+  setSpeechReady('diagnostic');
+
+  // Update progress
+  for(let i = 0; i < 5; i++){
+    const seg = document.getElementById('dp' + i);
+    if(i < state.diagIndex) seg.className = 'progress-seg done';
+    else if(i === state.diagIndex) seg.className = 'progress-seg active';
+    else seg.className = 'progress-seg';
+  }
+}
+
+function submitDiag(){
+  const input = document.getElementById('diagInput').value.trim().toLowerCase();
+  if(!input) return;
+  const w = state.diagWords[state.diagIndex];
+  const correct = input === w.word.toLowerCase();
+  state.diagResults.push({ word: w, correct, attempt: input });
+
+  state.diagIndex++;
+  if(state.diagIndex >= state.diagWords.length){
+    showDiagResults();
+  } else {
+    loadDiagWord();
+  }
+}
+
+function showDiagResults(){
+  const correct = state.diagResults.filter(r => r.correct).length;
+  const score = Math.round(correct / state.diagResults.length * 100);
+
+  // Analyze error patterns
+  const missed = state.diagResults.filter(r => !r.correct);
+  const origins = [...new Set(missed.map(r => r.word.origin))];
+
+  let weaknessHTML = '';
+  if(missed.length === 0){
+    weaknessHTML = `<div style="color:var(--correct);font-weight:600;padding:12px;text-align:center">🏆 Perfect score! You're ready for a harder level.</div>`;
+  } else {
+    weaknessHTML = missed.map(r => `
+      <div class="diag-weakness-item">
+        <strong>${r.word.word}</strong>
+        You spelled: "${r.attempt}" · Origin: ${r.word.flag} ${r.word.origin}
+        <div style="margin-top:4px;color:var(--amber);font-size:.82rem">💡 ${r.word.mnemonic}</div>
+      </div>
+    `).join('');
+  }
+
+  const icon = score >= 80 ? '🏆' : score >= 60 ? '⭐' : '📚';
+  const nextLevel = score >= 80 ? 'national' : score >= 60 ? 'state' : 'regional';
+  const nextLabel = score >= 80 ? 'National' : score >= 60 ? 'State' : 'Regional';
+
+  document.querySelector('.diag-body').innerHTML = `
+    <div style="font-size:4rem;text-align:center">${icon}</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;text-align:center">
+      ${correct} / 5 Correct
+    </h2>
+    <p style="text-align:center;color:var(--ink-soft);font-size:.9rem">
+      ${score >= 80 ? "Outstanding! You're ready for national-level words." :
+        score >= 60 ? "Solid foundation — state-level is your sweet spot." :
+        "Good start — regional practice will build your confidence."}
+    </p>
+    <div class="diag-result-section">
+      <h3>Your Weak Spots</h3>
+      ${weaknessHTML}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;width:100%">
+      <button class="results-cta" onclick="startQuiz('${nextLevel}')">
+        Practice ${nextLabel} Level →
+      </button>
+      <button class="results-secondary" onclick="showScreen('screen-welcome')">Back to Menu</button>
+    </div>
+  `;
+}
+
+/* ════════════════════════════════════════
+   ROOT EXPLORER
+════════════════════════════════════════ */
+function showLang(lang){
+  state.currentLang = lang;
+  document.querySelectorAll('.lang-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderRoots(lang);
+}
+
+function renderRoots(lang){
+  const roots = ROOTS[lang] || [];
+  const grid = document.getElementById('rootsGrid');
+  grid.innerHTML = roots.map(r => `
+    <div class="root-card">
+      <div class="root-name">${r.root}</div>
+      <div class="root-meaning">= "${r.meaning}"</div>
+      <div class="info-label">Words using this root</div>
+      <div class="root-words">
+        ${r.words.map(w => `<span class="root-word-chip">${w}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════════════════════
+   WORD STUDY
+════════════════════════════════════════ */
+function renderBrowseList(){
+  const list = document.getElementById('browseList');
+  list.innerHTML = WORDS.map(w => `
+    <button class="browse-chip" onclick="selectStudyWord('${w.word}')">${w.word}</button>
+  `).join('');
+}
+
+function selectStudyWord(word){
+  document.getElementById('studyInput').value = word;
+  lookupWord();
+}
+
+function lookupWord(){
+  const query = document.getElementById('studyInput').value.trim().toLowerCase();
+  const result = document.getElementById('studyResult');
+  const w = WORDS.find(x => x.word.toLowerCase() === query);
+
+  if(!w){
+    result.className = 'study-result visible';
+    result.innerHTML = `
+      <div class="study-not-found">
+        <div style="font-size:2rem;margin-bottom:8px">🔍</div>
+        <strong>"${query}"</strong> isn't in our database yet.
+        <div style="margin-top:8px;font-size:.85rem">Browse words below or try the quiz to encounter new vocabulary.</div>
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById('sw-origin').textContent = w.flag + ' ' + w.origin;
+  document.getElementById('sw-word').textContent = w.word;
+  document.getElementById('sw-phonetic').textContent = `/${w.ipa}/ · ${w.phonetic}`;
+  document.getElementById('sw-pos').textContent = w.pos;
+  document.getElementById('sw-pillars').innerHTML = `
+    <div class="pillar">
+      <div class="pillar-label">📖 Definition</div>
+      <div class="pillar-text">${w.definition}</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-label">💬 Example Sentence</div>
+      <div class="pillar-text" style="font-style:italic">"${w.sentence}"</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-label">🌍 Etymology (${w.origin})</div>
+      <div class="pillar-text">${w.root}</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-label">🔠 Spelling Pattern</div>
+      <div class="pillar-text">${w.pattern}</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-label">🧠 Memory Hook</div>
+      <div class="pillar-text">${w.mnemonic}</div>
+    </div>
+    <button onclick="startStudyQuiz('${w.word}')" style="
+      background:var(--amber);color:#fff;font-weight:700;font-size:.9rem;
+      padding:12px 20px;border-radius:var(--r-sm);border:none;cursor:pointer;
+      transition:background .2s;width:100%;
+    " onmouseover="this.style.background='var(--amber-glow)'" onmouseout="this.style.background='var(--amber)'">
+      Practice This Word →
+    </button>
+  `;
+  result.className = 'study-result visible';
+}
+
+function startStudyQuiz(wordStr){
+  const w = WORDS.find(x => x.word === wordStr);
+  if(!w) return;
+  state.mode = 'quiz';
+  state.difficulty = w.difficulty;
+  state.quizWords = [w];
+  state.currentIndex = 0;
+  state.score = 0;
+  state.streak = 0;
+  state.bestStreak = 0;
+  state.correctCount = 0;
+  state.wrongCount = 0;
+  showScreen('screen-quiz');
+  loadQuizWord();
+}
+
+/* ════════════════════════════════════════
+   UTILITIES
+════════════════════════════════════════ */
+function shuffle(arr){
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+updateSpeechSupport();
+</script>
+</body>
+</html>
