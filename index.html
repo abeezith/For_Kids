@@ -216,6 +216,7 @@ nav {
 .hero-chip:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
 .hero-chip.c-spell { background: #FFD600; color: #1A0D3D; }
 .hero-chip.c-city  { background: #00D9BD; color: #082D28; }
+.hero-chip.c-sans  { background: #FFB627; color: #2A1430; }
 .chip-badge {
   font-size: .65rem;
   font-weight: 800;
@@ -269,6 +270,7 @@ nav {
 .live-card.spell .live-card-top { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); }
 .live-card.city  .live-card-top { background: linear-gradient(135deg, #F0FDF4, #CCFBF1); }
 .live-card.innovation .live-card-top { background: linear-gradient(135deg, #F5F3FF, #EDE9FE); }
+.live-card.sanskrit .live-card-top { background: linear-gradient(135deg, #FFF7ED, #FFEDD5); }
 .live-card-icon {
   font-size: 3.5rem;
   display: block;
@@ -326,6 +328,7 @@ nav {
 .spell .meta-tag { background: var(--amber-lt); color: #92400E; }
 .city  .meta-tag { background: var(--teal-lt);  color: #065F46; }
 .innovation .meta-tag { background: var(--violet-lt); color: #5B21B6; }
+.sanskrit .meta-tag { background: var(--orange-lt); color: #9A3412; }
 .meta-ages { font-size: .78rem; color: var(--ink-soft); font-weight: 600; }
 .play-btn {
   display: flex;
@@ -342,6 +345,7 @@ nav {
 .spell .play-btn { background: var(--amber); }
 .city  .play-btn { background: var(--teal); }
 .innovation .play-btn { background: var(--violet); color: #fff; }
+.sanskrit .play-btn { background: var(--orange); color: #fff; }
 
 /* ── EXPLORE GRID ───────────────────────────────────────── */
 .explore-section {
@@ -606,6 +610,7 @@ footer {
     <a href="./spelling-bee.html" class="nav-pill">Spelling Bee</a>
     <a href="./atl-quiz.html" class="nav-pill">ATL Prep</a>
     <a href="./innovation.html" class="nav-pill">Innovation Gym</a>
+    <a href="./sanskrit.html" class="nav-pill">Sanskrit</a>
   </div>
 </nav>
 
@@ -624,7 +629,7 @@ footer {
 
   <span class="hero-eyebrow">Learning Hub · Free · Always Growing</span>
   <h1>What are you <em>curious</em> about today?</h1>
-  <p class="hero-sub">Prepare for Atal Tinkering Lab selection, strengthen innovation thinking, and build spelling confidence — one activity at a time.</p>
+  <p class="hero-sub">Prepare for Atal Tinkering Lab selection, strengthen innovation thinking, build spelling confidence and master Class 6 Sanskrit — one activity at a time.</p>
 
   <div class="hero-chips">
     <a href="./spelling-bee.html" class="hero-chip c-spell">
@@ -637,6 +642,10 @@ footer {
     </a>
     <a href="./innovation.html" class="hero-chip c-city">
       💡 Innovation Gym
+      <span class="chip-badge">Play Now</span>
+    </a>
+    <a href="./sanskrit.html" class="hero-chip c-sans">
+      🪶 Sugam Sanskritam
       <span class="chip-badge">Play Now</span>
     </a>
   </div>
@@ -691,6 +700,22 @@ footer {
           <div class="live-card-meta">
             <span class="meta-tag">Innovation Skills</span>
             <span class="meta-ages">Ages 10 – 14</span>
+          </div>
+          <span class="play-btn">▶</span>
+        </div>
+      </a>
+
+      <a href="./sanskrit.html" class="live-card sanskrit">
+        <div class="live-card-top">
+          <span class="live-badge">Live</span>
+          <span class="live-card-icon">🪶</span>
+          <div class="live-card-title">Sugam Sanskritam</div>
+          <div class="live-card-desc">Verb endings, near/far pronouns, the market, the clever crow and beauty by virtue — with flashcards, a verb blitz, puzzles and a mock exam.</div>
+        </div>
+        <div class="live-card-bottom">
+          <div class="live-card-meta">
+            <span class="meta-tag">Sanskrit</span>
+            <span class="meta-ages">Class 6</span>
           </div>
           <span class="play-btn">▶</span>
         </div>
@@ -828,6 +853,7 @@ footer {
     <a href="./spelling-bee.html">Spelling Bee</a>
     <a href="./atl-quiz.html">ATL Prep</a>
     <a href="./innovation.html">Innovation Gym</a>
+    <a href="./sanskrit.html">Sanskrit</a>
   </div>
 </footer>
 

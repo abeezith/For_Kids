@@ -15,6 +15,7 @@ An interactive Class 6 practice resource for school-level Atal Tinkering Lab sel
 - 12 low-cost Maker Missions and a fair-test planner
 - User-testing, computational-thinking and ethical-design scenarios
 - A timed pitch studio and printable Innovation Passport
+- Sugam Sanskritam (Class 6): verb machine, near/far pronoun lab, crow story, spaced-review flashcards, 60-second verb blitz, sentence-building puzzles and a mock exam, with per-child XP, streaks and badges
 - Mobile-friendly, offline-compatible design
 
 The quiz is an independent practice resource based on publicly available Atal Innovation Mission curriculum themes. It is not an official AIM/NITI Aayog examination.
