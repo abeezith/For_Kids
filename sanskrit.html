@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sugam Sanskritam practice</title>
+<meta name="claude:search" content="A game-like practice app for Class 6 Sugam Sanskritam covering five chapters: I-we-you pronouns with verb endings, near and far pronouns, going to the market, the clever crow, and beauty by virtue. Learners pick a profile, earn XP, levels, streaks and badges, flip spaced-review flashcards, play quizzes, sentence-building puzzles, a 60-second verb blitz and a mock exam. Marigold and plum design with a crow-on-a-pot mascot, like Duolingo for Sanskrit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#1a0f1f);--ink:light-dark(#2a1430,#f6e9d8);--mut:light-dark(#6e5a72,#bba7bf);--plum:light-dark(#4a1f5c,#2a1233);--gold:light-dark(#ffb627,#e59a12);--red:#e2442f;--ok:#17946a;--card:light-dark(#fff,#26162c);--line:light-dark(#ecdcc4,#3e2747);--soft:light-dark(#fdeccb,#331f3a);--sky:light-dark(#cfe8f5,#24304d);--grd:light-dark(#f3d9a8,#3a2742)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.sa{font-family:"Tiro Devanagari Sanskrit","Baloo 2",serif;font-size:1.1em}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 16px}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{background:var(--red);color:#fff;border:0;font-weight:700;box-shadow:0 4px 0 #a92a1a}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a92a1a}
+.say{min-width:44px;padding:6px 10px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.nosay .say{display:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="crowS">
+<path d="M28 -32 L72 -54 L66 -24 Z" fill="#14161c"/>
+<ellipse cx="14" cy="-30" rx="32" ry="20" transform="rotate(-18 14 -30)" fill="#1d2029"/>
+<path d="M2 -38 Q24 -50 46 -34 Q30 -20 8 -24 Z" fill="#363c4b"/>
+<path d="M-15 -45 Q-6 -28 9 -33 Q-1 -50 -15 -45Z" fill="#717684"/>
+<circle cx="-16" cy="-52" r="16" fill="#1d2029"/>
+<path d="M-30 -56 L-54 -49 L-30 -44 Z" fill="#454a55"/>
+<circle cx="-21" cy="-55" r="4.6" fill="#fff"/><circle cx="-22" cy="-55" r="2.4" fill="#111"/><circle cx="-23" cy="-56.3" r=".9" fill="#fff"/>
+<path d="M-2 -13 L-4 0 M10 -13 L10 0" stroke="#454a55" stroke-width="3.2" stroke-linecap="round"/>
+</g>
+<g id="potS">
+<path d="M150 112 Q146 132 128 146 Q100 170 108 205 Q118 248 180 250 Q242 248 252 205 Q260 170 232 146 Q214 132 210 112 Z" fill="#c4622d"/>
+<path d="M198 112 Q204 134 226 148 Q256 172 248 208 Q238 246 180 250 Q226 236 232 204 Q238 170 214 148 Q196 132 194 112Z" fill="#9c4520"/>
+<path d="M138 158 Q116 182 122 208" stroke="#e8935c" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M114 182 Q180 198 246 182" stroke="#f6d7a8" stroke-width="5" fill="none" stroke-dasharray="1 11" stroke-linecap="round"/>
+<ellipse cx="180" cy="112" rx="34" ry="8" fill="#a54b20"/>
+<ellipse cx="180" cy="111" rx="26" ry="5" fill="#3a1a0c"/>
+</g>
+</defs></svg>
+
+<style>
+#top{background:var(--plum);color:#fff6e6;position:sticky;top:0;z-index:20}
+#top .wrap{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:8px max(4vw,16px)}
+.logo{font-weight:800;font-size:22px;text-decoration:none;color:inherit;display:flex;gap:8px;align-items:baseline}
+.logo small{font-weight:600;opacity:.75;font-size:14px}
+.sp{flex:1}
+.stat{display:flex;align-items:center;gap:6px;font-weight:700}
+.xpbar{width:110px;height:10px;border-radius:9px;background:#ffffff2e;overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
+#me{background:#ffffff1f;border:0;color:inherit;display:flex;gap:8px;align-items:center;padding:4px 14px 4px 4px;border-radius:30px;font-weight:700}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+#snd{background:transparent;border:0;color:inherit;padding:6px}
+#snd[aria-pressed=false]{opacity:.45}
+</style>
+<header id="top"><div class="wrap">
+<a class="logo" href="#home"><span class="sa">सुगमसंस्कृतम्</span><small>Class 6 practice</small></a><a href="./index.html" style="color:inherit;opacity:.8;font-weight:600;font-size:14px;text-decoration:none">← For Kids hub</a>
+<span class="sp"></span>
+<span class="stat" title="Day streak"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 .5 2 1.5 3 3 3-1-3-1-5 0-8z" fill="#ffb627"/><path d="M12 13c.5 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2.5 1.5-3.5.3 1 .8 1.5 1.5 1.5-.3-1-.3-2 0-3z" fill="#e2442f"/></svg><b id="stk">0</b><span class="sr" style="font-weight:500;opacity:.8">day streak</span></span>
+<span class="stat"><span id="lvl">Lv 1</span><span class="xpbar"><i id="xpb"></i></span></span>
+<button id="snd" aria-pressed="true" aria-label="Sound effects"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button id="me"><span class="av" id="meAv" style="background:#888">?</span><span id="meNm">Pick learner</span></button>
+</div></header>
+
+<main id="v-home">
+<style>
+#hero{background:var(--gold);color:#2a1430}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+#hero h1{font-size:clamp(36px,5.4vw,56px)}
+#hero p{font-size:19px;max-width:36ch;margin:0 0 16px}
+.goal{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-weight:700}
+.goal circle{fill:none;stroke-width:7}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.big{font-size:19px;padding:12px 22px}
+.ghost{background:#fff8ec;border-color:#2a143033;color:#2a1430;font-weight:700}
+.mascot{margin:0;position:relative}
+.mascot svg{width:100%;height:auto;display:block;max-height:380px}
+#wod{position:absolute;left:0;top:2%;background:#fff8ec;color:#2a1430;border-radius:18px;padding:10px 14px;max-width:58%;box-shadow:0 5px 0 #0000001f}
+#wod small{display:block;font-size:13px;color:#8a5a12;font-weight:700}
+#wod .sa{font-size:26px;line-height:1.2}
+@media(max-width:720px){#hero .wrap{grid-template-columns:minmax(0,1fr)}.mascot svg{max-height:260px}}
+</style>
+<section id="hero" class="band"><div class="wrap">
+<div>
+<h1>नमस्ते, <span id="hiName">friend</span>!</h1>
+<p id="hiLine">Ten minutes a day turns Sanskrit endings into instinct. Tap the name chip at the top to choose who is playing.</p>
+<div class="goal"><svg viewBox="0 0 60 60" width="58" height="58" aria-hidden="true"><circle cx="30" cy="30" r="24" stroke="#2a14301f"/><circle id="gRing" cx="30" cy="30" r="24" stroke="#e2442f" stroke-linecap="round" stroke-dasharray="0 151" transform="rotate(-90 30 30)"/></svg><span>Today's goal<br><b id="gTxt">0 / 80 XP</b></span></div>
+<div class="cta"><button class="btn big" data-act="mission">Start today's mission</button><button class="ghost big" data-act="blitz">Verb blitz · 60s</button></div>
+</div>
+<figure class="mascot">
+<svg viewBox="0 0 420 320" role="img" aria-label="A clever crow perched on a clay pot">
+<circle cx="352" cy="62" r="46" fill="#ffd56b"/><circle cx="352" cy="62" r="31" fill="#ffe7a3"/>
+<path d="M0 268 Q120 242 220 262 T420 256 V320 H0Z" fill="#e8920f"/>
+<text x="22" y="306" font-size="44" fill="#ffffff66" font-family="Tiro Devanagari Sanskrit,serif">अ</text>
+<text x="74" y="258" font-size="30" fill="#ffffff55" font-family="Tiro Devanagari Sanskrit,serif">क</text>
+<text x="128" y="304" font-size="36" fill="#ffffff55" font-family="Tiro Devanagari Sanskrit,serif">म्</text>
+<ellipse cx="280" cy="290" rx="98" ry="12" fill="#00000026"/>
+<g transform="translate(100 38)"><use href="#potS"/></g>
+<ellipse cx="176" cy="292" rx="10" ry="6" fill="#8b8f96"/><ellipse cx="194" cy="296" rx="7" ry="4.5" fill="#a3a7ad"/><ellipse cx="392" cy="284" rx="9" ry="5.5" fill="#8b8f96"/>
+<g transform="translate(306 150) scale(1.4)"><use href="#crowS"/></g>
+</svg>
+<div id="wod"><small>Word of the day</small><span class="sa" id="wodS">काकः</span> <span id="wodSay"></span><div id="wodE">crow</div></div>
+</figure>
+</div></section>
+
+<style>
+.h2{font-size:clamp(26px,3.4vw,36px)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:16px;border-radius:20px;box-shadow:0 4px 0 var(--line);min-height:122px}
+.tile b{font-size:20px}
+.tile .n{font-size:34px;font-weight:800;line-height:1.1;color:var(--red)}
+.tile span{color:var(--mut);font-size:15px;line-height:1.35}
+.tile.main{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 4px 0 #a92a1a}
+.tile.main .n,.tile.main span{color:#fff}
+</style>
+<section class="band"><div class="wrap">
+<h2 class="h2">Practice</h2>
+<div class="tiles" id="tiles"></div>
+</div></section>
+
+<style>
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.chc{padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;border-radius:22px;border:0;box-shadow:0 5px 0 var(--line);background:var(--card)}
+.chc .top{background:var(--c);color:#fff;padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:flex-end;width:100%}
+.chc .no{font-size:42px;line-height:1;font-family:"Tiro Devanagari Sanskrit",serif}
+.chc .bd{padding:12px 16px 16px;display:grid;gap:4px;width:100%}
+.chc .t{font-size:21px;line-height:1.25}
+.chc .e{color:var(--mut);font-size:15px;line-height:1.35}
+.mbar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px}
+.mbar i{display:block;height:100%;background:var(--c)}
+.stars{color:#f0a400;font-size:20px;letter-spacing:2px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 class="h2">Chapters</h2>
+<div class="chs" id="chs"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px}
+.bg{display:grid;justify-items:center;text-align:center;gap:4px;font-size:13px;line-height:1.3;color:var(--mut)}
+.bg i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:"Tiro Devanagari Sanskrit",serif;font-size:20px;background:var(--soft);color:var(--mut);border:3px dashed var(--line)}
+.bg.on i{background:var(--gold);color:#2a1430;border:3px solid #c97f05}
+.bg.on{color:var(--ink)}
+.lb{display:grid;gap:8px}
+.lb div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
+.lb .x{margin-left:auto;font-weight:800;text-align:right;line-height:1.2}
+.lb small{display:block;color:var(--mut);font-weight:500}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div><h2 class="h2">Badges</h2><div class="bdg" id="bdg"></div></div>
+<div><h2 class="h2">Family leaderboard</h2><div class="lb" id="lb"></div></div>
+</div></section>
+
+<style>
+#parents{background:var(--plum);color:#fff6e6}
+#parents h2{color:var(--gold)}
+#parents .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 32px}
+#parents h3{font-size:20px;margin:0 0 6px}
+#parents p,#parents li{margin:0 0 6px;opacity:.92}
+#parents ul{padding-left:18px;margin:0}
+</style>
+<section class="band" id="parents"><div class="wrap">
+<h2 class="h2">For parents</h2>
+<div class="cols">
+<div><h3>A 10-minute daily loop</h3><p>Today's mission first (it brings back due cards and old mistakes), then one chapter's cards or quiz. A blitz round is the reward at the end.</p></div>
+<div><h3>Built for memory, not cramming</h3><ul><li>Cards return after 1, 2, 4, 7 and 14 days.</li><li>Wrong answers wait in “Fix mistakes” until answered right.</li><li>Questions climb from recall to “detective” and “judge” levels.</li></ul></div>
+<div><h3>Ask at dinner</h3><p>Have each child teach you one ending rule (“why पठसि and not पठामि?”) and share the virtue they picked in chapter 15. Teaching back is the strongest test.</p></div>
+<div><h3>Notes on the content</h3><p>Two fixes from the study notes: फलानि (not फला) and दत्त्वा (not दत्वा). This page keeps उड्डयति from the notes; standard grammar gives उड्डयते, so check which form the textbook prints.</p></div>
+</div>
+<p style="margin-top:18px;font-size:14px;opacity:.75">Progress is saved in this browser on this device.</p>
+</div></section>
+</main>
+
+<section id="v-chap" hidden>
+<style>
+.chh{background:var(--c,#4a1f5c);color:#fff}
+.chh h1{font-size:clamp(32px,4.8vw,50px);font-family:"Tiro Devanagari Sanskrit",serif;font-weight:400;margin:4px 0 6px}
+.chh p{margin:0}
+.back{color:#fff;opacity:.9;text-decoration:none;font-weight:700;display:inline-block;min-height:44px;padding-top:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:2px}
+.tabs button{flex:none;background:#ffffff26;color:#fff;border:0;font-weight:700}
+.tabs button[aria-selected=true]{background:#fff;color:var(--c)}
+.lay{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(14px,2.4vw,22px);margin-bottom:18px}
+.box h3{font-size:22px}
+.lede{font-size:19px;margin:0}
+.hook{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.hook li{background:var(--soft);border-radius:14px;padding:10px 14px;line-height:1.45}
+.wid [aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:8px;align-items:center;margin:12px 0}
+.vgrid b{text-align:center;color:var(--mut);font-size:14px}
+.rl{font-size:14px;font-weight:700;color:var(--mut);line-height:1.25}
+.pp{font-size:22px;padding:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border-radius:30px;padding:6px 14px;font-size:16px}
+.vout{background:var(--soft);border-radius:18px;padding:14px 16px;margin-top:8px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:clamp(24px,4vw,34px);line-height:1.3}
+.eq .end{color:var(--red)}
+.ven{font-size:20px;font-weight:700;margin:6px 0 2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.scene{width:100%;height:auto;border-radius:18px;display:block}
+.pbig{font-size:clamp(40px,7vw,62px);line-height:1.15;margin:8px 0 0;color:var(--c)}
+.fam{border-collapse:collapse;width:100%;margin-top:6px;font-size:19px}
+.fam td,.fam th{border:2px solid var(--line);padding:6px 4px;text-align:center}
+.fam th{font-size:14px;color:var(--mut);font-weight:700}
+.fam td.on{background:var(--c);color:#fff}
+.sline{font-size:clamp(23px,3.6vw,31px);margin:12px 0 2px;line-height:1.35}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
+.sw input{width:22px;height:22px}
+.dots{display:flex;gap:6px;margin:10px 0 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--c)}
+.quote{background:var(--c);color:#fff;border-radius:20px;padding:18px 20px;margin-bottom:18px}
+.quote .sa{font-size:clamp(24px,4vw,34px);line-height:1.3}
+.exq{border-bottom:2px solid var(--line);padding:12px 0;display:grid;gap:8px}
+.exq .q{font-size:19px;font-weight:600}
+.exq .ans{background:var(--soft);border-radius:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.exq.got .q::after{content:" ✓";color:var(--ok);font-weight:800}
+.start{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.start .n{font-size:44px;font-weight:800;color:var(--c);line-height:1}
+</style>
+<div class="band chh"><div class="wrap">
+<a class="back" href="#home">← All chapters</a>
+<p id="chNo"></p><h1 id="chT"></h1><p id="chE"></p>
+<div class="tabs" role="tablist" id="tabs"></div>
+</div></div>
+<div class="band"><div class="wrap" id="chB"></div></div>
+</section>
+
+<section id="v-play" hidden>
+<style>
+.nar{max-width:780px}
+.ptop{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pbar{flex:1;height:14px;border-radius:9px;background:var(--soft);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.combo{font-weight:800;color:var(--red);min-width:84px;text-align:right}
+#pTitle{font-weight:700;color:var(--mut);margin:0 0 12px}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.qt{font-size:clamp(21px,3vw,27px);font-weight:700;line-height:1.4;margin:8px 0 18px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--mut);background:var(--soft);border-radius:9px;padding:2px 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{text-align:left;font-size:19px;padding:12px 14px;box-shadow:0 4px 0 var(--line);display:flex;gap:10px;align-items:center;line-height:1.35}
+.opt kbd{font:700 13px "Baloo 2",sans-serif;border:2px solid var(--line);border-radius:8px;padding:0 7px;color:var(--mut);flex:none}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--red);border-color:var(--red);color:#fff}
+.opt.ok kbd,.opt.no kbd{color:#fff;border-color:#fff8}
+.opt.pick{border-color:var(--ink)}
+.fb{margin-top:16px;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fb.ok{background:light-dark(#dff5ea,#123826)}
+.fb.no{background:light-dark(#fde2dc,#3d1712)}
+.fb .m{flex:1;min-width:200px;line-height:1.45}
+.fb .h{font-weight:800;font-size:21px}
+.xpg{color:var(--ok);font-size:20px}
+.slots{min-height:66px;border-bottom:3px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:14px;align-items:center}
+.slots:empty::before{content:"Tap the words in order";color:var(--mut)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tl{font-size:22px;font-family:"Tiro Devanagari Sanskrit",serif;box-shadow:0 3px 0 var(--line);padding:6px 14px}
+.res{text-align:center;display:grid;gap:10px;justify-items:center}
+.res .sc{font-size:clamp(56px,10vw,88px);font-weight:800;line-height:1;color:var(--red)}
+.res .stars{font-size:40px;color:#f0a400;letter-spacing:6px}
+.rv{text-align:left;width:100%;display:grid;gap:10px;margin-top:10px}
+.rv div{background:var(--soft);border-radius:14px;padding:10px 14px}
+.fc{max-width:540px;margin:0 auto;perspective:1200px;cursor:pointer}
+.fci{position:relative;min-height:270px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;display:grid;place-items:center;text-align:center;padding:20px}
+.fcf{background:var(--c,#4a1f5c);color:#fff}
+.fcf .w{font-family:"Tiro Devanagari Sanskrit",serif;font-size:clamp(36px,7vw,56px);line-height:1.2}
+.fcb{background:var(--card);border:2px solid var(--line);transform:rotateY(180deg)}
+.fcb .e{font-size:26px;font-weight:800;line-height:1.2}
+.fcbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.fcbtns button{min-width:120px;font-weight:700}
+</style>
+<div class="band"><div class="wrap nar">
+<div class="ptop"><button id="pX" aria-label="Quit">✕ Quit</button><div class="pbar"><i id="pBar"></i></div><span class="combo" id="pCombo"></span></div>
+<p id="pTitle"></p>
+<div id="pBody"></div>
+</div></div>
+</section>
+
+<section id="v-blitz" hidden>
+<style>
+#v-blitz{background:var(--plum);color:#fff6e6;min-height:80vh}
+.bzt{height:16px;border-radius:9px;background:#ffffff26;overflow:hidden;margin:14px 0}
+.bzt i{display:block;height:100%;background:var(--gold);width:100%}
+.bzh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800;font-size:22px}
+.bzq{text-align:center;margin:clamp(20px,5vw,48px) 0 24px}
+.bzq .p{font-family:"Tiro Devanagari Sanskrit",serif;font-size:clamp(44px,9vw,80px);line-height:1.15}
+.bzq .h{font-size:19px;opacity:.85}
+.bzo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.bzo{grid-template-columns:minmax(0,1fr)}}
+.bzo button{font-family:"Tiro Devanagari Sanskrit",serif;font-size:clamp(26px,4.5vw,36px);padding:14px;background:#fff8ec;color:#2a1430;border:0;box-shadow:0 5px 0 #0000004d}
+.bzo button.ok{background:var(--ok);color:#fff}
+.bzo button.no{background:var(--red);color:#fff}
+.bzc{text-align:center;display:grid;gap:12px;justify-items:center;padding-top:20px}
+.bzc .n{font-size:clamp(70px,12vw,110px);font-weight:800;line-height:1;color:var(--gold)}
+#v-blitz .ghost{background:transparent;color:#fff6e6;border-color:#ffffff55}
+</style>
+<div class="band"><div class="wrap nar" id="bzB"></div></div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;background:#1a0f1fcc;z-index:40;display:grid;place-items:center;padding:16px}
+.sheet{background:var(--bg);border-radius:24px;padding:22px;width:min(460px,100%);max-height:90vh;overflow:auto}
+.pl{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:8px}
+.pl small{display:block;color:var(--mut);font-size:14px}
+#addf{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#addf input{flex:1;min-width:150px;font:16px "Baloo 2",sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.cols6{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cols6 button{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid transparent}
+.cols6 button[aria-pressed=true]{border-color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:700;z-index:60;max-width:calc(100% - 32px);text-align:center;transition:opacity .3s;opacity:0;pointer-events:none}
+#toast.on{opacity:1}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+#cf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall 1.9s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+</style>
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ovT">
+<h2 id="ovT">Who's practising?</h2>
+<div id="plist"></div>
+<form id="addf"><input id="newName" maxlength="16" placeholder="Learner's name" autocomplete="off" aria-label="Learner's name"><button class="btn" type="submit">Add learner</button></form>
+<div class="cols6" id="cols6"></div>
+<p class="mut" style="font-size:14px">Each child gets their own XP, streak, cards and mistakes.</p>
+<button id="ovX" style="margin-top:6px">Close</button>
+</div></div>
+<div id="toast" role="status"></div>
+<div id="cf"></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ds(new Date());
+const addD=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return ds(new Date(y,m-1,d+n))};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const deva=s=>String(s).replace(/[\u0900-\u097F](?:[\u0900-\u097F\s।_\-–?]*[\u0900-\u097F।?])?/g,m=>`<span class="sa">${m}</span>`);
+const dvText=s=>(String(s).match(/[\u0900-\u097F][\u0900-\u097F\s।?]*/g)||[]).join(' ');
+const SPK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const sayB=(t,lab='')=>t?`<button class="say" data-act="say" data-t="${esc(t)}" aria-label="Listen">${SPK}${lab}</button>`:'';
+const MC='<svg viewBox="-60 -76 136 82" width="70" height="42" aria-hidden="true"><use href="#crowS"/></svg>';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- content ---------- */
+const ROOTS=[['पठ','read','reads'],['गच्छ','go','goes'],['लिख','write','writes'],['खाद','eat','eats'],['क्रीड','play','plays'],['पिब','drink','drinks'],['वद','speak','speaks'],['पश्य','see','sees'],['धाव','run','runs'],['गाय','sing','sings']];
+const CH=[
+{id:'c1',no:'१',nl:'Chapter 1',col:'#e2442f',t:'अहम् – वयम्, त्वम् – यूयम्',e:'I – we, you – you all',w:'verb',
+s:'Talk about yourself (I, we) and to others (you, you all) in the present tense (लट् लकारः). The last syllable of the verb tells you who is doing the action.',
+r:['<b>Speaker</b> · उत्तमपुरुषः: अहम् → -आमि, वयम् → -आमः','<b>Listener</b> · मध्यमपुरुषः: त्वम् → -सि, यूयम् → -थ','<b>Someone else</b> · प्रथमपुरुषः: सः → -ति, ते → -न्ति'],
+h:['<b>The ending is the doer.</b> पठामि alone already means “I read” — the pronoun is optional.','<b>-मि sounds like “me”</b> → अहम्. <b>-मः</b> is many “me”s → वयम्.','<b>-सि: “see? you!”</b> → त्वम्. <b>-थ</b> → यूयम्, the whole team.'],
+x:['Check the pronoun first, then the last syllable of the verb.','Making the doer plural does not change the object: त्वम् पुस्तकम् पठसि → यूयम् पुस्तकम् पठथ ।','त्वम् / यूयम् never take -ति; अहम् / वयम् never take -सि.'],
+v:[['अहम्','I','अहम् पुस्तकम् पठामि ।','I read a book.'],['वयम्','We','वयम् विद्यालयम् गच्छामः ।','We go to school.'],['त्वम्','You (one person)','त्वम् किं लिखसि ?','What do you write?'],['यूयम्','You all (many people)','यूयम् उद्याने क्रीडथ ।','You all play in the garden.'],['-आमि','Verb ending for अहम् (I)','पठामि, गच्छामि, लिखामि','I read, I go, I write'],['-आमः','Verb ending for वयम् (we)','पठामः, गच्छामः, लिखामः','we read, we go, we write'],['-सि','Verb ending for त्वम् (you)','पठसि, गच्छसि, लिखसि','you read, you go, you write'],['-थ','Verb ending for यूयम् (you all)','पठथ, गच्छथ, लिखथ','you all read, go, write'],['किम्','What','त्वम् किं खादसि ?','What do you eat?'],['कुत्र','Where','त्वम् कुत्र गच्छसि ?','Where do you go?'],['अत्र','Here','वयम् अत्र पठामः ।','We study here.'],['तत्र','There','यूयम् तत्र गच्छथ ।','You all go there.'],['सत्यम् वदथ','(You all) speak the truth','यूयम् सत्यम् वदथ ।','You all speak the truth.'],['पृच्छथ','(You all) ask','यूयम् प्रश्नम् पृच्छथ ।','You all ask a question.']],
+m:[['Which verb goes with अहम्?',['पठामि','पठसि','पठथ','पठामः'],'अहम् (I) takes -आमि.','Understand'],
+['वयम् उद्याने ___ ।',['क्रीडामः','क्रीडामि','क्रीडसि','क्रीडथ'],'वयम् (we) takes -आमः.','Apply'],
+['त्वम् चित्रम् ___ ।',['पश्यसि','पश्यामि','पश्यथ','पश्यामः'],'त्वम् (you) takes -सि.','Apply'],
+['यूयम् प्रश्नम् ___ ।',['पृच्छथ','पृच्छसि','पृच्छामि','पृच्छामः'],'यूयम् (you all) takes -थ.','Apply'],
+['Find the mistake: त्वम् पाठम् पठामि ।',['पठामि should be पठसि','त्वम् should be यूयम्','पाठम् should be पाठः','There is no mistake'],'पठामि belongs to अहम्. With त्वम् use पठसि.','Analyse'],
+['___ जलम् पिबामि ।',['अहम्','वयम्','त्वम्','यूयम्'],'-आमि at the end points back to अहम्.','Apply'],
+['Make the doer plural: अहम् गृहम् गच्छामि ।',['वयम् गृहम् गच्छामः ।','वयम् गृहम् गच्छामि ।','यूयम् गृहम् गच्छथ ।','अहम् गृहम् गच्छामः ।'],'अहम् → वयम् and -आमि → -आमः. गृहम् stays.','Apply'],
+['Make the doer plural: त्वम् पुस्तकम् पठसि ।',['यूयम् पुस्तकम् पठथ ।','वयम् पुस्तकम् पठामः ।','यूयम् पुस्तकम् पठसि ।','ते पुस्तकम् पठन्ति ।'],'त्वम् → यूयम् and -सि → -थ. Only the doer changes.','Apply'],
+['पठामि with no pronoun means…',['I read','You read','We read','He reads'],'The ending -आमि already says “I”, so Sanskrit can drop अहम्.','Understand'],
+['Which word means “where”?',['कुत्र','अत्र','तत्र','किम्'],'कुत्र = where, अत्र = here, तत्र = there, किम् = what.','Remember'],
+['वयम् गीतानि ___ ।',['गायामः','गायामि','गायथ','गायसि'],'वयम् → -आमः.','Apply'],
+['Which sentence is correct?',['यूयम् सत्यम् वदथ ।','यूयम् सत्यम् वदसि ।','त्वम् सत्यम् वदथ ।','वयम् सत्यम् वदथ ।'],'Only यूयम् pairs with -थ.','Analyse'],
+['खाद (eat) with त्वम् becomes…',['खादसि','खादामि','खादथ','खादति'],'त्वम् + -सि = खादसि.','Apply']],
+b:[[['यूयम्','विद्यालयम्','गच्छथ'],['गच्छामि'],'You all go to school.'],[['अहम्','जलम्','पिबामि'],['पिबसि'],'I drink water.'],[['वयम्','अत्र','पठामः'],['पठथ'],'We study here.'],[['त्वम्','किम्','खादसि'],['खादामः'],'What do you eat?','?'],[['यूयम्','तत्र','गच्छथ'],['गच्छसि'],'You all go there.']],
+q:[['Complete: अहम् जलम् ___ ।','पिबामि'],['Complete: वयम् गीतानि ___ ।','गायामः'],['Complete: त्वम् चित्रम् ___ ।','पश्यसि'],['Complete: यूयम् प्रश्नम् ___ ।','पृच्छथ'],['Change to वयम्: अहम् गृहम् गच्छामि ।','वयम् गृहम् गच्छामः ।'],['Change to यूयम्: त्वम् पुस्तकम् पठसि ।','यूयम् पुस्तकम् पठथ ।'],['Translate: What do you write?','त्वम् किं लिखसि ?'],['Write खाद (eat) for अहम्, वयम्, त्वम्, यूयम्.','खादामि · खादामः · खादसि · खादथ']]},
+{id:'c2',no:'२–३',nl:'Chapters 2 & 3',col:'#1c6fb5',t:'एषः – एते, सः – ते',e:'Near and far: this, these, that, those',w:'point',
+s:'Point at people and things that are near (this, these) or far (that, those). In Sanskrit the pointing word changes with gender (masculine, feminine, neuter) and number (one, many).',
+r:['<b>Near</b>: एषः / एषा / एतत् → many: एते / एताः / एतानि','<b>Far</b>: सः / सा / तत् → many: ते / ताः / तानि','The pronoun copies the noun’s <b>gender</b> and <b>number</b>.','One → verb in -ति; many → verb in -न्ति.'],
+h:['<b>Near = ए + far.</b> ते → एते, ताः → एताः, तत् → एतत्, तानि → एतानि. (सः → एषः and सा → एषा: the स turns into ष.)','<b>The pronoun often rhymes with its noun:</b> एषा बालिका, ताः बालिकाः, एतत् फलम्, तानि फलानि. Masculine plural is the odd one: ते बालकाः.','<b>One → -ति, many → -न्ति</b> for every he / she / it / they.'],
+x:['Choose by the noun’s gender, not the English word “it”: फलम् is neuter, so एतत् / तत्.','ते (boys) · ताः (girls) · तानि (things) — all three mean “they”.','A plural pronoun always needs a -न्ति verb.'],
+v:[['एषः','This (masculine, one, near)','एषः छात्रः पठति ।','This student reads.'],['एते','These (masculine, many, near)','एते बालकाः क्रीडन्ति ।','These boys play.'],['एषा','This (feminine, one, near)','एषा छात्रा लिखति ।','This girl student writes.'],['एताः','These (feminine, many, near)','एताः बालिकाः गायन्ति ।','These girls sing.'],['एतत्','This (neuter thing, near)','एतत् फलम् मधुरम् अस्ति ।','This fruit is sweet.'],['एतानि','These (neuter things, near)','एतानि पुस्तकानि सन्ति ।','These are books.'],['सः','That / he (masculine, one, far)','सः धावति ।','He runs.'],['ते','Those / they (masculine, many, far)','ते क्रीडन्ति ।','They play.'],['सा','That / she (feminine, one, far)','सा गायति ।','She sings.'],['ताः','Those / they (feminine, many, far)','ताः लिखन्ति ।','They (girls) write.'],['तत्','That / it (neuter, one, far)','तत् पत्रम् पतति ।','That leaf falls.'],['तानि','Those / they (neuter, many, far)','तानि पत्राणि पतन्ति ।','Those leaves fall.'],['पुष्पम् → पुष्पाणि','Flower → flowers','एतानि पुष्पाणि विकसन्ति ।','These flowers bloom.']],
+m:[['(near) ___ बालकः गच्छति ।',['एषः','एषा','एतत्','एते'],'बालकः is masculine, one, near → एषः.','Apply'],
+['(far) ___ बालिका पठति ।',['सा','सः','तत्','ताः'],'बालिका is feminine, one, far → सा.','Apply'],
+['(near) ___ पुस्तकम् अस्ति ।',['एतत्','एषः','एषा','एतानि'],'पुस्तकम् is neuter, one, near → एतत्.','Apply'],
+['Make plural: सः पठति ।',['ते पठन्ति ।','ते पठति ।','ताः पठन्ति ।','सः पठन्ति ।'],'सः → ते and -ति → -न्ति.','Apply'],
+['Make plural: सा लिखति ।',['ताः लिखन्ति ।','ते लिखन्ति ।','ताः लिखति ।','तानि लिखन्ति ।'],'सा → ताः (feminine) and -ति → -न्ति.','Apply'],
+['Make plural: तत् पतति ।',['तानि पतन्ति ।','ते पतन्ति ।','तानि पतति ।','ताः पतन्ति ।'],'तत् → तानि (neuter) and -ति → -न्ति.','Apply'],
+['Which noun goes with एतानि?',['फलानि','बालकाः','बालिकाः','फलम्'],'एतानि is neuter plural, and so is फलानि. They even rhyme.','Understand'],
+['Make plural: एतत् पुष्पम् विकसति ।',['एतानि पुष्पाणि विकसन्ति ।','एते पुष्पाणि विकसन्ति ।','एतानि पुष्पम् विकसति ।','एताः पुष्पाः विकसन्ति ।'],'All three words change: pronoun, noun and verb.','Apply'],
+['The “near” form of ताः is…',['एताः','एते','एतानि','एषा'],'Near = ए + far: ए + ताः = एताः.','Analyse'],
+['Find the mistake: एषः बालिका पठति ।',['एषः should be एषा','पठति should be पठन्ति','बालिका should be बालिकाः','There is no mistake'],'बालिका is feminine, so it needs एषा.','Analyse'],
+['ते क्रीडन्ति । means…',['They play.','He plays.','These play.','You play.'],'ते = they (masculine, far); -न्ति = many.','Understand'],
+['Which one → many pair is right?',['सा → ताः','सः → ताः','तत् → ते','एषा → एते'],'Gender stays the same: सा and ताः are both feminine.','Understand']],
+b:[[['ते','बालकाः','क्रीडन्ति'],['क्रीडति'],'Those boys play.'],[['एषा','बालिका','पठति'],['एषः'],'This girl reads.'],[['तानि','फलानि','पतन्ति'],['ते'],'Those fruits fall.'],[['एताः','बालिकाः','गायन्ति'],['एते'],'These girls sing.'],[['सः','छात्रः','लिखति'],['सा'],'That student writes.']],
+q:[['Fill (near / far): ___ बालकः गच्छति ।','एषः / सः'],['Fill (near / far): ___ बालिका पठति ।','एषा / सा'],['Fill (near / far): ___ पुस्तकम् अस्ति ।','एतत् / तत्'],['Make plural: सः पठति ।','ते पठन्ति ।'],['Make plural: सा लिखति ।','ताः लिखन्ति ।'],['Make plural: तत् पतति ।','तानि पतन्ति ।'],['Make plural: एतत् पुष्पम् विकसति ।','एतानि पुष्पाणि विकसन्ति ।'],['Write all six “far” pronouns.','सः ते · सा ताः · तत् तानि']]},
+{id:'c5',no:'५',nl:'Chapter 5',col:'#c26f00',t:'आपणं गच्छामि',e:'Going to the market',w:'shop',
+s:'A trip to the market: go, buy, pay and bring things home. Every sentence is about “I” (अहम्), so every verb ends in -आमि.',
+r:['Things you buy or visit are objects (द्वितीया विभक्तिः): आपणम्, धनम् (one) · फलानि, शाकानि (many).','“I” verbs end in -आमि: गच्छामि, क्रीणामि, ददामि, आनयामि, आगच्छामि.'],
+h:['A trip in five verbs: गच्छामि → क्रीणामि → ददामि → आनयामि → आगच्छामि.','Things you buy are often neuter plurals in -आनि: फलम् → फलानि, शाकम् → शाकानि.','आनयामि = I bring (आ + नय). आगच्छामि = I come (आ + गच्छ). The आ means “towards me”.'],
+x:['Spell क्रीणामि with a long ी and ण.','Don’t mix आनयामि (bring) with आगच्छामि (come).'],
+v:[['आपणम्','Market / shop','अहम् आपणम् गच्छामि ।','I go to the market.'],['क्रीणामि','I buy','अहम् फलानि क्रीणामि ।','I buy fruits.'],['ददामि','I give','अहम् धनम् ददामि ।','I give money.'],['आनयामि','I bring','अहम् शाकानि आनयामि ।','I bring vegetables.'],['फलानि','Fruits','मधुराणि फलानि','sweet fruits'],['शाकानि','Vegetables','हरितानि शाकानि','green vegetables'],['धनम्','Money','धनम् दत्त्वा वस्तु क्रीणामि ।','Giving money, I buy a thing.'],['गच्छामि','I go','अहम् आपणम् गच्छामि ।','I go to the market.'],['आगच्छामि','I come (back)','अहम् गृहम् आगच्छामि ।','I come home.'],['गृहम्','Home / house','अहम् गृहम् गच्छामि ।','I go home.']],
+m:[['आपणम् means…',['market / shop','money','home','fruit'],'अहम् आपणम् गच्छामि = I go to the market.','Remember'],
+['क्रीणामि means…',['I buy','I give','I bring','I go'],'क्रीणामि = I buy.','Remember'],
+['ददामि means…',['I give','I buy','I see','I eat'],'अहम् धनम् ददामि = I give money.','Remember'],
+['Which word means “money”?',['धनम्','फलम्','आपणम्','गृहम्'],'धनम् = money.','Remember'],
+['अहम् फलानि क्रीणामि । means…',['I buy fruits.','I eat fruits.','I bring vegetables.','I give fruits.'],'फलानि = fruits, क्रीणामि = I buy.','Understand'],
+['अहम् आपणम् ___ ।',['गच्छामि','गच्छसि','गच्छामः','गच्छन्ति'],'अहम् needs -आमि.','Apply'],
+['Which one is an action word?',['आनयामि','फलानि','धनम्','आपणम्'],'आनयामि (I bring) is a verb; the rest are things or places.','Understand'],
+['शाकानि is the plural of…',['शाकम्','शाकः','शाका','शाकाः'],'Like फलम् → फलानि: neuter -म् → -आनि.','Analyse'],
+['Why does क्रीणामि end in -आमि?',['The doer is अहम् (I)','It is plural','It is about fruits','It is past tense'],'The ending always matches the doer.','Analyse'],
+['Best order for a market trip:',['गच्छामि → क्रीणामि → ददामि → आगच्छामि','क्रीणामि → गच्छामि → आगच्छामि → ददामि','आगच्छामि → ददामि → गच्छामि → क्रीणामि','ददामि → आगच्छामि → क्रीणामि → गच्छामि'],'Go, buy, pay, come home.','Analyse'],
+['Translate: I bring vegetables.',['अहम् शाकानि आनयामि ।','अहम् फलानि आनयामि ।','अहम् शाकानि क्रीणामि ।','वयम् शाकानि आनयामः ।'],'शाकानि = vegetables, आनयामि = I bring.','Apply']],
+b:[[['अहम्','आपणम्','गच्छामि'],['गच्छथ'],'I go to the market.'],[['अहम्','फलानि','क्रीणामि'],['क्रीणासि'],'I buy fruits.'],[['अहम्','धनम्','ददामि'],['ददासि'],'I give money.'],[['अहम्','शाकानि','आनयामि'],['आनयसि'],'I bring vegetables.'],[['अहम्','गृहम्','आगच्छामि'],['आगच्छथ'],'I come home.']],
+q:[['What does आपणम् mean?','Market / shop'],['What does क्रीणामि mean?','I buy'],['What does ददामि mean?','I give'],['Translate: अहम् फलानि क्रीणामि ।','I buy fruits.'],['Translate: अहम् शाकानि आनयामि ।','I bring vegetables.'],['Which word means “money”?','धनम्'],['Write three sentences about your trip to the market.','अहम् आपणम् गच्छामि । अहम् फलानि क्रीणामि । अहम् धनम् ददामि ।']]},
+{id:'c8',no:'८',nl:'Chapter 8',col:'#3b3f48',t:'काकस्य चातुर्यम्',e:'Cleverness of the crow',w:'crow',
+s:'A thirsty crow (पिपासितः काकः) finds a pot with very little water. It drops pebbles in, the water rises, it drinks and flies away happy.',
+r:['Describing words match the noun: पिपासितः काकः, सन्तुष्टः काकः (masculine, one).','One crow → verbs in -ति: पश्यति, क्षिपति, पिबति, उड्डयति.','-ए means “in” (सप्तमी विभक्तिः): घटः = pot, घटे = in the pot.'],
+h:['Story map: problem (पिपासितः, अल्पम् जलम्) → idea (पाषाणखण्डान्) → result (उपरि आगच्छति) → happy end (सन्तुष्टः).','<b>-ए = in:</b> घटे = in the pot, उद्याने = in the garden (from chapter 1!).','उपरि = up. Picture the water climbing as you say “उ-प-रि”.'],
+x:['One crow → -ति (पिबति); many crows → -न्ति (पिबन्ति).','घटे (in the pot) vs घटः (the pot).'],
+v:[['काकः','Crow','एकः काकः अस्ति ।','There is a crow.'],['काकस्य चातुर्यम्','Cleverness of the crow','',''],['पिपासितः','Thirsty','काकः पिपासितः अस्ति ।','The crow is thirsty.'],['घटः','Pot / pitcher','काकः घटम् पश्यति ।','The crow sees a pot.'],['घटे','In the pot','घटे अल्पम् जलम् अस्ति ।','There is a little water in the pot.'],['अल्पम् जलम्','A little water','',''],['पाषाणखण्डान्','Pebbles / small stones','काकः पाषाणखण्डान् घटे क्षिपति ।','The crow drops pebbles into the pot.'],['क्षिपति','Throws / drops','',''],['उपरि आगच्छति','Comes up / rises','जलम् उपरि आगच्छति ।','The water rises.'],['पिबति','Drinks','काकः जलम् पिबति ।','The crow drinks water.'],['सन्तुष्टः','Satisfied / happy','सन्तुष्टः काकः उड्डयति ।','The happy crow flies away.'],['उड्डयति','Flies away','',''],['चातुर्यम्','Cleverness','','']],
+m:[['पिपासितः means…',['thirsty','hungry','happy','clever'],'काकः पिपासितः अस्ति = The crow is thirsty.','Remember'],
+['घटः means…',['pot','crow','stone','water'],'घटः = pot / pitcher.','Remember'],
+['What did the crow drop into the pot?',['पाषाणखण्डान् (pebbles)','फलानि (fruits)','पत्राणि (leaves)','जलम् (water)'],'काकः पाषाणखण्डान् घटे क्षिपति ।','Understand'],
+['What happens after the pebbles drop?',['जलम् उपरि आगच्छति ।','काकः उड्डयति ।','घटः पतति ।','जलम् अल्पम् भवति ।'],'The pebbles push the water up.','Understand'],
+['घटे means…',['in the pot','the pot','of the pot','many pots'],'-ए on घट means “in”.','Analyse'],
+['Right story order:',['पिपासितः काकः → पाषाणखण्डान् क्षिपति → जलम् उपरि आगच्छति → जलम् पिबति','जलम् पिबति → पिपासितः काकः → पाषाणखण्डान् क्षिपति → जलम् उपरि आगच्छति','पाषाणखण्डान् क्षिपति → जलम् पिबति → पिपासितः काकः → जलम् उपरि आगच्छति','पिपासितः काकः → जलम् पिबति → जलम् उपरि आगच्छति → पाषाणखण्डान् क्षिपति'],'Problem → idea → result → happy end.','Analyse'],
+['Why do पिपासितः and सन्तुष्टः end in -ः?',['They describe काकः (masculine, one)','They are verbs','They are plural','They mean “in”'],'A describing word copies its noun’s ending.','Analyse'],
+['काकः जलम् ___ ।',['पिबति','पिबामि','पिबन्ति','पिबसि'],'One crow → -ति.','Apply'],
+['What is the lesson of the story?',['Think cleverly and keep trying','Crows love stones','Never drink from pots','Give up when it is hard'],'चातुर्यम् (cleverness) plus effort solves the problem.','Evaluate'],
+['उड्डयति means…',['flies away','drinks','comes up','sees'],'सन्तुष्टः काकः उड्डयति = The happy crow flies away.','Remember'],
+['Many crows: काकाः जलम् ___ ।',['पिबन्ति','पिबति','पिबामः','पिबथ'],'Many doers → -न्ति (from chapters 2–3).','Apply']],
+b:[[['काकः','पिपासितः','अस्ति'],['सन्ति'],'The crow is thirsty.'],[['घटे','अल्पम्','जलम्','अस्ति'],['घटः'],'There is a little water in the pot.'],[['काकः','पाषाणखण्डान्','घटे','क्षिपति'],['क्षिपामि'],'The crow drops pebbles into the pot.'],[['जलम्','उपरि','आगच्छति'],['आगच्छन्ति'],'The water rises.'],[['सन्तुष्टः','काकः','उड्डयति'],['पिपासितः'],'The happy crow flies away.']],
+q:[['How was the crow feeling?','Thirsty — पिपासितः'],['Where was the little water?','In the pot — घटे'],['What did the crow drop into the pot?','Pebbles — पाषाणखण्डान्'],['What happens to the water after the pebbles drop?','It rises — जलम् उपरि आगच्छति ।'],['What does जलम् पिबति mean?','Drinks water'],['What does उड्डयति mean?','Flies away'],['Retell the story in four Sanskrit sentences.','काकः पिपासितः अस्ति । घटे अल्पम् जलम् अस्ति । काकः पाषाणखण्डान् घटे क्षिपति । जलम् उपरि आगच्छति, काकः जलम् पिबति ।']]},
+{id:'c15',no:'१५',nl:'Chapter 15',col:'#c2366f',t:'सुन्दरता गुणेन न तु रूपेण',e:'Beauty is by virtues, not by appearance',w:'by',
+s:'True beauty and respect come from virtue (गुणेन), knowledge (विद्यया) and good conduct (सदाचारेण) — not from looks (रूपेण).',
+r:['तृतीया विभक्तिः = “by / through”: -एन, -एण, -अया.','गुणेन, रूपेण, सदाचारेण, विद्यया.','न तु = “and not / rather not”: it contrasts two ideas.'],
+h:['<b>BY-words:</b> words ending -अः / -अम् take -एन; words ending -आ take -अया.','After र or ष, न becomes ण: रूपेण, सदाचारेण — but गुणेन.','Title trick: गुणेन ✓ न तु रूपेण ✗ — virtue wins, looks lose.'],
+x:['विद्या = knowledge; विद्यया = by knowledge (two य).','Write सदाचारेण with ण, not न.'],
+v:[['सुन्दरता गुणेन न तु रूपेण','Beauty is by virtues, not by appearance','',''],['सुन्दरता','Beauty','सुन्दरता गुणेन भवति ।','Beauty comes from virtue.'],['गुणः','Virtue / good quality','',''],['गुणेन','By virtue','जनः गुणेन पूज्यते ।','A person is respected for virtue.'],['रूपम्','Appearance / looks','',''],['रूपेण','By appearance','केवलं रूपेण सुन्दरता न भवति ।','Beauty is not by looks alone.'],['न तु','Not indeed / rather not','गुणेन भवति, न तु रूपेण ।','By virtue, not by appearance.'],['विद्या','Knowledge / learning','विद्या विनयं ददाति ।','Knowledge gives humility.'],['विद्यया','By knowledge','विद्यया जनः शोभते ।','A person shines through knowledge.'],['सदाचारः','Good conduct','सदाचारः श्रेष्ठः गुणः अस्ति ।','Good conduct is a noble quality.'],['सदाचारेण','By good conduct','',''],['गुणवान्','Virtuous (full of good qualities)','गुणवान् जनः सर्वत्र पूज्यते ।','A virtuous person is respected everywhere.'],['विनयः','Humility','','']],
+m:[['सुन्दरता गुणेन न तु रूपेण means…',['Beauty is by virtues, not by appearance','Beauty is by appearance, not by virtues','Virtue is a beautiful appearance','Appearance gives knowledge'],'गुणेन = by virtue, न तु = not, रूपेण = by appearance.','Understand'],
+['रूपेण means…',['by appearance','beauty','in appearance','virtue'],'-एण / -एन = by.','Remember'],
+['न तु means…',['not (rather not)','and also','because','always'],'गुणेन भवति, न तु रूपेण = by virtue, not by looks.','Remember'],
+['विद्या means…',['knowledge','virtue','beauty','conduct'],'विद्या विनयं ददाति = knowledge gives humility.','Remember'],
+['सदाचारः means…',['good conduct','knowledge','beauty','money'],'सत् (good) + आचारः (behaviour).','Remember'],
+['Which is a “by / through” word?',['गुणेन','गुणः','सुन्दरता','विद्या'],'-एन means by / through.','Analyse'],
+['विद्या → “by knowledge” is…',['विद्यया','विद्येन','विद्याम्','विद्यायाः'],'-आ words take -अया: विद्या → विद्यया.','Apply'],
+['सदाचारः → “by good conduct” is…',['सदाचारेण','सदाचारेन','सदाचारया','सदाचारम्'],'-एन, and after र the न turns into ण.','Apply'],
+['Which word contrasts with गुणेन in the title?',['रूपेण','विद्या','सुन्दरता','सदाचारः'],'Virtue versus appearance.','Understand'],
+['Two people look alike. Who earns lasting respect?',['The one with good qualities and conduct','The one with nicer clothes','The taller one','Nobody'],'Respect comes गुणेन — by virtue.','Evaluate'],
+['विद्या विनयं ददाति । means…',['Knowledge gives humility.','Humility gives knowledge.','Knowledge gives money.','The teacher gives knowledge.'],'विद्या = knowledge, विनयम् = humility, ददाति = gives.','Understand']],
+b:[[['सुन्दरता','गुणेन','भवति'],['गुणः'],'Beauty comes from virtue.'],[['विद्या','विनयम्','ददाति'],['ददामि'],'Knowledge gives humility.'],[['सदाचारः','श्रेष्ठः','गुणः','अस्ति'],['सन्ति'],'Good conduct is a noble quality.'],[['जनः','गुणेन','पूज्यते'],['रूपम्'],'A person is respected for virtue.']],
+q:[['According to the title, beauty comes from…','Virtues (गुणेन), not appearance (रूपेण).'],['What does रूपेण mean?','By appearance / looks'],['What does न तु mean?','Not indeed / rather not'],['What does विद्या mean?','Knowledge / learning'],['What does सदाचारः mean?','Good conduct'],['Why are virtues valued more than looks?','Virtue and good conduct show a person’s true worth and earn lasting respect.'],['Make “by” words: गुणः, विद्या, सदाचारः','गुणेन · विद्यया · सदाचारेण']]}
+];
+const CHM=Object.fromEntries(CH.map(c=>[c.id,c]));
+const BL={Remember:'Recall',Understand:'Understand',Apply:'Use it',Analyse:'Detective',Evaluate:'Judge'};
+const PRAISE=[['साधु!','Well done!'],['शोभनम्!','Excellent!'],['उत्तमम्!','Superb!'],['अतिसुन्दरम्!','Beautiful!']];
+const OOPS=[['पुनः प्रयतस्व','Try again next time'],['चिन्ता मास्तु','No worries']];
+const PRN={near:{m:['एषः','एते'],f:['एषा','एताः'],n:['एतत्','एतानि']},far:{m:['सः','ते'],f:['सा','ताः'],n:['तत्','तानि']}};
+const GN={m:'masculine (boy)',f:'feminine (girl)',n:'neuter (thing)'};
+const BD=[['first','प्र','First step','Answer a question'],['xp100','शतम्','100 XP','Earn 100 XP'],['xp500','५००','500 XP','Earn 500 XP'],['st3','३','3-day streak','Practise 3 days running'],['st7','७','7-day streak','Practise 7 days running'],['perfect','पूर्णम्','Perfect round','Score 100% in a round'],['blitz15','वेगः','Speedy','15+ in verb blitz'],['blitz25','विद्युत्','Lightning','25+ in verb blitz'],['crow','काकः','Clever crow','Finish the crow story'],['all5','सर्वम्','Explorer','Quiz in all 5 chapters'],['exam16','परीक्षा','Exam ready','16+/20 in a mock exam'],['fix10','शुद्धम्','Fixer','Fix 10 mistakes']];
+const TITLES=['अङ्कुरः · Sprout','शिष्यः · Student','जिज्ञासुः · Seeker','विद्यार्थी · Learner','पण्डितः · Scholar','आचार्यः · Teacher','महर्षिः · Great sage'];
+const COLS=['#e2442f','#1c6fb5','#c2366f','#17946a','#7b4bc4','#c26f00'];
+const IV=[0,1,2,4,7,14];
+const GOAL=80;
+
+/* ---------- question registry ---------- */
+const QS={};
+CH.forEach(c=>{
+ c.m.forEach((m,i)=>{const id=`${c.id}-m${i}`;QS[id]={id,ch:c.id,t:'mcq',q:m[0],o:m[1],why:m[2],b:m[3]}});
+ c.b.forEach((b,i)=>{const id=`${c.id}-b${i}`;QS[id]={id,ch:c.id,t:'build',w:b[0],x:b[1],en:b[2],p:b[3]||'।',b:'Apply'}});
+ c.v.forEach((v,i)=>{const id=`${c.id}-v${i}`;QS[id]={id,ch:c.id,t:'vocab',i}});
+});
+{let k=0;for(const d of ['near','far'])for(const g of ['m','f','n'])for(const n of [0,1]){const id='c2-p'+k++;QS[id]={id,ch:'c2',t:'pron',d,g,n,b:'Apply'}}}
+const allCards=()=>CH.flatMap(c=>c.v.map((_,i)=>`${c.id}-k${i}`));
+const cardOf=k=>{const[ch,i]=k.split('-k');return CHM[ch].v[+i]};
+
+/* ---------- state ---------- */
+const LSK='sugam6.v1';
+let S={players:{},cur:null,snd:true};
+const newP=(name,c)=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,c,xp:0,streak:0,last:'',day:{d:'',xp:0},box:{},mis:[],fixed:0,bad:[],ch:{},blitz:0,exam:0,ex:{},mission:'',crow:0,shop:[],virtue:null,t:Date.now()});
+const fix=p=>{const d=newP(String(p.name||'Learner').slice(0,16),COLS[0]);const r=Object.assign(d,p);if(!/^#[0-9a-f]{6}$/i.test(r.c))r.c=COLS[0];for(const k of ['mis','bad','shop'])if(!Array.isArray(r[k]))r[k]=[];for(const k of ['box','ch','ex','day'])if(!r[k]||typeof r[k]!=='object')r[k]=k==='day'?{d:'',xp:0}:{};r.xp=+r.xp||0;return r};
+try{const j=JSON.parse(localStorage.getItem(LSK)||'null');if(j&&j.players){S.players={};for(const id in j.players)S.players[id]=fix(j.players[id]);S.cur=j.cur;S.snd=j.snd!==false}}catch(e){}
+const P=()=>S.players[S.cur]||null;
+let db=null,wt=null,chain=Promise.resolve();const dirty=new Set();
+function store(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+function save(){const p=P();if(p){p.t=Date.now();dirty.add(p.id)}store();if(db){clearTimeout(wt);wt=setTimeout(flush,1200)}}
+function flush(){const ids=[...dirty];dirty.clear();ids.forEach(id=>{const r=S.players[id];if(!r)return;const c=JSON.parse(JSON.stringify(r));chain=chain.then(()=>db.doc('players/'+id).set(c)).catch(()=>{})})}
+const lvl=x=>Math.floor(Math.sqrt(x/50))+1;
+const ttl=L=>TITLES[Math.min(L-1,TITLES.length-1)];
+const stk=p=>p&&(p.last===today()||p.last===addD(today(),-1))?p.streak:0;
+
+/* ---------- audio ---------- */
+const syn=window.speechSynthesis;let voice=null;
+function loadV(){try{const v=syn.getVoices();voice=v.find(x=>/^sa/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||v.find(x=>/^(mr|ne)/i.test(x.lang))||null}catch(e){}}
+if(syn){loadV();try{syn.onvoiceschanged=loadV}catch(e){}}else document.documentElement.classList.add('nosay');
+function speak(t){try{syn.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[।?\-–_·→]/g,' '));u.lang=voice?voice.lang:'hi-IN';if(voice)u.voice=voice;u.rate=.78;syn.speak(u)}catch(e){toast('Audio is not available on this device')}}
+let AC=null;
+function tone(fs,dur=.12){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*dur);g.gain.exponentialRampToValueAtTime(.16,t+i*dur+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*dur+dur);o.connect(g).connect(AC.destination);o.start(t+i*dur);o.stop(t+i*dur+dur+.03)})}catch(e){}}
+const sOk=()=>tone([660,880]),sNo=()=>tone([300,220],.15),sUp=()=>tone([523,659,784,1047],.1);
+
+/* ---------- feedback ---------- */
+let tt=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function confetti(){if(RM.matches)return;const w=$('#cf');for(let i=0;i<60;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;background:${pick(['#ffb627','#e2442f','#c2366f','#1c6fb5','#17946a'])};animation-delay:${Math.random()*.35}s;--x:${Math.round((Math.random()-.5)*240)}px;--r:${Math.round(Math.random()*720)}deg`;w.appendChild(s)}setTimeout(()=>{w.innerHTML=''},2500)}
+function give(b){const p=P();if(!p||p.bad.includes(b))return;p.bad.push(b);const d=BD.find(x=>x[0]===b);setTimeout(()=>{toast(`Badge unlocked: ${d[2]}!`);sUp();confetti()},400)}
+function chkB(){const p=P();if(!p)return;if(p.xp>=100)give('xp100');if(p.xp>=500)give('xp500');if(p.streak>=3)give('st3');if(p.streak>=7)give('st7');if(p.blitz>=15)give('blitz15');if(p.blitz>=25)give('blitz25');if(p.fixed>=10)give('fix10');if(p.exam>=16)give('exam16');if(CH.every(c=>p.ch[c.id]&&p.ch[c.id].q!=null))give('all5')}
+function gain(n){const p=P();if(!p||!n)return;const t=today();if(p.last!==t){p.streak=p.last===addD(t,-1)?p.streak+1:1;p.last=t}if(p.day.d!==t)p.day={d:t,xp:0};const L0=lvl(p.xp);p.xp+=n;p.day.xp+=n;if(lvl(p.xp)>L0){setTimeout(()=>{sUp();confetti();toast(`Level up! You are now ${ttl(lvl(p.xp))}`)},300)}chkB();save();hdr()}
+function bump(k,ok){const p=P();if(!p)return;const b=p.box[k]||{b:0,d:today()};b.b=ok?Math.min(b.b+1,5):0;b.d=addD(today(),ok?IV[b.b]:0);p.box[k]=b}
+const dueSeen=()=>{const p=P();if(!p)return[];const t=today();return allCards().filter(k=>p.box[k]&&p.box[k].d<=t)};
+function mast(c){const p=P();if(!p)return 0;const m=c.v.filter((_,i)=>{const b=p.box[`${c.id}-k${i}`];return b&&b.b>=2}).length/c.v.length;const q=((p.ch[c.id]&&p.ch[c.id].q)||0)/100;return Math.round(50*m+50*q)}
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const starsOf=pc=>pc>=90?3:pc>=70?2:pc>=40?1:0;
+
+/* ---------- header & home ---------- */
+function hdr(){const p=P();$('#meNm').textContent=p?p.name:'Pick learner';const av=$('#meAv');av.textContent=p?p.name[0].toUpperCase():'?';av.style.background=p?p.c:'#888';const x=p?p.xp:0,L=lvl(x),a=50*(L-1)**2,b=50*L**2;$('#lvl').textContent='Lv '+L;$('#xpb').style.width=(100*(x-a)/(b-a))+'%';$('#stk').textContent=stk(p);$('#snd').setAttribute('aria-pressed',String(S.snd))}
+function renderHome(){
+ const p=P(),t=today(),dx=p&&p.day.d===t?p.day.xp:0;
+ $('#hiName').textContent=p?p.name:'friend';
+ $('#hiLine').textContent=p?(stk(p)?`${ttl(lvl(p.xp))} · ${stk(p)}-day streak. `:`${ttl(lvl(p.xp))}. `)+(p.last===t?'Nice work today — one more round?':p.last===addD(t,-1)?'Keep your streak alive: play one round today.':'Ten minutes a day turns Sanskrit endings into instinct.'):'Ten minutes a day turns Sanskrit endings into instinct. Tap the name chip at the top to choose who is playing.';
+ $('#gRing').setAttribute('stroke-dasharray',`${Math.min(1,dx/GOAL)*150.8} 151`);$('#gTxt').textContent=`${dx} / ${GOAL} XP`;
+ const V=CH.flatMap(c=>c.v.filter(v=>v[0][0]!=='-'));const dn=Math.floor(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/864e5);const w=V[dn%V.length];
+ $('#wodS').textContent=w[0];$('#wodE').textContent=w[1];$('#wodSay').innerHTML=sayB(w[0]);
+ const due=dueSeen().length,mis=p?p.mis.length:0,md=p&&p.mission===t;
+ const T=[['mission','main',md?'✓':'10',"Today's mission",md?'Done! Play again for extra XP':'Reviews, old mistakes and new questions'],['blitz','',p?p.blitz:0,'Verb blitz','60 seconds · your best score'],['rev','',due,'Review cards',due?'Cards due today':'Nothing due — open a chapter deck'],['fix','',mis,'Fix mistakes',mis?'Wrong answers waiting':'No mistakes waiting'],['exam','',(p?p.exam:0)+'/20','Mock exam','20 questions from all chapters']];
+ $('#tiles').innerHTML=T.map(x=>`<button class="tile ${x[1]}" data-act="${x[0]}"><span class="n">${x[2]}</span><b>${x[3]}</b><span>${x[4]}</span></button>`).join('');
+ $('#chs').innerHTML=CH.map(c=>{const m=mast(c);return `<button class="chc" style="--c:${c.col}" data-act="open" data-id="${c.id}"><span class="top"><span class="no">${c.no}</span><span class="stars">${starStr(starsOf(m))}</span></span><span class="bd"><span class="t sa">${c.t}</span><span class="e">${c.nl} · ${c.e}</span><span class="mbar"><i style="width:${m}%"></i></span><span class="e">${m}% mastered</span></span></button>`}).join('');
+ $('#bdg').innerHTML=BD.map(b=>`<div class="bg${p&&p.bad.includes(b[0])?' on':''}"><i>${b[1]}</i><b>${b[2]}</b>${b[3]}</div>`).join('');
+ const L=Object.values(S.players).sort((a,b)=>b.xp-a.xp);
+ $('#lb').innerHTML=L.length?L.map((x,i)=>`<div><b>${i+1}</b><span class="av" style="background:${esc(x.c)}">${esc(x.name[0].toUpperCase())}</span><span><b>${esc(x.name)}</b><small>${esc(ttl(lvl(x.xp)))}</small></span><span class="x">${x.xp} XP<small>${stk(x)}-day streak</small></span></div>`).join(''):'<p class="mut">Add a learner for each child to start a friendly race.</p>';
+}
+
+/* ---------- profiles ---------- */
+let pickC=COLS[0];
+function openOv(){const L=Object.values(S.players);$('#plist').innerHTML=L.length?L.map(p=>`<button class="pl" data-act="pickp" data-id="${esc(p.id)}"><span class="av" style="background:${esc(p.c)}">${esc(p.name[0].toUpperCase())}</span><span><b>${esc(p.name)}</b><small>Lv ${lvl(p.xp)} · ${p.xp} XP${p.id===S.cur?' · playing now':''}</small></span></button>`).join(''):'<p class="mut">No learners yet. Add each child below.</p>';const used=L.map(p=>p.c);pickC=COLS.find(c=>!used.includes(c))||COLS[0];drawCols();$('#ov').hidden=false;setTimeout(()=>(L.length?$('#plist button'):$('#newName')).focus(),50)}
+function drawCols(){$('#cols6').innerHTML=COLS.map(c=>`<button type="button" data-act="col" data-c="${c}" style="background:${c}" aria-label="Colour" aria-pressed="${c===pickC}"></button>`).join('')}
+const closeOv=()=>{$('#ov').hidden=true};
+$('#addf').addEventListener('submit',e=>{e.preventDefault();const n=$('#newName').value.trim().slice(0,16);if(!n){$('#newName').focus();return}const p=newP(n,pickC);S.players[p.id]=p;S.cur=p.id;$('#newName').value='';save();closeOv();refresh();toast(`नमस्ते, ${n}!`)});
+const need=()=>{if(P())return true;openOv();return false};
+
+/* ---------- routing ---------- */
+const VIEWS=['home','chap','play','blitz'];
+let KEYH=null,CUR=null,TAB='learn';const TABC={};
+function show(v){VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});KEYH=null;window.scrollTo(0,0)}
+function route(){stopBlitz();PL=null;const h=location.hash.slice(1);if(CHM[h])openChap(h);else if(h==='blitz'){if(need())startBlitz();else location.hash='home'}else{show('home');renderHome()}}
+function refresh(){hdr();if(!$('#v-home').hidden)renderHome();else if(!$('#v-chap').hidden&&CUR)openChap(CUR,TAB)}
+addEventListener('hashchange',route);
+
+/* ---------- chapter view ---------- */
+const TABS=[['learn','Learn'],['cards','Cards'],['quiz','Quiz'],['puz','Puzzles'],['exam','Exam Qs']];
+function openChap(id,tab){const c=CHM[id];CUR=id;TAB=tab||TABC[id]||'learn';TABC[id]=TAB;show('chap');$('#v-chap').style.setProperty('--c',c.col);$('#chNo').textContent=`${c.nl} · ${mast(c)}% mastered`;$('#chT').textContent=c.t;$('#chE').textContent=c.e;$('#tabs').innerHTML=TABS.map(t=>`<button role="tab" data-act="tab" data-t="${t[0]}" aria-selected="${t[0]===TAB}">${t[1]}</button>`).join('');drawTab()}
+function drawTab(){const c=CHM[CUR],el=$('#chB'),p=P();KEYH=null;
+ if(TAB==='learn'){
+  el.innerHTML=`<div class="lay"><div><div class="box"><p class="lede">${deva(c.s)}</p></div><div class="box wid" id="wid"></div></div><div>
+  <div class="box"><h3>Rules</h3><ul class="hook">${c.r.map(x=>`<li>${deva(x)}</li>`).join('')}</ul></div>
+  <div class="box"><h3>Memory hooks</h3><ul class="hook">${c.h.map(x=>`<li>${deva(x)}</li>`).join('')}</ul></div>
+  <div class="box"><h3>Exam traps</h3><ul class="hook">${c.x.map(x=>`<li>${deva(x)}</li>`).join('')}</ul></div>
+  <div class="row"><button class="btn big" data-act="tab" data-t="cards">Flip the cards →</button><button data-act="chq">Take the quiz</button></div></div></div>`;
+  W[c.w]($('#wid'),c)}
+ else if(TAB==='cards'){const ks=c.v.map((_,i)=>`${c.id}-k${i}`),t=today();const due=ks.filter(k=>p&&p.box[k]&&p.box[k].d<=t),nw=ks.filter(k=>!p||!p.box[k]),rest=ks.filter(k=>!due.includes(k)&&!nw.includes(k));el.innerHTML='<div id="cardz"></div>';cardsInto($('#cardz'),[...shuf(due),...nw,...shuf(rest)],c)}
+ else if(TAB==='quiz'){const b=p&&p.ch[c.id]&&p.ch[c.id].q;el.innerHTML=`<div class="box start"><div><h3>Chapter quiz · 10 questions</h3><p class="mut">Mixes recall, “use it”, detective and judge questions. Wrong answers go to Fix mistakes.</p></div><div><span class="n">${b!=null?b+'%':'—'}</span><br><span class="mut">best score</span></div><button class="btn big" data-act="chq">Start quiz</button></div>`}
+ else if(TAB==='puz'){el.innerHTML=`<div class="box start"><div><h3>Puzzles</h3><p class="mut">Build sentences from word tiles (one tile is a trap!) and solve detective questions: spot the mistake, find the pattern, put the story in order.</p></div><button class="btn big" data-act="chp">Start puzzles</button></div>`}
+ else{el.innerHTML=`<div class="box"><h3>Exam practice</h3><p class="mut">Say or write your answer first, then check. Mark the ones you got right.</p>${c.q.map((x,i)=>{const id=`${c.id}-e${i}`;return `<div class="exq${p&&p.ex[id]?' got':''}"><div class="q">${i+1}. ${deva(x[0])}</div><div><button data-act="reveal">Show answer</button></div><div class="ans" hidden><span>${deva(x[1])} ${sayB(dvText(x[1]))}</span><button class="btn" data-act="exgot" data-id="${id}">I got it ✓</button></div></div>`}).join('')}</div>`}
+}
+
+/* ---------- widgets ---------- */
+const W={
+verb(el){const PER=[['अहम्','I','ामि','आमि'],['वयम्','We','ामः','आमः'],['त्वम्','You','सि','सि'],['यूयम्','You all','थ','थ'],['सः','He','ति','ति'],['ते','They','न्ति','न्ति']];const ROW=['Speaker','Listener','Someone else'];let pi=0,ri=0;
+ el.innerHTML=`<h3>Verb machine</h3><p class="mut">Pick who is doing it and an action. Watch the ending change.</p><div class="vgrid"><span></span><b>one</b><b>many</b>${[0,1,2].map(r=>`<span class="rl">${ROW[r]}</span>${[0,1].map(k=>`<button class="pp sa" data-i="${r*2+k}">${PER[r*2+k][0]}</button>`).join('')}`).join('')}</div><div class="chips">${ROOTS.map((r,i)=>`<button class="chip" data-r="${i}"><span class="sa">${r[0]}</span> ${r[1]}</button>`).join('')}</div><div class="vout"><div class="eq"><span class="sa" id="vR"></span><span>+</span><span class="sa end" id="vE"></span><span>=</span><b class="sa" id="vF"></b></div><p class="ven"><span class="sa" id="vS"></span> <span id="vSay"></span><br><span id="vEn"></span></p><p class="mut" id="vTip"></p></div>`;
+ const up=()=>{const p=PER[pi],r=ROOTS[ri],f=r[0]+p[2];$('#vR').textContent=r[0];$('#vE').textContent=p[3];$('#vF').textContent=f;$('#vS').textContent=`${p[0]} ${f} ।`;$('#vSay').innerHTML=sayB(`${p[0]} ${f}`);$('#vEn').textContent=`${p[1]} ${pi===4?r[2]:r[1]}.`;$('#vTip').textContent=pi<4?`${f} on its own also means “${p[1]} ${r[1]}” — the ending carries the doer.`:pi===4?`Same ending for सा (she), बालकः (the boy) — any one “someone else”.`:`Same ending for ताः, बालकाः — any group of “someone else”.`;el.querySelectorAll('.pp').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===pi)));el.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===ri)))};
+ el.addEventListener('click',e=>{const b=e.target.closest('.pp,.chip');if(!b)return;if(b.dataset.i!=null)pi=+b.dataset.i;else ri=+b.dataset.r;up();tone([480+pi*70],.08)});up()},
+point(el){let d='near',g='m',n=0;const SEN={m:[['बालकः','पठति','boy','reads'],['बालकाः','पठन्ति','boys','read']],f:[['बालिका','पठति','girl','reads'],['बालिकाः','पठन्ति','girls','read']],n:[['फलम्','पतति','fruit','falls'],['फलानि','पतन्ति','fruits','fall']]};
+ const seg=(k,o)=>`<div class="seg">${o.map(x=>`<button data-k="${k}" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+ el.innerHTML=`<h3>Pointing lab</h3><p class="mut">Choose near or far, who or what, and how many.</p><svg class="scene" id="scn" viewBox="0 0 360 200" role="img" aria-label="Pointing scene"></svg>${seg('d',[['near','Near · अत्र'],['far','Far · तत्र']])}${seg('g',[['m','Boy'],['f','Girl'],['n','Fruit']])}${seg('n',[['0','One'],['1','Many']])}<div class="vout"><div class="pbig sa" id="pP"></div><p class="ven"><span class="sa" id="pS"></span> <span id="pSay"></span><br><span id="pE"></span></p></div><table class="fam" id="fam"></table>`;
+ const boy='<ellipse cx="0" cy="0" rx="16" ry="4" fill="#0003"/><rect x="-9" y="-22" width="7" height="22" rx="3" fill="#3b3f48"/><rect x="2" y="-22" width="7" height="22" rx="3" fill="#3b3f48"/><path d="M-15 -20 L-13 -52 Q0 -58 13 -52 L15 -20Z" fill="#1c6fb5"/><circle cx="0" cy="-66" r="13" fill="#d99a66"/><path d="M-13 -68 Q-12 -82 0 -81 Q13 -82 13 -68 Q7 -75 0 -74 Q-7 -75 -13 -68Z" fill="#2a1a12"/><circle cx="-4.5" cy="-65" r="1.7" fill="#2a1a12"/><circle cx="4.5" cy="-65" r="1.7" fill="#2a1a12"/><path d="M-4 -60 Q0 -57 4 -60" stroke="#7a3b2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+ const girl='<ellipse cx="0" cy="0" rx="16" ry="4" fill="#0003"/><rect x="-7" y="-14" width="5" height="14" rx="2" fill="#d99a66"/><rect x="2" y="-14" width="5" height="14" rx="2" fill="#d99a66"/><path d="M-18 -11 Q0 -5 18 -11 L6 -52 Q0 -56 -6 -52Z" fill="#c2366f"/><path d="M-13 -66 Q-21 -50 -15 -40" stroke="#2a1a12" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M13 -66 Q21 -50 15 -40" stroke="#2a1a12" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-40" r="3" fill="#e2442f"/><circle cx="15" cy="-40" r="3" fill="#e2442f"/><circle cx="0" cy="-66" r="13" fill="#d99a66"/><path d="M-14 -64 Q-14 -82 0 -81 Q14 -82 14 -64 Q12 -75 0 -74 Q-12 -75 -14 -64Z" fill="#2a1a12"/><circle cx="-4.5" cy="-65" r="1.7" fill="#2a1a12"/><circle cx="4.5" cy="-65" r="1.7" fill="#2a1a12"/><path d="M-4 -60 Q0 -57 4 -60" stroke="#7a3b2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+ const fruit='<ellipse cx="0" cy="0" rx="18" ry="4" fill="#0003"/><circle cx="0" cy="-19" r="18" fill="#f28c28"/><path d="M14 -30 A18 18 0 0 1 -6 -2 A16 16 0 0 0 14 -30Z" fill="#cf5f17"/><ellipse cx="-7" cy="-27" rx="5" ry="3" fill="#fff" opacity=".5"/><path d="M0 -36 L2 -44" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/><path d="M2 -42 Q14 -51 21 -42 Q10 -36 2 -42Z" fill="#3c9a4a"/>';
+ const up=()=>{const near=d==='near',fig={m:boy,f:girl,n:fruit}[g],cnt=n?3:1,sc=near?(g==='n'?1.5:1.2):(g==='n'?.65:.5),cx=near?92:268,by=near?186:112,gap=near?46:20;let s=`<rect width="360" height="200" fill="var(--sky)"/><path d="M0 118 Q180 100 360 118 V200 H0Z" fill="var(--grd)"/><text x="${near?92:268}" y="${near?40:60}" text-anchor="middle" font-size="18" font-weight="700" fill="var(--c)">${near?'अत्र · here':'तत्र · there'}</text>`;
+  for(let i=0;i<cnt;i++){const x=cx+(i-(cnt-1)/2)*gap;s+=`<g transform="translate(${x} ${by}) scale(${sc})">${fig}</g>`}
+  const tx=near?cx+(n?70:28):cx-(n?36:16),ty=near?by-60:by-26;s+=`<path d="M190 196 Q${(190+tx)/2} ${ty+50} ${tx} ${ty}" stroke="#e2442f" stroke-width="4" fill="none" stroke-dasharray="7 7" stroke-linecap="round"/><circle cx="${tx}" cy="${ty}" r="6" fill="#e2442f"/>`;
+  $('#scn').innerHTML=s;const pr=PRN[d][g][n],[nn,vb,en,ev]=SEN[g][n];$('#pP').textContent=pr;$('#pS').textContent=`${pr} ${nn} ${vb} ।`;$('#pSay').innerHTML=sayB(`${pr} ${nn} ${vb}`);$('#pE').textContent=`${near?(n?'These':'This'):(n?'Those':'That')} ${en} ${ev}.`;
+  $('#fam').innerHTML=`<tr><th></th><th>Masc.</th><th>Fem.</th><th>Neut.</th></tr>`+[['near',0,'Near · one'],['near',1,'Near · many'],['far',0,'Far · one'],['far',1,'Far · many']].map(r=>`<tr><th>${r[2]}</th>${['m','f','n'].map(G=>`<td class="sa${r[0]===d&&r[1]===n&&G===g?' on':''}">${PRN[r[0]][G][r[1]]}</td>`).join('')}</tr>`).join('');
+  el.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String({d,g,n}[b.dataset.k]))))};
+ el.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const v=b.dataset.v;if(b.dataset.k==='d')d=v;else if(b.dataset.k==='g')g=v;else n=+v;up();tone([d==='near'?700:420],.08)});up()},
+shop(el){const O=[['आपणम्','the market'],['गृहम्','home'],['फलानि','fruits'],['शाकानि','vegetables'],['धनम्','money']],V=[['गच्छामि','go to'],['आगच्छामि','come to'],['क्रीणामि','buy'],['ददामि','give'],['आनयामि','bring']];
+ const OK={'आपणम्|गच्छामि':'I go to the market.','गृहम्|गच्छामि':'I go home.','गृहम्|आगच्छामि':'I come home.','आपणम्|आगच्छामि':'I come to the market.','फलानि|क्रीणामि':'I buy fruits.','शाकानि|क्रीणामि':'I buy vegetables.','फलानि|आनयामि':'I bring fruits.','शाकानि|आनयामि':'I bring vegetables.','धनम्|ददामि':'I give money.','धनम्|आनयामि':'I bring money.','फलानि|ददामि':'I give fruits.','शाकानि|ददामि':'I give vegetables.'};
+ let o=0,v=0;
+ el.innerHTML=`<h3>Market sentence maker</h3><svg class="scene" viewBox="0 0 360 150" role="img" aria-label="A market stall with fruits, vegetables and coins"><rect width="360" height="150" fill="var(--sky)"/><rect x="34" y="36" width="10" height="80" fill="#7a4a24"/><rect x="316" y="36" width="10" height="80" fill="#7a4a24"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${20+i*40}" y="12" width="40" height="30" fill="${i%2?'#fff8ec':'#e2442f'}"/><circle cx="${40+i*40}" cy="42" r="20" fill="${i%2?'#fff8ec':'#e2442f'}"/>`).join('')}<rect x="130" y="4" width="100" height="26" rx="6" fill="#4a1f5c"/><text x="180" y="23" text-anchor="middle" font-size="16" fill="#fff" font-family="Tiro Devanagari Sanskrit,serif">आपणम्</text><rect x="24" y="104" width="312" height="46" fill="#b9783f"/><rect x="24" y="104" width="312" height="8" fill="#d39a5e"/><ellipse cx="90" cy="104" rx="44" ry="12" fill="#8a5a2b"/><circle cx="74" cy="94" r="12" fill="#f28c28"/><circle cx="96" cy="90" r="12" fill="#e2442f"/><circle cx="110" cy="98" r="11" fill="#f2b628"/><ellipse cx="180" cy="104" rx="44" ry="12" fill="#8a5a2b"/><ellipse cx="166" cy="92" rx="16" ry="10" fill="#3c9a4a"/><ellipse cx="190" cy="90" rx="14" ry="11" fill="#5ab55e"/><ellipse cx="200" cy="98" rx="12" ry="8" fill="#2f7d3c"/><circle cx="262" cy="96" r="11" fill="#ffd34d" stroke="#c99700" stroke-width="2"/><circle cx="282" cy="100" r="11" fill="#ffd34d" stroke="#c99700" stroke-width="2"/><circle cx="272" cy="86" r="11" fill="#ffd34d" stroke="#c99700" stroke-width="2"/></svg><p class="mut">Pick a thing and an action. Find all 12 sensible sentences — and laugh at the silly ones.</p><p class="rl">Thing</p><div class="chips">${O.map((x,i)=>`<button class="chip" data-o="${i}"><span class="sa">${x[0]}</span></button>`).join('')}</div><p class="rl">Action</p><div class="chips">${V.map((x,i)=>`<button class="chip" data-v="${i}"><span class="sa">${x[0]}</span></button>`).join('')}</div><div class="vout"><div class="eq"><b class="sa" id="sS"></b><span id="sSay"></span></div><p class="ven" id="sE"></p><p class="mut" id="sN"></p></div>`;
+ const up=(click)=>{const key=O[o][0]+'|'+V[v][0],ok=OK[key],p=P();$('#sS').textContent=`अहम् ${O[o][0]} ${V[v][0]} ।`;$('#sSay').innerHTML=sayB(`अहम् ${O[o][0]} ${V[v][0]}`);$('#sE').textContent=ok?`${ok} Makes sense!`:`“I ${V[v][1]} ${O[o][1]}”?! Grammar is perfect, but that’s silly.`;
+  if(click&&ok&&p&&!p.shop.includes(key)){p.shop.push(key);gain(3);sOk();if(p.shop.length===12){toast('All 12 market sentences found! +20 XP');gain(20);confetti()}}else if(click)tone([ok?560:260],.1);
+  $('#sN').textContent=p?`Sensible sentences found: ${p.shop.length} / 12`:'';el.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.o===o)));el.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===v)))};
+ el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.o!=null)o=+b.dataset.o;else v=+b.dataset.v;up(true)});up(false)},
+crow(el){const ST=[['एकः काकः अस्ति । काकः पिपासितः अस्ति ।','There is a crow. The crow is thirsty.'],['काकः घटम् पश्यति ।','The crow sees a pot.'],['घटे अल्पम् जलम् अस्ति ।','There is a little water in the pot.'],['काकः पाषाणखण्डान् घटे क्षिपति ।','The crow drops pebbles into the pot. Tap the pot five times!'],['जलम् उपरि आगच्छति ।','The water rises up.'],['काकः जलम् पिबति ।','The crow drinks water.'],['सन्तुष्टः काकः उड्डयति ।','The satisfied crow flies away.']];let i=0,peb=0,hide=false;const PB=[[160,230],[200,231],[180,224],[166,214],[196,214]];
+ el.innerHTML=`<h3>Story time: tap through</h3><svg class="scene" id="cs" viewBox="0 0 360 270" role="img" aria-label="The crow and the pot"><defs><clipPath id="win"><path d="M140 150 Q120 175 128 205 Q138 236 180 238 Q222 236 232 205 Q240 175 220 150 Q180 140 140 150Z"/></clipPath></defs><rect width="360" height="270" fill="var(--sky)"/><circle cx="300" cy="48" r="26" fill="#ffd56b"/><path d="M0 232 Q180 214 360 234 V270 H0Z" fill="var(--grd)"/><ellipse cx="180" cy="252" rx="82" ry="9" fill="#0003"/><g id="pot" style="cursor:pointer"><use href="#potS"/><path d="M140 150 Q120 175 128 205 Q138 236 180 238 Q222 236 232 205 Q240 175 220 150 Q180 140 140 150Z" fill="#3a1a0c"/><g clip-path="url(#win)"><g id="wat" style="transition:transform .6s"><rect x="110" y="150" width="140" height="120" fill="#5aa9e6"/><path d="M110 150 Q125 144 140 150 T170 150 T200 150 T230 150 T260 150 V156 H110Z" fill="#9fd3f5"/></g><g id="pebs"></g></g><path d="M140 150 Q120 175 128 205 Q138 236 180 238 Q222 236 232 205 Q240 175 220 150 Q180 140 140 150Z" fill="none" stroke="#7a3510" stroke-width="3"/></g><g id="crg" style="transition:transform .9s;transform-origin:206px 110px"><g transform="translate(206 110) scale(1.05)"><use href="#crowS"/></g></g><text id="tap" x="180" y="196" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">tap!</text></svg><p class="sa sline" id="cS"></p><p id="cE" class="mut"></p><div class="row"><button id="cB">Back</button><span id="cSay"></span><button class="btn" id="cN">Next</button><label class="sw"><input type="checkbox" id="cH"> Hide English (test yourself)</label></div><div class="dots" id="cD"></div><div id="cM"></div>`;
+ const up=()=>{if(i<3)peb=0;if(i>3)peb=5;$('#cS').textContent=ST[i][0];$('#cE').textContent=hide?'Say what it means, then untick to check.':ST[i][1];$('#cSay').innerHTML=sayB(ST[i][0]);$('#wat').style.transform=`translateY(${i<3?70:i===3?70-12*peb:8}px)`;$('#pebs').innerHTML=PB.slice(0,peb).map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="8" fill="#8b8f96" stroke="#5d6168" stroke-width="2"/>`).join('');$('#crg').style.transform=i<2?'translate(-136px,126px)':i===5?'rotate(-28deg)':i===6?'translate(120px,-150px) rotate(8deg)':'none';$('#tap').style.display=i===3&&peb<5?'':'none';$('#cB').disabled=i===0;$('#cN').disabled=i===3&&peb<5;$('#cN').textContent=i===6?'Finish':'Next';$('#cD').innerHTML=ST.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')};
+ $('#cs').addEventListener('click',()=>{if(i!==3||peb>=5)return;peb++;tone([300+peb*90],.09);up();if(peb===5)setTimeout(()=>{if(i===3){i=4;up();sOk()}},700)});
+ $('#cB').onclick=()=>{if(i>0){i--;up()}};
+ $('#cN').onclick=()=>{if(i<6){i++;up();tone([520],.06)}else{const p=P();$('#cM').innerHTML=`<div class="quote" style="margin-top:14px"><div class="sa">चातुर्यम्</div>When a problem looks impossible, think of a clever way and keep trying.<div class="row" style="margin-top:10px"><button class="btn" data-act="chq">Crow quiz →</button></div></div>`;if(p&&!p.crow){p.crow=1;give('crow');gain(20);toast('Story complete! +20 XP')}}};
+ $('#cH').onchange=e=>{hide=e.target.checked;up()};up()},
+by(el){const L=[['गुणः','virtue','गुणेन','by virtue','-अः → -एन'],['रूपम्','appearance','रूपेण','by appearance','-अम् → -एन, and र makes न → ण'],['विद्या','knowledge','विद्यया','by knowledge','-आ → -अया'],['सदाचारः','good conduct','सदाचारेण','by good conduct','-अः → -एन, and र makes न → ण'],['बालकः','boy','बालकेन','by the boy','-अः → -एन'],['लता','creeper','लतया','by the creeper','-आ → -अया'],['जलम्','water','जलेन','with water','-अम् → -एन']];
+ const VIR=[['सत्यम्','truth','Tell the truth, even when it is hard.'],['विनयः','humility','Listen first and say thank you.'],['सदाचारः','good conduct','Help at home without being asked.'],['दया','kindness','Do one kind thing for someone each day.'],['परिश्रमः','hard work','Finish one tough task fully.']];
+ const wk=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)})();let s=0;
+ el.innerHTML=`<div class="quote"><div class="sa">सुन्दरता गुणेन, न तु रूपेण ।</div>Beauty comes by virtue, not by looks.</div><h3>BY-word maker</h3><p class="mut">Tap a word to turn it into a “by / through” word (तृतीया).</p><div class="chips">${L.map((x,i)=>`<button class="chip" data-i="${i}"><span class="sa">${x[0]}</span></button>`).join('')}</div><div class="vout"><div class="eq"><span class="sa" id="bA"></span><span>→</span><b class="sa end" id="bB"></b><span id="bSay"></span></div><p class="ven" id="bE"></p><p class="mut" id="bR"></p></div><h3 style="margin-top:20px">My virtue this week</h3><p class="mut">Pick one गुण to practise. Tell your family at dinner when you used it.</p><div class="chips" id="vir">${VIR.map((x,i)=>`<button class="chip" data-v="${i}"><span class="sa">${x[0]}</span> ${x[1]}</button>`).join('')}</div><p class="ven" id="vT"></p>`;
+ const up=()=>{const x=L[s];$('#bA').textContent=x[0];$('#bB').textContent=x[2];$('#bSay').innerHTML=sayB(x[2]);$('#bE').textContent=`${x[1]} → ${x[3]}`;$('#bR').textContent='Rule: '+x[4];el.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===s)));const p=P(),vi=p&&p.virtue&&p.virtue.w===wk?p.virtue.i:-1;el.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===vi)));$('#vT').textContent=vi>=0?`This week: ${VIR[vi][0]} — ${VIR[vi][2]}`:''};
+ el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.i!=null){s=+b.dataset.i;tone([600],.08)}else{if(!need())return;const p=P(),first=!(p.virtue&&p.virtue.w===wk);p.virtue={w:wk,i:+b.dataset.v};if(first)gain(5);else save();sOk()}up()});up()}
+};
+
+/* ---------- flashcards ---------- */
+function cardsInto(el,ids,c){let q=[...ids],flip=false,got=0;
+ const draw=()=>{if(!q.length){el.innerHTML=`<div class="box res"><h3>Deck done! साधु!</h3><p>${got} card${got===1?'':'s'} moved up a level. They come back on a spaced schedule so they stick.</p><div class="row"><button class="btn" data-act="${c?'chq':'home'}">${c?'Now take the quiz':'Back home'}</button></div></div>`;KEYH=null;return}
+  const k=q[0],v=cardOf(k),col=CHM[k.split('-k')[0]].col,p=P(),b=p&&p.box[k];
+  el.innerHTML=`<p class="mut" style="text-align:center">${q.length} card${q.length>1?'s':''} left · ${b?'level '+b.b:'new card'} · tap to flip (space)</p><div class="fc${flip?' flip':''}" id="fc" style="--c:${col}" tabindex="0" role="button" aria-label="Flip card"><div class="fci"><div class="fcf"><div class="w">${v[0]}</div></div><div class="fcb"><div><div class="e">${esc(v[1])}</div>${v[2]?`<p class="sa" style="font-size:22px;margin:10px 0 0">${v[2]}</p><p class="mut" style="margin:0">${v[3]}</p>`:''}</div></div></div></div><div class="fcbtns">${sayB(v[0],' Listen')}<button id="fA">Again (1)</button><button class="btn" id="fG">Got it (2)</button></div>`;
+  $('#fc').onclick=()=>{flip=!flip;$('#fc').classList.toggle('flip',flip)};
+  $('#fA').onclick=()=>ans(false);$('#fG').onclick=()=>ans(true)};
+ const ans=ok=>{if(!need())return;const k=q.shift();bump(k,ok);if(ok){got++;gain(3);sOk()}else{q.push(k);save();tone([330],.1)}flip=false;draw()};
+ KEYH=e=>{if(e.key===' '){e.preventDefault();$('#fc')&&$('#fc').click()}else if(e.key==='1')ans(false);else if(e.key==='2')ans(true)};
+ draw()}
+
+/* ---------- quiz runner ---------- */
+let PL=null;
+function startPlay(ids,o={}){if(!need())return;ids=ids.filter(id=>QS[id]);if(!ids.length){toast('Nothing to practise here yet — great job!');return}PL={ids,i:0,ok:0,combo:0,xp:0,wrong:[],mode:o.mode||'practice',title:o.title||'Quiz',kind:o.kind||'',ch:o.ch||null,gen:o.gen||null};show('play');drawQ()}
+function mat(q){
+ if(q.t==='mcq')return{h:deva(q.q),o:shuf(q.o),a:q.o[0],why:q.why,b:q.b,say:dvText(q.q)};
+ if(q.t==='vocab'){const c=CHM[q.ch],v=c.v[q.i],oth=shuf(c.v.filter((x,j)=>j!==q.i&&x[1]!==v[1])).slice(0,3),why=v[2]?`${v[2]} — ${v[3]}`:`${v[0]} = ${v[1]}`;
+  return Math.random()<.6?{h:`What does <span class="sa">${v[0]}</span> mean?`,o:shuf([v[1],...oth.map(x=>x[1])]),a:v[1],why,b:'Remember',say:v[0]}:{h:`Which one means “${esc(v[1])}”?`,o:shuf([v[0],...oth.map(x=>x[0])]),a:v[0],why,b:'Remember',say:''}}
+ if(q.t==='pron'){const a=PRN[q.d][q.g][q.n],near=q.d==='near',alt=[PRN[near?'far':'near'][q.g][q.n],PRN[q.d][q.g][1-q.n],...['m','f','n'].filter(G=>G!==q.g).map(G=>PRN[q.d][G][q.n])];
+  return{h:`Pick the pronoun:<br><b>${near?'near (अत्र)':'far (तत्र)'}</b> · <b>${GN[q.g]}</b> · <b>${q.n?'more than one':'just one'}</b>`,o:shuf([a,...shuf(alt).slice(0,3)]),a,why:`${near?'Near':'Far'} + ${GN[q.g].split(' ')[0]} + ${q.n?'many':'one'} = ${a}.${near?' (Near = ए + far.)':''}`,b:'Apply',say:''}}
+ return null}
+function drawQ(){const q=QS[PL.ids[PL.i]];PL.done=false;$('#pBar').style.width=(100*PL.i/PL.ids.length)+'%';$('#pTitle').textContent=`${PL.title} · ${PL.i+1} of ${PL.ids.length}`;$('#pCombo').textContent=PL.mode!=='exam'&&PL.combo>=2?`Combo ×${PL.combo}`:'';
+ const ch=CHM[q.ch],tag=`<span class="tag">${ch.nl} · ${BL[q.b]||'Use it'}</span>`;
+ if(q.t==='build'){PL.tiles=shuf([...q.w,...q.x]);PL.sel=[];$('#pBody').innerHTML=`<div class="qcard">${tag}<div class="qt">Build in Sanskrit: “${esc(q.en)}”</div><div class="slots" id="slots"></div><div class="pool" id="pool"></div><button class="btn big" id="bC">Check</button><div id="fbx"></div></div>`;
+  const dr=()=>{$('#slots').innerHTML=PL.sel.map((t,j)=>`<button class="tl" data-s="${j}">${PL.tiles[t]}</button>`).join('');$('#pool').innerHTML=PL.tiles.map((w,t)=>PL.sel.includes(t)?'':`<button class="tl" data-t="${t}">${w}</button>`).join('')};
+  $('#slots').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||PL.done)return;PL.sel.splice(+b.dataset.s,1);dr()};
+  $('#pool').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||PL.done)return;PL.sel.push(+b.dataset.t);tone([500+PL.sel.length*60],.06);dr()};
+  $('#bC').onclick=()=>{if(PL.done)return;if(!PL.sel.length){toast('Tap the word tiles first');return}const got=PL.sel.map(t=>PL.tiles[t]),ok=[...got].sort().join('|')===[...q.w].sort().join('|'),ord=got.join(' ')===q.w.join(' '),full=q.w.join(' ')+' '+q.p;
+   after(q,ok,ok?(ord?'Perfect — exam order too!':`Right words! Sanskrit allows any order. Exam style: ${full}`):`Answer: ${full} (${q.x[0]} was the trap).`,full)};
+  dr();KEYH=e=>{if(e.key==='Enter'&&PL.done)next()};return}
+ const m=mat(q);PL.m=m;
+ $('#pBody').innerHTML=`<div class="qcard">${tag}<div class="qt">${m.h} ${sayB(m.say)}</div><div class="opts">${m.o.map((x,j)=>`<button class="opt" data-j="${j}"><kbd>${j+1}</kbd><span>${deva(esc(x))}</span></button>`).join('')}</div><div id="fbx"></div></div>`;
+ $('#pBody .opts').onclick=e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.j)};
+ KEYH=e=>{if(/^[1-4]$/.test(e.key)&&!PL.done)choose(+e.key-1);else if(e.key==='Enter'&&PL.done)next()}}
+function choose(j){if(PL.done)return;const m=PL.m,ok=m.o[j]===m.a,q=QS[PL.ids[PL.i]],bs=[...document.querySelectorAll('#pBody .opt')];
+ if(PL.mode==='exam'){bs[j].classList.add('pick');after(q,ok,m.why,m.a,m.o[j]);return}
+ bs.forEach((b,k)=>{if(m.o[k]===m.a)b.classList.add('ok');else if(k===j)b.classList.add('no')});after(q,ok,m.why,m.a)}
+function after(q,ok,why,ans,yours){PL.done=true;const p=P();if(!p.bad.includes('first'))give('first');
+ if(q.t==='vocab')bump(q.id.replace('-v','-k'),ok);
+ if(ok){PL.ok++;if(p.mis.includes(q.id)){p.mis=p.mis.filter(x=>x!==q.id);p.fixed++}}else{if(!p.mis.includes(q.id))p.mis.push(q.id);if(p.mis.length>40)p.mis.shift();PL.wrong.push({h:q.t==='build'?'Build: '+esc(q.en):PL.m.h,ans,why,yours})}
+ if(PL.mode==='exam'){save();setTimeout(next,280);return}
+ let xp=0;if(ok){xp=10+Math.min(PL.combo,5)*2;PL.combo++;PL.xp+=xp;gain(xp);sOk()}else{PL.combo=0;save();sNo()}
+ $('#pCombo').textContent=PL.combo>=2?`Combo ×${PL.combo}`:'';
+ const r=ok?pick(PRAISE):pick(OOPS);
+ $('#fbx').innerHTML=`<div class="fb ${ok?'ok':'no'}">${MC}<div class="m"><div class="h"><span class="sa">${r[0]}</span> ${r[1]}</div>${ok?'':`<div>Answer: <b>${deva(esc(ans))}</b></div>`}<div>${deva(why)}</div></div>${ok?`<b class="xpg">+${xp} XP</b>`:''}<button class="btn" id="pN">Next →</button></div>`;
+ $('#pN').onclick=next;$('#pN').focus({preventScroll:true});$('#fbx').scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'})}
+function next(){if(!PL)return;PL.i++;if(PL.i>=PL.ids.length)endPlay();else{drawQ();window.scrollTo(0,0)}}
+function endPlay(){const p=P(),n=PL.ids.length,pc=Math.round(100*PL.ok/n),st=pc===100?3:pc>=80?2:pc>=60?1:0;let bonus=0,msg='';KEYH=null;$('#pBar').style.width='100%';$('#pCombo').textContent='';
+ if(PL.kind==='chap'){const c=p.ch[PL.ch]||{};c.q=Math.max(c.q||0,pc);p.ch[PL.ch]=c}
+ if(PL.kind==='mission'&&p.mission!==today()){p.mission=today();bonus=30;msg='Mission bonus +30 XP!'}
+ if(PL.mode==='exam'){bonus=PL.ok*5;p.exam=Math.max(p.exam,PL.ok);msg=`${PL.ok} out of ${n} marks.`}
+ if(pc===100)give('perfect');gain(bonus);save();if(st>=2)confetti();sUp();
+ const res=PL.mode==='exam'?`${PL.ok}/${n}`:`${pc}%`,line=pc===100?'पूर्णम्! Perfect.':pc>=80?'उत्तमम्! Excellent.':pc>=60?'साधु! Good — a little more practice.':'Keep going. Every mistake is saved to fix later.';
+ $('#pBody').innerHTML=`<div class="qcard res"><div class="stars">${starStr(st)}</div><div class="sc">${res}</div><div class="qt" style="margin:0">${deva(line)}</div><p class="mut">${msg} XP this round: ${PL.xp+bonus}</p><div class="row" style="justify-content:center">${PL.gen?'<button class="btn big" id="rA">Play again</button>':''}${p.mis.length?`<button data-act="fix">Fix mistakes (${p.mis.length})</button>`:''}<button id="rB">Done</button></div>${PL.wrong.length?`<div class="rv"><h3>Review</h3>${PL.wrong.map(w=>`<div>${w.h}<br>${w.yours?`You chose: ${deva(esc(w.yours))}<br>`:''}Answer: <b>${deva(esc(w.ans))}</b>${w.why?`<br><span class="mut">${deva(w.why)}</span>`:''}</div>`).join('')}</div>`:''}</div>`;
+ const g=PL.gen,o={title:PL.title,kind:PL.kind,mode:PL.mode,ch:PL.ch,gen:g};if($('#rA'))$('#rA').onclick=()=>startPlay(g(),o);$('#rB').onclick=route}
+const genMission=()=>{const p=P();const mis=shuf(p.mis).slice(0,3),due=shuf(dueSeen()).slice(0,4).map(k=>k.replace('-k','-v')),nw=shuf(allCards().filter(k=>!p.box[k])).slice(0,2).map(k=>k.replace('-k','-v'));const set=[...new Set([...mis,...due,...nw])];for(const k of shuf(Object.keys(QS).filter(k=>QS[k].t!=='vocab'))){if(set.length>=10)break;if(!set.includes(k))set.push(k)}return shuf(set.slice(0,10))};
+const genExam=()=>shuf(CH.flatMap(c=>shuf(Object.keys(QS).filter(k=>QS[k].ch===c.id&&QS[k].t!=='vocab')).slice(0,4)));
+const genChap=id=>()=>{const ks=Object.keys(QS).filter(k=>QS[k].ch===id),f=t=>shuf(ks.filter(k=>QS[k].t===t));return shuf([...f('mcq').slice(0,id==='c2'?5:6),...f('vocab').slice(0,2),...f('pron').slice(0,2),...f('build').slice(0,2)]).slice(0,10)};
+const genPuz=id=>()=>shuf(Object.keys(QS).filter(k=>QS[k].ch===id&&(QS[k].t==='build'||QS[k].b==='Analyse'||QS[k].b==='Evaluate')));
+const genFix=()=>shuf(P().mis).slice(0,15);
+
+/* ---------- verb blitz ---------- */
+const BP=[['अहम्','ामि','I'],['वयम्','ामः','we'],['त्वम्','सि','you'],['यूयम्','थ','you all'],['सः','ति','he'],['ते','न्ति','they'],['सा','ति','she'],['ताः','न्ति','they (girls)'],['बालकः','ति','the boy'],['बालिकाः','न्ति','the girls']];
+const ENDS=['ति','न्ति','सि','थ','ामि','ामः'];
+let BZ=null;
+function startBlitz(){show('blitz');const p=P();BZ={run:false};$('#bzB').innerHTML=`<div class="bzc"><h1 style="font-size:clamp(34px,5vw,52px)">Verb blitz</h1><p style="max-width:44ch;margin:0">A doer appears. Tap the verb with the right ending, as fast as you can. Every 5 in a row adds 2 seconds. Keys 1, 2, 3 work too.</p><div class="n">${p.blitz}</div><p style="margin:0">your best</p><button class="btn big" id="bzS">Start · 60s</button><a href="#home" style="color:#fff6e6">Back home</a></div>`;$('#bzS').onclick=bzGo;$('#bzS').focus()}
+function bzGo(){BZ={run:true,score:0,combo:0,lock:false,end:Date.now()+60000};$('#bzB').innerHTML=`<div class="bzh"><span>Score <span id="bzN">0</span></span><span id="bzC"></span><span id="bzL">60s</span></div><div class="bzt"><i id="bzT"></i></div><div class="bzq"><div class="p" id="bzP"></div><div class="h" id="bzH"></div></div><div class="bzo" id="bzO"></div>`;$('#bzO').onclick=e=>{const b=e.target.closest('button');if(b)bzAns(+b.dataset.j)};KEYH=e=>{if(/^[1-3]$/.test(e.key))bzAns(+e.key-1)};bzNext();BZ.iv=setInterval(bzTick,100)}
+function bzTick(){if(!BZ||!BZ.run)return;const left=Math.max(0,BZ.end-Date.now());$('#bzT').style.width=Math.min(100,left/600)+'%';$('#bzL').textContent=Math.ceil(left/1000)+'s';if(!left)bzStop()}
+function bzNext(){const r=pick(ROOTS),p=pick(BP),a=r[0]+p[1];BZ.q={a,o:shuf([a,...shuf(ENDS.filter(e=>e!==p[1])).slice(0,2).map(e=>r[0]+e)])};$('#bzP').textContent=`${p[0]} …`;$('#bzH').textContent=`${p[2]} ${r[1]} · ${r[0]}`;$('#bzO').innerHTML=BZ.q.o.map((x,j)=>`<button data-j="${j}">${x}</button>`).join('');BZ.lock=false}
+function bzAns(j){if(!BZ||!BZ.run||BZ.lock)return;BZ.lock=true;const ok=BZ.q.o[j]===BZ.q.a,bs=[...document.querySelectorAll('#bzO button')];bs.forEach((b,k)=>{if(BZ.q.o[k]===BZ.q.a)b.classList.add('ok');else if(k===j)b.classList.add('no')});
+ if(ok){BZ.score++;BZ.combo++;sOk();if(BZ.combo%5===0){BZ.end+=2000;toast(`${BZ.combo} in a row! +2 seconds`)}}else{BZ.combo=0;sNo()}
+ $('#bzN').textContent=BZ.score;$('#bzC').textContent=BZ.combo>=3?`×${BZ.combo} streak`:'';setTimeout(()=>{if(BZ&&BZ.run)bzNext()},ok?220:750)}
+function bzStop(){if(!BZ)return;clearInterval(BZ.iv);BZ.run=false;KEYH=null;const p=P(),s=BZ.score,rec=s>p.blitz;if(rec)p.blitz=s;if(!p.bad.includes('first')&&s)give('first');gain(s*2);save();sUp();if(rec&&s)confetti();
+ $('#bzB').innerHTML=`<div class="bzc"><p style="margin:0;font-weight:700">${rec&&s?'New best!':'Time!'}</p><div class="n">${s}</div><p style="margin:0">correct · +${s*2} XP · best ${p.blitz}</p><div class="row" style="justify-content:center"><button class="btn big" id="bzA">Again</button><a class="ghost big" href="#home" style="text-decoration:none;border:2px solid #ffffff55;border-radius:14px;padding:10px 20px;color:#fff6e6">Home</a></div></div>`;$('#bzA').onclick=bzGo;$('#bzA').focus()}
+function stopBlitz(){if(BZ){clearInterval(BZ.iv);BZ.run=false;BZ=null}}
+
+/* ---------- global events ---------- */
+const ACT={
+ say:t=>speak(t.dataset.t),
+ pickp:t=>{if(S.players[t.dataset.id]){S.cur=t.dataset.id;store();closeOv();refresh();toast(`नमस्ते, ${P().name}!`)}},
+ col:t=>{pickC=t.dataset.c;drawCols()},
+ mission:()=>startPlay(need()?genMission():[],{title:"Today's mission",kind:'mission',gen:genMission}),
+ blitz:()=>{if(need())location.hash='blitz'},
+ rev:()=>{if(!need())return;const d=dueSeen();if(!d.length){toast('No cards due. Open a chapter deck to learn new ones.');return}show('play');PL=null;$('#pTitle').textContent='Review cards';$('#pBar').style.width='0';$('#pCombo').textContent='';$('#pBody').innerHTML='<div id="cardz"></div>';cardsInto($('#cardz'),shuf(d),null)},
+ fix:()=>{if(!need())return;if(!P().mis.length){toast('No mistakes waiting. साधु!');return}startPlay(genFix(),{title:'Fix mistakes',kind:'fix',gen:genFix})},
+ exam:()=>startPlay(need()?genExam():[],{title:'Mock exam',kind:'exam',mode:'exam',gen:genExam}),
+ open:t=>{location.hash=t.dataset.id},
+ home:()=>{if(location.hash==='#home')route();else location.hash='home'},
+ tab:t=>{TAB=t.dataset.t;TABC[CUR]=TAB;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===TAB)));drawTab();if(scrollY>200)$('#tabs').scrollIntoView({block:'start'})},
+ chq:()=>{const g=genChap(CUR);startPlay(need()?g():[],{title:'Chapter quiz',kind:'chap',ch:CUR,gen:g})},
+ chp:()=>{const g=genPuz(CUR);startPlay(need()?g():[],{title:'Puzzles',kind:'puz',ch:CUR,gen:g})},
+ reveal:t=>{const a=t.closest('.exq').querySelector('.ans');a.hidden=false;t.parentNode.hidden=true},
+ exgot:t=>{if(!need())return;const p=P(),id=t.dataset.id;t.closest('.exq').classList.add('got');t.disabled=true;if(!p.ex[id]){p.ex[id]=1;gain(5);sOk()}}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&ACT[t.dataset.act])ACT[t.dataset.act](t,e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden){closeOv();return}if(!$('#ov').hidden||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(KEYH)KEYH(e)});
+$('#me').onclick=openOv;$('#ovX').onclick=closeOv;$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
+$('#snd').onclick=()=>{S.snd=!S.snd;store();hdr();if(S.snd)sOk()};
+$('#pX').onclick=()=>{PL=null;route()};
+
+/* ---------- shared storage (when available) ---------- */
+(async()=>{try{if(!window.claude||!window.claude.use)return;const d=await window.claude.use('db');if(!d)return;db=d;
+ db.collection('players').onSnapshot(s=>{let ch=false;const ids=new Set();for(const doc of s.docs){const r=doc.data();if(!r||typeof r.id!=='string'||!/^p[a-z0-9]{4,24}$/.test(r.id))continue;ids.add(r.id);const l=S.players[r.id];if(!l||(+r.t||0)>(+l.t||0)){S.players[r.id]=fix(JSON.parse(JSON.stringify(r)));ch=true}}
+  if(!(s.metadata&&s.metadata.fromCache)){for(const id in S.players)if(!ids.has(id))dirty.add(id);if(dirty.size){clearTimeout(wt);wt=setTimeout(flush,1200)}}
+  if(ch){store();if(!PL&&!BZ)refresh();else hdr()}},()=>{});
+}catch(e){}})();
+
+/* ---------- boot ---------- */
+const hot=window.claude&&window.claude.hot;
+try{hot&&hot.snapshot&&hot.snapshot(()=>({n:$('#newName').value}))}catch(e){}
+const start=d=>{if(d&&typeof d.n==='string')$('#newName').value=d.n;hdr();route()};
+try{hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{})}catch(e){start({})}
+}
+</script>
+</body>
+</html>
